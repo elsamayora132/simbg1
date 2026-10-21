@@ -1,0 +1,47 @@
+package apap.ti._6.simbg_2406353250_be.controllers;
+
+import apap.ti._6.simbg_2406353250_be.dto.requests.bahanbaku.CreateBahanBakuRequest;
+import apap.ti._6.simbg_2406353250_be.dto.responses.BaseResponse;
+import apap.ti._6.simbg_2406353250_be.dto.responses.bahanbaku.BahanBakuResponse;
+import apap.ti._6.simbg_2406353250_be.services.bahanbaku.BahanBakuService;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/bahan-baku")
+public class BahanBakuController {
+
+    private final BahanBakuService bahanBakuService;
+
+    public BahanBakuController(BahanBakuService bahanBakuService) {
+        this.bahanBakuService = bahanBakuService;
+    }
+
+    @GetMapping
+    public BaseResponse<List<BahanBakuResponse>> getAllBahanBaku() {
+        return BaseResponse.success(bahanBakuService.getAllBahanBaku(), "Success");
+    }
+
+    @GetMapping("/{id}")
+    public BaseResponse<BahanBakuResponse> getBahanBakuById(@PathVariable String id) {
+        return BaseResponse.success(bahanBakuService.getBahanBakuById(id), "Success");
+    }
+
+    @PostMapping
+    public BaseResponse<BahanBakuResponse> createBahanBaku(@Valid @RequestBody CreateBahanBakuRequest request) {
+        return BaseResponse.success(bahanBakuService.createBahanBaku(request), "Success");
+    }
+
+    @PutMapping("/{id}")
+    public BaseResponse<BahanBakuResponse> updateBahanBaku(@PathVariable String id, @Valid @RequestBody CreateBahanBakuRequest request) {
+        return BaseResponse.success(bahanBakuService.updateBahanBaku(id, request), "Success");
+    }
+
+    @DeleteMapping("/{id}")
+    public BaseResponse<Void> deleteBahanBaku(@PathVariable String id) {
+        bahanBakuService.softDeleteBahanBaku(id);
+        return BaseResponse.success(null, "Berhasil menonaktifkan bahan baku");
+    }
+}
