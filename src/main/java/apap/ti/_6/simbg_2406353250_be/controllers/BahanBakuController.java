@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// Controller untuk mengelola seluruh transaksi REST API data Bahan Baku
 @RestController
 @RequestMapping("/api/bahan-baku")
 public class BahanBakuController {
@@ -29,17 +30,17 @@ public class BahanBakuController {
         return BaseResponse.success(bahanBakuService.getBahanBakuById(id), "Success");
     }
 
-    @PostMapping
+    @PostMapping("/create")
     public BaseResponse<BahanBakuResponse> createBahanBaku(@Valid @RequestBody CreateBahanBakuRequest request) {
         return BaseResponse.success(bahanBakuService.createBahanBaku(request), "Success");
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/{id}/update")
     public BaseResponse<BahanBakuResponse> updateBahanBaku(@PathVariable String id, @Valid @RequestBody CreateBahanBakuRequest request) {
         return BaseResponse.success(bahanBakuService.updateBahanBaku(id, request), "Success");
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{id}/delete")
     public BaseResponse<Void> deleteBahanBaku(@PathVariable String id) {
         bahanBakuService.softDeleteBahanBaku(id);
         return BaseResponse.success(null, "Berhasil menonaktifkan bahan baku");

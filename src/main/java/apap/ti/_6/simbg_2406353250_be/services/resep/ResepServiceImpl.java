@@ -15,6 +15,7 @@ import apap.ti._6.simbg_2406353250_be.models.ResepBahan;
 import apap.ti._6.simbg_2406353250_be.repo.BahanBakuRepository;
 import apap.ti._6.simbg_2406353250_be.repo.KelompokSasaranRepository;
 import apap.ti._6.simbg_2406353250_be.repo.ResepRepository;
+import apap.ti._6.simbg_2406353250_be.repo.MenuSiklusRepository;
 import apap.ti._6.simbg_2406353250_be.utils.IdGeneratorService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,6 +35,7 @@ public class ResepServiceImpl implements ResepService {
     private final ResepRepository resepRepository;
     private final KelompokSasaranRepository kelompokSasaranRepository;
     private final BahanBakuRepository bahanBakuRepository;
+    private final MenuSiklusRepository menuSiklusRepository;
     private final IdGeneratorService idGeneratorService;
 
     private static final Set<String> VALID_WAKTU_MAKAN = Set.of("Sarapan", "Makan Siang");
@@ -42,11 +44,13 @@ public class ResepServiceImpl implements ResepService {
     public ResepServiceImpl(ResepRepository resepRepository,
                             KelompokSasaranRepository kelompokSasaranRepository,
                             BahanBakuRepository bahanBakuRepository,
-                            IdGeneratorService idGeneratorService) {
+                            IdGeneratorService idGeneratorService, 
+                            MenuSiklusRepository menuSiklusRepository) {
         this.resepRepository = resepRepository;
         this.kelompokSasaranRepository = kelompokSasaranRepository;
         this.bahanBakuRepository = bahanBakuRepository;
         this.idGeneratorService = idGeneratorService;
+        this.menuSiklusRepository = menuSiklusRepository;
     }
 
     @Override
@@ -74,12 +78,16 @@ public class ResepServiceImpl implements ResepService {
 
     @Override
     public ResepResponse createResep(CreateResepRequest request) {
+        // Validasi keberadaan kelompok sasaran dan kelayakan data umum resep
         KelompokSasaran ks = validateAndGetKelompokSasaran(request.getKelompokSasaranId());
         validateGeneral(request.getNamaMenu(), request.getWaktuMakan(),
                 request.getDeskripsi(), request.getTargetPorsi());
+        
         if (request.getItems() == null || request.getItems().isEmpty()) {
             throw new ResepValidationException("Daftar bahan resep tidak boleh kosong");
         }
+        
+        // Memastikan keunikan nama menu dalam lingkup kelompok sasaran yang sama
         validateNamaMenuUnik(ks.getId(), request.getNamaMenu());
 
         Resep resep = Resep.builder()
@@ -92,6 +100,7 @@ public class ResepServiceImpl implements ResepService {
                 .listOfResepBahan(new ArrayList<>())
                 .build();
 
+        // Menyusun relasi komposisi bahan dan menghitung otomatis kandungan gizi, biaya, serta status kelayakan
         processResepBahanList(resep, request.getItems());
         calculateGiziBiayaAndStatus(resep, ks);
 
@@ -102,13 +111,16 @@ public class ResepServiceImpl implements ResepService {
     public ResepResponse updateResep(String id, UpdateResepRequest request) {
         Resep resep = resepRepository.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow(() -> new ResepNotFoundException(id));
+        
+        // Memastikan resep dalam status yang diizinkan untuk diubah
         validateEditable(resep);
         validateGeneral(request.getNamaMenu(), request.getWaktuMakan(),
                 request.getDeskripsi(), request.getTargetPorsi());
 
-        // Kelompok sasaran tidak boleh diubah
+        // Kelompok sasaran bersifat imutabel setelah resep dibuat
         KelompokSasaran ks = resep.getKelompokSasaran();
 
+        // Validasi keunikan nama baru jika terjadi perubahan nama menu
         if (!resep.getNamaMenu().equalsIgnoreCase(request.getNamaMenu().trim())) {
             validateNamaMenuUnik(ks.getId(), request.getNamaMenu());
         }
@@ -118,7 +130,7 @@ public class ResepServiceImpl implements ResepService {
         resep.setDeskripsi(request.getDeskripsi().trim());
         resep.setTargetPorsi(request.getTargetPorsi());
 
-        // Target porsi bisa berubah, jadi gizi, biaya, dan status dihitung ulang
+        // Melakukan kalkulasi ulang gizi, biaya, dan status kelayakan karena target porsi berubah
         calculateGiziBiayaAndStatus(resep, ks);
 
         return mapToResponse(resepRepository.save(resep));
@@ -128,12 +140,14 @@ public class ResepServiceImpl implements ResepService {
     public ResepResponse updateResepBahan(String id, UpdateResepBahanRequest request) {
         Resep resep = resepRepository.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow(() -> new ResepNotFoundException(id));
+        
         validateEditable(resep);
 
         if (request.getItems() == null || request.getItems().isEmpty()) {
             throw new ResepValidationException("Daftar bahan resep tidak boleh kosong");
         }
 
+        // Memperbarui seluruh daftar bahan resep dan menghitung ulang gizi serta statusnya
         resep.getListOfResepBahan().clear();
         processResepBahanList(resep, request.getItems());
         calculateGiziBiayaAndStatus(resep, resep.getKelompokSasaran());
@@ -149,6 +163,8 @@ public class ResepServiceImpl implements ResepService {
         if ("Nonaktif".equalsIgnoreCase(resep.getStatus()) || resep.getDeletedAt() != null) {
             throw new ResepValidationException("Resep sudah dinonaktifkan");
         }
+        
+        // Mencegah penonaktifan jika resep sudah terikat pada menu siklus berstatus Disetujui
         if (isDipakaiMenuDisetujui(resep.getId())) {
             throw new ResepValidationException(
                     "Resep tidak dapat dinonaktifkan karena sudah dipakai pada menu disetujui");
@@ -161,6 +177,7 @@ public class ResepServiceImpl implements ResepService {
 
     // ===================== Helper =====================
 
+    // Memastikan resep belum dinonaktifkan dan belum digunakan pada menu berstatus Disetujui
     private void validateEditable(Resep resep) {
         if ("Nonaktif".equalsIgnoreCase(resep.getStatus())) {
             throw new ResepValidationException("Resep yang sudah dinonaktifkan tidak dapat diubah");
@@ -171,9 +188,9 @@ public class ResepServiceImpl implements ResepService {
         }
     }
 
-
+    // Memeriksa keterkaitan resep dengan menu siklus yang telah disetujui
     private boolean isDipakaiMenuDisetujui(String resepId) {
-        return false;
+        return menuSiklusRepository.existsByResepIdAndStatus(resepId, "Disetujui");
     }
 
     private KelompokSasaran validateAndGetKelompokSasaran(String ksId) {
@@ -181,6 +198,7 @@ public class ResepServiceImpl implements ResepService {
                 .orElseThrow(() -> new ResepValidationException("Kelompok sasaran tidak ditemukan"));
     }
 
+    // Memvalidasi format dasar seluruh field teks dan batas porsi resep
     private void validateGeneral(String namaMenu, String waktuMakan, String deskripsi, Integer targetPorsi) {
         if (namaMenu == null || namaMenu.trim().isEmpty()) {
             throw new ResepValidationException("Nama menu wajib diisi");
@@ -202,6 +220,7 @@ public class ResepServiceImpl implements ResepService {
         }
     }
 
+    // Mencegah duplikasi bahan baku aktif dalam satu resep dan memvalidasi kuantitas
     private void processResepBahanList(Resep resep, List<CreateResepBahanRequest> items) {
         Set<String> uniqueBahanIds = new HashSet<>();
 
@@ -236,6 +255,7 @@ public class ResepServiceImpl implements ResepService {
         }
     }
 
+    // Menghitung akumulasi gizi/biaya per porsi dan mengevaluasi status (Layak / Perlu Revisi / Tidak Layak)
     private void calculateGiziBiayaAndStatus(Resep resep, KelompokSasaran ks) {
         double totalKalori = 0.0;
         double totalProtein = 0.0;
@@ -282,10 +302,12 @@ public class ResepServiceImpl implements ResepService {
         resep.setStatus(kaloriOk && proteinOk && lemakOk && karboOk ? "Layak" : "Perlu Revisi");
     }
 
+    // Memeriksa apakah nilai berada dalam rentang minimum dan maksimum target
     private boolean inRange(double value, Double min, Double max) {
         return (min == null || value >= min) && (max == null || value <= max);
     }
 
+    // Memetakan entitas Resep beserta daftar komposisi bahannya ke ResepResponse
     private ResepResponse mapToResponse(Resep r) {
         List<ResepBahanResponse> bahanResponses = r.getListOfResepBahan().stream()
                 .map(rb -> ResepBahanResponse.builder()

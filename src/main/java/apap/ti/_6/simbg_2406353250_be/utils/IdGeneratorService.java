@@ -1,6 +1,7 @@
 package apap.ti._6.simbg_2406353250_be.utils;
 
 import apap.ti._6.simbg_2406353250_be.repo.BahanBakuRepository;
+import apap.ti._6.simbg_2406353250_be.repo.MenuSiklusRepository;
 import apap.ti._6.simbg_2406353250_be.repo.ResepBahanRepository;
 import apap.ti._6.simbg_2406353250_be.repo.ResepRepository;
 import org.springframework.stereotype.Service;
@@ -11,16 +12,19 @@ public class IdGeneratorService {
     private final BahanBakuRepository bahanBakuRepository;
     private final ResepRepository resepRepository;
     private final ResepBahanRepository resepBahanRepository;
+    private final MenuSiklusRepository menuSiklusRepository;
 
     // Penghitung untuk ResepBahan dalam satu transaksi (data belum tersimpan saat dibuat berulang)
     private long pendingResepBahan = -1;
 
     public IdGeneratorService(BahanBakuRepository bahanBakuRepository,
                               ResepRepository resepRepository,
-                              ResepBahanRepository resepBahanRepository) {
+                              ResepBahanRepository resepBahanRepository,
+                              MenuSiklusRepository menuSiklusRepository) {
         this.bahanBakuRepository = bahanBakuRepository;
         this.resepRepository = resepRepository;
         this.resepBahanRepository = resepBahanRepository;
+        this.menuSiklusRepository = menuSiklusRepository;
     }
 
     public synchronized String generateBahanBakuId() {
@@ -33,7 +37,7 @@ public class IdGeneratorService {
 
     public synchronized String generateResepBahanId() {
         long next = resepBahanRepository.count() + 1;
-        // Jika dipanggil berulang sebelum save, lanjutin dari nomor terakhir yang dikeluarkan
+        // Jika dipanggil berulang sebelum save, lanjutkan dari nomor terakhir yang dikeluarkan
         if (next <= pendingResepBahan) {
             next = pendingResepBahan + 1;
         }
@@ -41,8 +45,9 @@ public class IdGeneratorService {
         return format("RSB", next);
     }
 
+    // Soft delete tidak menghapus baris, jadi count() sudah mencakup menu yang dibatalkan
     public synchronized String generateMenuSiklusId() {
-        return format("MNS", System.currentTimeMillis() % 10000);
+        return format("MNS", menuSiklusRepository.count() + 1);
     }
 
     private String format(String prefix, long number) {

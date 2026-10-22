@@ -19,7 +19,9 @@ public interface MenuSiklusRepository extends JpaRepository<MenuSiklus, String> 
     boolean existsByResepIdAndStatus(String resepId, String status);
     long countByStatusAndDeletedAtIsNull(String status);
 
-    // Hitung menu disetujui khusus untuk bulan dan tahun berjalan
+    // Untuk job kedaluwarsa
+    List<MenuSiklus> findByStatusInAndTanggalBeforeAndDeletedAtIsNull(List<String> statuses, LocalDate tanggal);
+
     @Query("SELECT COUNT(m) FROM MenuSiklus m WHERE m.status = 'Disetujui' AND m.deletedAt IS NULL AND MONTH(m.tanggal) = :bulan AND YEAR(m.tanggal) = :tahun")
     long countMenuDisetujuiBulanBerjalan(@Param("bulan") int bulan, @Param("tahun") int tahun);
 }

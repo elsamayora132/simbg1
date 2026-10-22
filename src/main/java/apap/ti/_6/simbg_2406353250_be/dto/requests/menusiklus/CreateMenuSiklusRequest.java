@@ -1,8 +1,9 @@
 package apap.ti._6.simbg_2406353250_be.dto.requests.menusiklus;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -16,16 +17,17 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class CreateMenuSiklusRequest {
 
-    @NotBlank(message = "Kelompok sasaran ID wajib diisi")
+    @NotBlank(message = "Kelompok sasaran wajib dipilih")
     private String kelompokSasaranId;
 
-    @NotBlank(message = "Resep ID wajib diisi")
+    @NotBlank(message = "Resep wajib dipilih")
     private String resepId;
 
-    @NotNull(message = "Tanggal pelaksanaan wajib diisi")
+    @NotNull(message = "Tanggal wajib diisi")
     private LocalDate tanggal;
 
     @NotNull(message = "Target penerima wajib diisi")
-    @Positive(message = "Target penerima harus bernilai positif")
+    @Min(value = 1, message = "Target penerima minimal 1")
+    @Max(value = 1000, message = "Target penerima maksimal 1000")
     private Integer targetPenerima;
 }

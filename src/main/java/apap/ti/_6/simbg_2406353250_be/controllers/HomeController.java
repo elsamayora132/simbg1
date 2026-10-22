@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/home")
 
+// Controller untuk menangani endpoint halaman utama
 public class HomeController {
 
     private final HomeService homeService;

@@ -10,6 +10,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/kelompok")
 
+// Controller untuk mengelola data master Kelompok Sasaran
 public class KelompokSasaranController {
 
     private final KelompokSasaranService kelompokSasaranService;

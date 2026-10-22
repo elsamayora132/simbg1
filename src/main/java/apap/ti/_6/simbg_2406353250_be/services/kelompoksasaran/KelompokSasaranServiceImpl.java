@@ -21,6 +21,7 @@ public class KelompokSasaranServiceImpl implements KelompokSasaranService {
 
     @Override
     public List<KelompokSasaranResponse> getAllKelompokSasaran() {
+        // Mengambil seluruh data master kelompok sasaran terurut berdasarkan ID
         List<KelompokSasaran> listKelompok = kelompokSasaranRepository.findAllByOrderByIdAsc();
         return listKelompok.stream()
                 .map(this::mapToResponse)
@@ -29,11 +30,13 @@ public class KelompokSasaranServiceImpl implements KelompokSasaranService {
 
     @Override
     public KelompokSasaranResponse getKelompokSasaranById(String id) {
+        // Memastikan entitas kelompok sasaran tersedia di database sebelum dikembalikan
         KelompokSasaran kelompok = kelompokSasaranRepository.findById(id)
                 .orElseThrow(() -> new ApiException("Kelompok sasaran dengan ID " + id + " tidak ditemukan", HttpStatus.NOT_FOUND));
         return mapToResponse(kelompok);
     }
 
+    // Memetakan entitas KelompokSasaran ke DTO response beserta acuan batas kecukupan gizi
     private KelompokSasaranResponse mapToResponse(KelompokSasaran kelompok) {
         return KelompokSasaranResponse.builder()
                 .id(kelompok.getId())

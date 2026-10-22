@@ -53,10 +53,12 @@ public class BahanBakuServiceImpl implements BahanBakuService {
 
     @Override
     public BahanBakuResponse createBahanBaku(CreateBahanBakuRequest request) {
+        // Validasi keunikan nama bahan baku untuk mencegah duplikasi
         if (bahanBakuRepository.existsByNamaIgnoreCase(request.getNama().trim())) {
             throw new ApiException("Nama bahan sudah digunakan", 400);
         }
 
+        // Memastikan kelayakan kandungan gizi sesuai aturan bisnis
         validateNilaiGizi(request);
 
         BahanBaku bahan = BahanBaku.builder()
@@ -80,11 +82,13 @@ public class BahanBakuServiceImpl implements BahanBakuService {
         BahanBaku bahan = bahanBakuRepository.findById(id)
                 .orElseThrow(() -> new BahanBakuNotFoundException(id));
 
+        // Mencegah perubahan data jika bahan masih terikat pada resep aktif
         boolean isUsedInActiveResep = resepBahanRepository.existsByBahanIdAndResepStatusNot(id, "Nonaktif");
         if (isUsedInActiveResep) {
             throw new ApiException("Bahan tidak dapat diubah karena masih dipakai pada resep aktif", 400);
         }
 
+        // Cek keunikan nama baru jika terdapat perubahan nama bahan baku
         if (!bahan.getNama().equalsIgnoreCase(request.getNama().trim()) && 
             bahanBakuRepository.existsByNamaIgnoreCase(request.getNama().trim())) {
             throw new ApiException("Nama bahan sudah digunakan", 400);
@@ -113,16 +117,19 @@ public class BahanBakuServiceImpl implements BahanBakuService {
             throw new ApiException("Bahan sudah nonaktif", 400);
         }
 
+        // Mencegah penonaktifan jika bahan masih digunakan oleh resep aktif
         boolean isUsedInActiveResep = resepBahanRepository.existsByBahanIdAndResepStatusNot(id, "Nonaktif");
         if (isUsedInActiveResep) {
             throw new ApiException("Bahan tidak dapat dinonaktifkan karena masih dipakai pada resep aktif", 400);
         }
 
+        // Menandai status nonaktif dan memcatat waktu pemutakhiran soft delete
         bahan.setStatus("Nonaktif");
         bahan.setDeletedAt(LocalDateTime.now());
         return mapToResponse(bahanBakuRepository.save(bahan));
     }
 
+    // Memastikan minimal salah satu nilai gizi bernilai positif
     private void validateNilaiGizi(CreateBahanBakuRequest request) {
         double kalori = request.getKaloriPerSatuan() != null ? request.getKaloriPerSatuan() : 0;
         double protein = request.getProteinPerSatuan() != null ? request.getProteinPerSatuan() : 0;
@@ -134,6 +141,7 @@ public class BahanBakuServiceImpl implements BahanBakuService {
         }
     }
 
+    // Memetakan entitas BahanBaku ke DTO BahanBakuResponse
     private BahanBakuResponse mapToResponse(BahanBaku b) {
         return BahanBakuResponse.builder()
                 .id(b.getId())

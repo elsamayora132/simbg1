@@ -10,8 +10,8 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class UpdateStatusMenuSiklusRequest {
+public class ReviewMenuSiklusRequest {
 
-    @NotBlank(message = "Status baru wajib diisi")
-    private String status;
+    @NotBlank(message = "Keputusan wajib diisi")
+    private String keputusan; // "Setujui" atau "Tolak"
 }

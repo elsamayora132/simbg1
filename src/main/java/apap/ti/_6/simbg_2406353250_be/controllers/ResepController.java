@@ -10,7 +10,7 @@ import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+// Controller untuk mengelola entitas Resep beserta komposisi Bahan Baku terkait
 @RestController
 @RequestMapping("/api/resep")
 public class ResepController {
@@ -31,24 +31,24 @@ public class ResepController {
         return BaseResponse.success(resepService.getResepById(id), "Success");
     }
 
-    @PostMapping
+    @PostMapping("/create")
     public BaseResponse<ResepResponse> createResep(@Valid @RequestBody CreateResepRequest request) {
         return BaseResponse.success(resepService.createResep(request), "Success");
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/{id}/update")
     public BaseResponse<ResepResponse> updateResep(@PathVariable String id,
                                                    @Valid @RequestBody UpdateResepRequest request) {
         return BaseResponse.success(resepService.updateResep(id, request), "Success");
     }
 
-    @PutMapping("/{id}/bahan")
+    @PutMapping("/{id}/update-bahan")
     public BaseResponse<ResepResponse> updateResepBahan(@PathVariable String id,
                                                         @Valid @RequestBody UpdateResepBahanRequest request) {
         return BaseResponse.success(resepService.updateResepBahan(id, request), "Success");
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{id}/delete")
     public BaseResponse<Void> deleteResep(@PathVariable String id) {
         resepService.softDeleteResep(id);
         return BaseResponse.success(null, "Success");

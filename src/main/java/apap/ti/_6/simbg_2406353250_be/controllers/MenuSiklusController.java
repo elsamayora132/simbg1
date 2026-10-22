@@ -1,9 +1,10 @@
 package apap.ti._6.simbg_2406353250_be.controllers;
 
 import apap.ti._6.simbg_2406353250_be.dto.requests.menusiklus.CreateMenuSiklusRequest;
-import apap.ti._6.simbg_2406353250_be.dto.requests.menusiklus.UpdateStatusMenuSiklusRequest;
+import apap.ti._6.simbg_2406353250_be.dto.requests.menusiklus.ReviewMenuSiklusRequest;
 import apap.ti._6.simbg_2406353250_be.dto.responses.BaseResponse;
 import apap.ti._6.simbg_2406353250_be.dto.responses.menusiklus.MenuSiklusResponse;
+import apap.ti._6.simbg_2406353250_be.dto.responses.menusiklus.StatistikMenuResponse;
 import apap.ti._6.simbg_2406353250_be.services.menusiklus.MenuSiklusService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
@@ -11,8 +12,9 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/menu-siklus")
+@RequestMapping("/api/menu")
 
+// Controller untuk mengelola seluruh siklus hidup dan statistik Menu Siklus
 public class MenuSiklusController {
 
     private final MenuSiklusService menuSiklusService;
@@ -23,27 +25,40 @@ public class MenuSiklusController {
 
     @GetMapping
     public BaseResponse<List<MenuSiklusResponse>> getAllMenuSiklus() {
-        return BaseResponse.success(menuSiklusService.getAllMenuSiklus(), "Berhasil mengambil seluruh menu siklus");
+        return BaseResponse.success(menuSiklusService.getAllMenuSiklus(), "Success");
+    }
+
+    @GetMapping("/statistik")
+    public BaseResponse<List<StatistikMenuResponse>> getStatistik(
+            @RequestParam(required = false) String period,
+            @RequestParam(required = false) String year) {
+        return BaseResponse.success(menuSiklusService.getStatistik(period, year), "Success");
     }
 
     @GetMapping("/{id}")
     public BaseResponse<MenuSiklusResponse> getMenuSiklusById(@PathVariable String id) {
-        return BaseResponse.success(menuSiklusService.getMenuSiklusById(id), "Berhasil mengambil detail menu siklus");
+        return BaseResponse.success(menuSiklusService.getMenuSiklusById(id), "Success");
     }
 
-    @PostMapping
+    @PostMapping("/create")
     public BaseResponse<MenuSiklusResponse> createMenuSiklus(@Valid @RequestBody CreateMenuSiklusRequest request) {
-        return BaseResponse.success(menuSiklusService.createMenuSiklus(request), "Berhasil menambahkan jadwal menu siklus");
+        return BaseResponse.success(menuSiklusService.createMenuSiklus(request), "Success");
     }
 
-    @PutMapping("/{id}/status")
-    public BaseResponse<MenuSiklusResponse> updateStatusMenuSiklus(@PathVariable String id, @Valid @RequestBody UpdateStatusMenuSiklusRequest request) {
-        return BaseResponse.success(menuSiklusService.updateStatusMenuSiklus(id, request), "Berhasil memperbarui status menu siklus");
+    @PutMapping("/{id}/ajukan")
+    public BaseResponse<MenuSiklusResponse> ajukan(@PathVariable String id) {
+        return BaseResponse.success(menuSiklusService.ajukanMenuSiklus(id), "Success");
     }
 
-    @DeleteMapping("/{id}")
+    @PutMapping("/{id}/review")
+    public BaseResponse<MenuSiklusResponse> review(@PathVariable String id,
+                                                   @Valid @RequestBody ReviewMenuSiklusRequest request) {
+        return BaseResponse.success(menuSiklusService.reviewMenuSiklus(id, request), "Success");
+    }
+
+    @DeleteMapping("/{id}/delete")
     public BaseResponse<Void> deleteMenuSiklus(@PathVariable String id) {
         menuSiklusService.softDeleteMenuSiklus(id);
-        return BaseResponse.success(null, "Berhasil menghapus menu siklus");
+        return BaseResponse.success(null, "Success");
     }
 }
