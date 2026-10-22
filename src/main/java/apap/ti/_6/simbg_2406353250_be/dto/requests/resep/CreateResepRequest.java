@@ -2,10 +2,11 @@ package apap.ti._6.simbg_2406353250_be.dto.requests.resep;
 
 import apap.ti._6.simbg_2406353250_be.dto.requests.resepbahan.CreateResepBahanRequest;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -28,10 +29,12 @@ public class CreateResepRequest {
     @NotBlank(message = "Waktu makan wajib diisi")
     private String waktuMakan;
 
+    @NotBlank(message = "Deskripsi wajib diisi")
     private String deskripsi;
 
     @NotNull(message = "Target porsi wajib diisi")
-    @Positive(message = "Target porsi harus bernilai positif")
+    @Min(value = 1, message = "Target porsi minimal 1")
+    @Max(value = 1000, message = "Target porsi maksimal 1000")
     private Integer targetPorsi;
 
     @NotEmpty(message = "Daftar bahan resep tidak boleh kosong")

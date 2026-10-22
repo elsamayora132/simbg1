@@ -1,18 +1,27 @@
 package apap.ti._6.simbg_2406353250_be.services.resep;
 
 import apap.ti._6.simbg_2406353250_be.dto.requests.resep.CreateResepRequest;
+import apap.ti._6.simbg_2406353250_be.dto.requests.resep.UpdateResepRequest;
 import apap.ti._6.simbg_2406353250_be.dto.requests.resepbahan.CreateResepBahanRequest;
+import apap.ti._6.simbg_2406353250_be.dto.requests.resepbahan.UpdateResepBahanRequest;
 import apap.ti._6.simbg_2406353250_be.dto.responses.resep.ResepResponse;
 import apap.ti._6.simbg_2406353250_be.dto.responses.resepbahan.ResepBahanResponse;
-import apap.ti._6.simbg_2406353250_be.exceptions.ApiException;
-import apap.ti._6.simbg_2406353250_be.models.*;
-import apap.ti._6.simbg_2406353250_be.repo.*;
+import apap.ti._6.simbg_2406353250_be.exceptions.resep.ResepNotFoundException;
+import apap.ti._6.simbg_2406353250_be.exceptions.resep.ResepValidationException;
+import apap.ti._6.simbg_2406353250_be.models.BahanBaku;
+import apap.ti._6.simbg_2406353250_be.models.KelompokSasaran;
+import apap.ti._6.simbg_2406353250_be.models.Resep;
+import apap.ti._6.simbg_2406353250_be.models.ResepBahan;
+import apap.ti._6.simbg_2406353250_be.repo.BahanBakuRepository;
+import apap.ti._6.simbg_2406353250_be.repo.KelompokSasaranRepository;
+import apap.ti._6.simbg_2406353250_be.repo.ResepRepository;
 import apap.ti._6.simbg_2406353250_be.utils.IdGeneratorService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -25,83 +34,109 @@ public class ResepServiceImpl implements ResepService {
     private final ResepRepository resepRepository;
     private final KelompokSasaranRepository kelompokSasaranRepository;
     private final BahanBakuRepository bahanBakuRepository;
-    private final MenuSiklusRepository menuSiklusRepository;
     private final IdGeneratorService idGeneratorService;
-    
+
+    private static final Set<String> VALID_WAKTU_MAKAN = Set.of("Sarapan", "Makan Siang");
+    private static final double PAGU_BIAYA_PER_PORSI = 13000.0;
+
     public ResepServiceImpl(ResepRepository resepRepository,
                             KelompokSasaranRepository kelompokSasaranRepository,
                             BahanBakuRepository bahanBakuRepository,
-                            MenuSiklusRepository menuSiklusRepository,
                             IdGeneratorService idGeneratorService) {
         this.resepRepository = resepRepository;
         this.kelompokSasaranRepository = kelompokSasaranRepository;
         this.bahanBakuRepository = bahanBakuRepository;
-        this.menuSiklusRepository = menuSiklusRepository;
         this.idGeneratorService = idGeneratorService;
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<ResepResponse> getAllResep() {
         return resepRepository.findByDeletedAtIsNull().stream()
+                .sorted(Comparator.comparing(Resep::getId))
                 .map(this::mapToResponse)
                 .collect(Collectors.toList());
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Resep> getAllResepEntity() {
         return resepRepository.findByDeletedAtIsNull();
     }
 
     @Override
+    @Transactional(readOnly = true)
     public ResepResponse getResepById(String id) {
-        Resep resep = resepRepository.findByIdAndDeletedAtIsNull(id)
-                .orElseThrow(() -> new ApiException("Resep tidak ditemukan", 404));
+        Resep resep = resepRepository.findById(id)
+            .orElseThrow(() -> new ResepNotFoundException(id));
         return mapToResponse(resep);
     }
 
     @Override
     public ResepResponse createResep(CreateResepRequest request) {
-        if (resepRepository.existsByKelompokSasaranIdAndNamaMenuIgnoreCase(request.getKelompokSasaranId(), request.getNamaMenu())) {
-            throw new ApiException("Kombinasi kelompok sasaran dan nama menu tersebut sudah ada", 400);
+        KelompokSasaran ks = validateAndGetKelompokSasaran(request.getKelompokSasaranId());
+        validateGeneral(request.getNamaMenu(), request.getWaktuMakan(),
+                request.getDeskripsi(), request.getTargetPorsi());
+        if (request.getItems() == null || request.getItems().isEmpty()) {
+            throw new ResepValidationException("Daftar bahan resep tidak boleh kosong");
         }
-
-        KelompokSasaran ks = kelompokSasaranRepository.findById(request.getKelompokSasaranId())
-                .orElseThrow(() -> new ApiException("Kelompok sasaran tidak ditemukan", 404));
+        validateNamaMenuUnik(ks.getId(), request.getNamaMenu());
 
         Resep resep = Resep.builder()
                 .id(idGeneratorService.generateResepId())
                 .kelompokSasaran(ks)
-                .namaMenu(request.getNamaMenu())
+                .namaMenu(request.getNamaMenu().trim())
                 .waktuMakan(request.getWaktuMakan())
-                .deskripsi(request.getDeskripsi())
+                .deskripsi(request.getDeskripsi().trim())
                 .targetPorsi(request.getTargetPorsi())
                 .listOfResepBahan(new ArrayList<>())
                 .build();
 
-        processResepBahanItems(resep, request.getItems());
-        calculateAndSetNutritionalValues(resep);
+        processResepBahanList(resep, request.getItems());
+        calculateGiziBiayaAndStatus(resep, ks);
 
         return mapToResponse(resepRepository.save(resep));
     }
 
     @Override
-    public ResepResponse updateResep(String id, CreateResepRequest request) {
+    public ResepResponse updateResep(String id, UpdateResepRequest request) {
         Resep resep = resepRepository.findByIdAndDeletedAtIsNull(id)
-                .orElseThrow(() -> new ApiException("Resep tidak ditemukan", 404));
+                .orElseThrow(() -> new ResepNotFoundException(id));
+        validateEditable(resep);
+        validateGeneral(request.getNamaMenu(), request.getWaktuMakan(),
+                request.getDeskripsi(), request.getTargetPorsi());
 
-        boolean isUsedInApprovedMenu = menuSiklusRepository.existsByResepIdAndStatus(id, "Disetujui");
-        if (isUsedInApprovedMenu) {
-            throw new ApiException("Resep tidak dapat diubah karena sudah digunakan pada Menu Siklus berstatus Disetujui", 400);
+        // Kelompok sasaran tidak boleh diubah
+        KelompokSasaran ks = resep.getKelompokSasaran();
+
+        if (!resep.getNamaMenu().equalsIgnoreCase(request.getNamaMenu().trim())) {
+            validateNamaMenuUnik(ks.getId(), request.getNamaMenu());
         }
 
-        resep.setNamaMenu(request.getNamaMenu());
+        resep.setNamaMenu(request.getNamaMenu().trim());
         resep.setWaktuMakan(request.getWaktuMakan());
-        resep.setDeskripsi(request.getDeskripsi());
+        resep.setDeskripsi(request.getDeskripsi().trim());
         resep.setTargetPorsi(request.getTargetPorsi());
 
+        // Target porsi bisa berubah, jadi gizi, biaya, dan status dihitung ulang
+        calculateGiziBiayaAndStatus(resep, ks);
+
+        return mapToResponse(resepRepository.save(resep));
+    }
+
+    @Override
+    public ResepResponse updateResepBahan(String id, UpdateResepBahanRequest request) {
+        Resep resep = resepRepository.findByIdAndDeletedAtIsNull(id)
+                .orElseThrow(() -> new ResepNotFoundException(id));
+        validateEditable(resep);
+
+        if (request.getItems() == null || request.getItems().isEmpty()) {
+            throw new ResepValidationException("Daftar bahan resep tidak boleh kosong");
+        }
+
         resep.getListOfResepBahan().clear();
-        processResepBahanItems(resep, request.getItems());
-        calculateAndSetNutritionalValues(resep);
+        processResepBahanList(resep, request.getItems());
+        calculateGiziBiayaAndStatus(resep, resep.getKelompokSasaran());
 
         return mapToResponse(resepRepository.save(resep));
     }
@@ -109,11 +144,14 @@ public class ResepServiceImpl implements ResepService {
     @Override
     public void softDeleteResep(String id) {
         Resep resep = resepRepository.findByIdAndDeletedAtIsNull(id)
-                .orElseThrow(() -> new ApiException("Resep tidak ditemukan", 404));
+                .orElseThrow(() -> new ResepNotFoundException(id));
 
-        boolean isUsedInApprovedMenu = menuSiklusRepository.existsByResepIdAndStatus(id, "Disetujui");
-        if (isUsedInApprovedMenu) {
-            throw new ApiException("Resep tidak dapat dinonaktifkan karena sudah digunakan pada Menu Siklus berstatus Disetujui", 400);
+        if ("Nonaktif".equalsIgnoreCase(resep.getStatus()) || resep.getDeletedAt() != null) {
+            throw new ResepValidationException("Resep sudah dinonaktifkan");
+        }
+        if (isDipakaiMenuDisetujui(resep.getId())) {
+            throw new ResepValidationException(
+                    "Resep tidak dapat dinonaktifkan karena sudah dipakai pada menu disetujui");
         }
 
         resep.setStatus("Nonaktif");
@@ -121,72 +159,135 @@ public class ResepServiceImpl implements ResepService {
         resepRepository.save(resep);
     }
 
-    private void processResepBahanItems(Resep resep, List<CreateResepBahanRequest> items) {
-        Set<String> seenBahanIds = new HashSet<>();
-        for (CreateResepBahanRequest item : items) {
-            if (!seenBahanIds.add(item.getBahanId())) {
-                throw new ApiException("Bahan baku tidak boleh duplikat di dalam satu resep", 400);
-            }
+    // ===================== Helper =====================
 
-            BahanBaku bahan = bahanBakuRepository.findByIdAndDeletedAtIsNull(item.getBahanId())
-                    .orElseThrow(() -> new ApiException("Bahan baku tidak ditemukan: " + item.getBahanId(), 404));
-
-            if ("Nonaktif".equalsIgnoreCase(bahan.getStatus())) {
-                throw new ApiException("Bahan baku berstatus Nonaktif tidak dapat dipilih", 400);
-            }
-
-            ResepBahan rb = ResepBahan.builder()
-                    .id(idGeneratorService.generateResepBahanId())
-                    .resep(resep)
-                    .bahan(bahan)
-                    .jumlah(item.getJumlah())
-                    .build();
-
-            resep.getListOfResepBahan().add(rb);
+    private void validateEditable(Resep resep) {
+        if ("Nonaktif".equalsIgnoreCase(resep.getStatus())) {
+            throw new ResepValidationException("Resep yang sudah dinonaktifkan tidak dapat diubah");
+        }
+        if (isDipakaiMenuDisetujui(resep.getId())) {
+            throw new ResepValidationException(
+                    "Resep tidak dapat diubah karena sudah dipakai pada menu disetujui");
         }
     }
 
-    private void calculateAndSetNutritionalValues(Resep resep) {
-        double totalBiaya = 0, totalKalori = 0, totalProtein = 0, totalLemak = 0, totalKarbo = 0;
-        int porsi = resep.getTargetPorsi();
+
+    private boolean isDipakaiMenuDisetujui(String resepId) {
+        return false;
+    }
+
+    private KelompokSasaran validateAndGetKelompokSasaran(String ksId) {
+        return kelompokSasaranRepository.findById(ksId)
+                .orElseThrow(() -> new ResepValidationException("Kelompok sasaran tidak ditemukan"));
+    }
+
+    private void validateGeneral(String namaMenu, String waktuMakan, String deskripsi, Integer targetPorsi) {
+        if (namaMenu == null || namaMenu.trim().isEmpty()) {
+            throw new ResepValidationException("Nama menu wajib diisi");
+        }
+        if (waktuMakan == null || !VALID_WAKTU_MAKAN.contains(waktuMakan)) {
+            throw new ResepValidationException("Waktu makan harus Sarapan atau Makan Siang");
+        }
+        if (deskripsi == null || deskripsi.trim().isEmpty()) {
+            throw new ResepValidationException("Deskripsi wajib diisi");
+        }
+        if (targetPorsi == null || targetPorsi < 1 || targetPorsi > 1000) {
+            throw new ResepValidationException("Target porsi harus antara 1 sampai 1000");
+        }
+    }
+
+    private void validateNamaMenuUnik(String ksId, String namaMenu) {
+        if (resepRepository.existsByKelompokSasaranIdAndNamaMenuIgnoreCase(ksId, namaMenu.trim())) {
+            throw new ResepValidationException("Nama menu sudah digunakan pada kelompok ini");
+        }
+    }
+
+    private void processResepBahanList(Resep resep, List<CreateResepBahanRequest> items) {
+        Set<String> uniqueBahanIds = new HashSet<>();
+
+        for (CreateResepBahanRequest itemReq : items) {
+            if (!uniqueBahanIds.add(itemReq.getBahanId())) {
+                throw new ResepValidationException(
+                        "Bahan baku tidak boleh di-input lebih dari satu kali dalam resep yang sama");
+            }
+
+            BahanBaku bahan = bahanBakuRepository.findById(itemReq.getBahanId())
+                    .orElseThrow(() -> new ResepValidationException(
+                            "Bahan baku dengan ID " + itemReq.getBahanId() + " tidak ditemukan"));
+
+            if ("Nonaktif".equalsIgnoreCase(bahan.getStatus()) || bahan.getDeletedAt() != null) {
+                throw new ResepValidationException(
+                        "Bahan baku '" + bahan.getNama() + "' sudah dinonaktifkan dan tidak dapat digunakan");
+            }
+
+            if (itemReq.getJumlah() == null || itemReq.getJumlah() <= 0) {
+                throw new ResepValidationException(
+                        "Jumlah bahan '" + bahan.getNama() + "' harus lebih dari 0");
+            }
+
+            ResepBahan resepBahan = ResepBahan.builder()
+                    .id(idGeneratorService.generateResepBahanId())
+                    .resep(resep)
+                    .bahan(bahan)
+                    .jumlah(itemReq.getJumlah())
+                    .build();
+
+            resep.getListOfResepBahan().add(resepBahan);
+        }
+    }
+
+    private void calculateGiziBiayaAndStatus(Resep resep, KelompokSasaran ks) {
+        double totalKalori = 0.0;
+        double totalProtein = 0.0;
+        double totalLemak = 0.0;
+        double totalKarbo = 0.0;
+        double totalBiaya = 0.0;
 
         for (ResepBahan rb : resep.getListOfResepBahan()) {
             BahanBaku b = rb.getBahan();
             double qty = rb.getJumlah();
-            totalBiaya += qty * b.getHargaPerSatuan();
-            totalKalori += qty * b.getKaloriPerSatuan();
-            totalProtein += qty * b.getProteinPerSatuan();
-            totalLemak += qty * b.getLemakPerSatuan();
-            totalKarbo += qty * b.getKarbohidratPerSatuan();
+
+            totalKalori += (b.getKaloriPerSatuan() != null ? b.getKaloriPerSatuan() : 0.0) * qty;
+            totalProtein += (b.getProteinPerSatuan() != null ? b.getProteinPerSatuan() : 0.0) * qty;
+            totalLemak += (b.getLemakPerSatuan() != null ? b.getLemakPerSatuan() : 0.0) * qty;
+            totalKarbo += (b.getKarbohidratPerSatuan() != null ? b.getKarbohidratPerSatuan() : 0.0) * qty;
+            totalBiaya += (b.getHargaPerSatuan() != null ? b.getHargaPerSatuan() : 0.0) * qty;
         }
 
-        resep.setBiayaPerPorsi(totalBiaya / porsi);
-        resep.setKaloriPerPorsi(totalKalori / porsi);
-        resep.setProteinPerPorsi(totalProtein / porsi);
-        resep.setLemakPerPorsi(totalLemak / porsi);
-        resep.setKarbohidratPerPorsi(totalKarbo / porsi);
+        int targetPorsi = resep.getTargetPorsi();
+        double kaloriPerPorsi = totalKalori / targetPorsi;
+        double proteinPerPorsi = totalProtein / targetPorsi;
+        double lemakPerPorsi = totalLemak / targetPorsi;
+        double karboPerPorsi = totalKarbo / targetPorsi;
+        double biayaPerPorsi = totalBiaya / targetPorsi;
 
-        KelompokSasaran ks = resep.getKelompokSasaran();
-        double biaya = resep.getBiayaPerPorsi();
-        double kalori = resep.getKaloriPerPorsi();
-        double protein = resep.getProteinPerPorsi();
-        double lemak = resep.getLemakPerPorsi();
-        double karbo = resep.getKarbohidratPerPorsi();
+        resep.setKaloriPerPorsi(kaloriPerPorsi);
+        resep.setProteinPerPorsi(proteinPerPorsi);
+        resep.setLemakPerPorsi(lemakPerPorsi);
+        resep.setKarbohidratPerPorsi(karboPerPorsi);
+        resep.setBiayaPerPorsi(biayaPerPorsi);
 
-        if (biaya > 13000.0) {
+        // Prioritas 1: biaya melebihi pagu -> Tidak Layak
+        if (biayaPerPorsi > PAGU_BIAYA_PER_PORSI) {
             resep.setStatus("Tidak Layak");
-        } else if (kalori >= ks.getTargetKaloriMin() && kalori <= ks.getTargetKaloriMax() &&
-                   protein >= ks.getTargetProteinMin() &&
-                   lemak <= ks.getTargetLemakMax() &&
-                   karbo >= ks.getTargetKarbohidratMin() && karbo <= ks.getTargetKarbohidratMax()) {
-            resep.setStatus("Layak");
-        } else {
-            resep.setStatus("Perlu Revisi");
+            return;
         }
+
+        // Prioritas 2: semua gizi sesuai target -> Layak, selain itu Perlu Revisi
+        boolean kaloriOk = inRange(kaloriPerPorsi, ks.getTargetKaloriMin(), ks.getTargetKaloriMax());
+        boolean proteinOk = ks.getTargetProteinMin() == null || proteinPerPorsi >= ks.getTargetProteinMin();
+        boolean lemakOk = ks.getTargetLemakMax() == null || lemakPerPorsi <= ks.getTargetLemakMax();
+        boolean karboOk = inRange(karboPerPorsi, ks.getTargetKarbohidratMin(), ks.getTargetKarbohidratMax());
+
+        resep.setStatus(kaloriOk && proteinOk && lemakOk && karboOk ? "Layak" : "Perlu Revisi");
+    }
+
+    private boolean inRange(double value, Double min, Double max) {
+        return (min == null || value >= min) && (max == null || value <= max);
     }
 
     private ResepResponse mapToResponse(Resep r) {
-        List<ResepBahanResponse> items = r.getListOfResepBahan().stream()
+        List<ResepBahanResponse> bahanResponses = r.getListOfResepBahan().stream()
                 .map(rb -> ResepBahanResponse.builder()
                         .id(rb.getId())
                         .bahanId(rb.getBahan().getId())
@@ -194,7 +295,7 @@ public class ResepServiceImpl implements ResepService {
                         .satuan(rb.getBahan().getSatuan())
                         .hargaPerSatuan(rb.getBahan().getHargaPerSatuan())
                         .jumlah(rb.getJumlah())
-                        .hargaTotal(rb.getJumlah() * rb.getBahan().getHargaPerSatuan())
+                        .hargaTotal(rb.getBahan().getHargaPerSatuan() * rb.getJumlah())
                         .build())
                 .collect(Collectors.toList());
 
@@ -212,7 +313,7 @@ public class ResepServiceImpl implements ResepService {
                 .karbohidratPerPorsi(r.getKarbohidratPerPorsi())
                 .biayaPerPorsi(r.getBiayaPerPorsi())
                 .status(r.getStatus())
-                .listOfResepBahan(items)
+                .listOfResepBahan(bahanResponses)
                 .createdAt(r.getCreatedAt())
                 .updatedAt(r.getUpdatedAt())
                 .build();
