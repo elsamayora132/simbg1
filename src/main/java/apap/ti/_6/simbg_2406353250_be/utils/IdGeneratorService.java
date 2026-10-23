@@ -1,3 +1,4 @@
+
 package apap.ti._6.simbg_2406353250_be.utils;
 
 import apap.ti._6.simbg_2406353250_be.repo.BahanBakuRepository;
@@ -14,13 +15,16 @@ public class IdGeneratorService {
     private final ResepBahanRepository resepBahanRepository;
     private final MenuSiklusRepository menuSiklusRepository;
 
-    // Penghitung untuk ResepBahan dalam satu transaksi (data belum tersimpan saat dibuat berulang)
+    private long pendingBahanBaku = -1;
+    private long pendingResep = -1;
     private long pendingResepBahan = -1;
+    private long pendingMenuSiklus = -1;
 
-    public IdGeneratorService(BahanBakuRepository bahanBakuRepository,
-                              ResepRepository resepRepository,
-                              ResepBahanRepository resepBahanRepository,
-                              MenuSiklusRepository menuSiklusRepository) {
+    public IdGeneratorService(
+            BahanBakuRepository bahanBakuRepository,
+            ResepRepository resepRepository,
+            ResepBahanRepository resepBahanRepository,
+            MenuSiklusRepository menuSiklusRepository) {
         this.bahanBakuRepository = bahanBakuRepository;
         this.resepRepository = resepRepository;
         this.resepBahanRepository = resepBahanRepository;
@@ -28,26 +32,46 @@ public class IdGeneratorService {
     }
 
     public synchronized String generateBahanBakuId() {
-        return format("BHN", bahanBakuRepository.count() + 1);
+        pendingBahanBaku = generateNextId(
+                "BHN", bahanBakuRepository.count(),
+                pendingBahanBaku, bahanBakuRepository::existsById);
+        return format("BHN", pendingBahanBaku);
     }
 
     public synchronized String generateResepId() {
-        return format("RSP", resepRepository.count() + 1);
+        pendingResep = generateNextId(
+                "RSP", resepRepository.count(),
+                pendingResep, resepRepository::existsById);
+        return format("RSP", pendingResep);
     }
 
     public synchronized String generateResepBahanId() {
-        long next = resepBahanRepository.count() + 1;
-        // Jika dipanggil berulang sebelum save, lanjutkan dari nomor terakhir yang dikeluarkan
-        if (next <= pendingResepBahan) {
-            next = pendingResepBahan + 1;
-        }
-        pendingResepBahan = next;
-        return format("RSB", next);
+        pendingResepBahan = generateNextId(
+                "RSB", resepBahanRepository.count(),
+                pendingResepBahan, resepBahanRepository::existsById);
+        return format("RSB", pendingResepBahan);
     }
 
-    // Soft delete tidak menghapus baris, jadi count() sudah mencakup menu yang dibatalkan
     public synchronized String generateMenuSiklusId() {
-        return format("MNS", menuSiklusRepository.count() + 1);
+        pendingMenuSiklus = generateNextId(
+                "MNS", menuSiklusRepository.count(),
+                pendingMenuSiklus, menuSiklusRepository::existsById);
+        return format("MNS", pendingMenuSiklus);
+    }
+
+    private long generateNextId(
+            String prefix,
+            long count,
+            long pending,
+            java.util.function.Predicate<String> existsById) {
+
+        long next = Math.max(count, pending) + 1;
+
+        while (existsById.test(format(prefix, next))) {
+            next++;
+        }
+
+        return next;
     }
 
     private String format(String prefix, long number) {

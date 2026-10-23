@@ -4,6 +4,7 @@ import apap.ti._6.simbg_2406353250_be.models.*;
 import apap.ti._6.simbg_2406353250_be.repo.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -29,6 +30,7 @@ public class DataSeeder implements CommandLineRunner {
     }
 
     @Override
+    @Transactional
     public void run(String... args) throws Exception {
         if (kelompokSasaranRepository.count() == 0) {
             seedKelompokSasaran();
@@ -104,7 +106,7 @@ public class DataSeeder implements CommandLineRunner {
             // Protein Nabati
             BahanBaku.builder().id("BHN0008").nama("Tahu Putih").kategori("Protein Nabati").satuan("GRAM")
                 .hargaPerSatuan(10.0).kaloriPerSatuan(0.76).proteinPerSatuan(0.08).lemakPerSatuan(0.048).karbohidratPerSatuan(0.019).status("Tersedia").build(),
-            BahanBaku.builder().id("BHN0009").nama("Tempe Kedai").kategori("Protein Nabati").satuan("GRAM")
+            BahanBaku.builder().id("BHN0009").nama("Tempe Kedelai").kategori("Protein Nabati").satuan("GRAM")
                 .hargaPerSatuan(12.0).kaloriPerSatuan(1.93).proteinPerSatuan(0.19).lemakPerSatuan(0.11).karbohidratPerSatuan(0.09).status("Tersedia").build(),
 
             // Sayur & Buah
@@ -148,23 +150,26 @@ public class DataSeeder implements CommandLineRunner {
         List<Resep> resepList = new ArrayList<>();
 
         // RSP0001 - LAYAK (PAUD)
+        // 100g Beras, 50g Ayam, 30g Wortel per porsi
         Resep r1 = Resep.builder().id("RSP0001").kelompokSasaran(paud).namaMenu("Nasi Tim Ayam Wortel").waktuMakan("Sarapan")
                 .deskripsi("Nasi tim bergizi kaya protein").targetPorsi(100).listOfResepBahan(new ArrayList<>()).build();
         r1.getListOfResepBahan().add(ResepBahan.builder().id("RSB0001").resep(r1).bahan(beras).jumlah(10000.0).build());
         r1.getListOfResepBahan().add(ResepBahan.builder().id("RSB0002").resep(r1).bahan(ayam).jumlah(5000.0).build());
         r1.getListOfResepBahan().add(ResepBahan.builder().id("RSB0003").resep(r1).bahan(wortel).jumlah(3000.0).build());
-        r1.setKaloriPerPorsi(390.0); r1.setProteinPerPorsi(20.5); r1.setLemakPerPorsi(8.0); r1.setKarbohidratPerPorsi(50.0); r1.setBiayaPerPorsi(4110.0); r1.setStatus("Layak");
+        r1.setKaloriPerPorsi(491.8); r1.setProteinPerPorsi(20.77); r1.setLemakPerPorsi(8.06); r1.setKarbohidratPerPorsi(83.0); r1.setBiayaPerPorsi(4110.0); r1.setStatus("Layak");
         resepList.add(r1);
 
         // RSP0002 - PERLU REVISI (PAUD)
+        // 100g Beras, 20g Wortel per porsi (Kurang Protein)
         Resep r2 = Resep.builder().id("RSP0002").kelompokSasaran(paud).namaMenu("Nasi Polos Wortel").waktuMakan("Sarapan")
                 .deskripsi("Nasi dan sayur wortel hemat").targetPorsi(100).listOfResepBahan(new ArrayList<>()).build();
         r2.getListOfResepBahan().add(ResepBahan.builder().id("RSB0004").resep(r2).bahan(beras).jumlah(10000.0).build());
         r2.getListOfResepBahan().add(ResepBahan.builder().id("RSB0005").resep(r2).bahan(wortel).jumlah(2000.0).build());
-        r2.setKaloriPerPorsi(368.0); r2.setProteinPerPorsi(7.2); r2.setLemakPerPorsi(1.0); r2.setKarbohidratPerPorsi(50.0); r2.setBiayaPerPorsi(1740.0); r2.setStatus("Perlu Revisi");
+        r2.setKaloriPerPorsi(368.2); r2.setProteinPerPorsi(7.18); r2.setLemakPerPorsi(1.04); r2.setKarbohidratPerPorsi(82.0); r2.setBiayaPerPorsi(1740.0); r2.setStatus("Perlu Revisi");
         resepList.add(r2);
 
         // RSP0003 - TIDAK LAYAK (PAUD - Overbudget)
+        // 100g Wagyu per porsi
         Resep r3 = Resep.builder().id("RSP0003").kelompokSasaran(paud).namaMenu("Steak Wagyu Premium").waktuMakan("Makan Siang")
                 .deskripsi("Sajian daging wagyu empuk").targetPorsi(100).listOfResepBahan(new ArrayList<>()).build();
         r3.getListOfResepBahan().add(ResepBahan.builder().id("RSB0006").resep(r3).bahan(wagyu).jumlah(10000.0).build());
@@ -172,53 +177,60 @@ public class DataSeeder implements CommandLineRunner {
         resepList.add(r3);
 
         // RSP0004 - LAYAK (SD)
+        // 120g Beras, 1 Butir Telur per porsi
         Resep r4 = Resep.builder().id("RSP0004").kelompokSasaran(sd).namaMenu("Nasi Kuning Telur Dadar").waktuMakan("Sarapan")
                 .deskripsi("Nasi kuning harum dengan telur").targetPorsi(100).listOfResepBahan(new ArrayList<>()).build();
         r4.getListOfResepBahan().add(ResepBahan.builder().id("RSB0007").resep(r4).bahan(beras).jumlah(12000.0).build());
         r4.getListOfResepBahan().add(ResepBahan.builder().id("RSB0008").resep(r4).bahan(telur).jumlah(100.0).build());
-        r4.setKaloriPerPorsi(510.0); r4.setProteinPerPorsi(15.5); r4.setLemakPerPorsi(6.2); r4.setKarbohidratPerPorsi(78.0); r4.setBiayaPerPorsi(3800.0); r4.setStatus("Layak");
+        r4.setKaloriPerPorsi(510.0); r4.setProteinPerPorsi(14.4); r4.setLemakPerPorsi(6.2); r4.setKarbohidratPerPorsi(96.6); r4.setBiayaPerPorsi(3800.0); r4.setStatus("Layak");
         resepList.add(r4);
 
         // RSP0005 - LAYAK (SD)
+        // 100g Beras, 80g Ikan Kembung, 30g Wortel per porsi
         Resep r5 = Resep.builder().id("RSP0005").kelompokSasaran(sd).namaMenu("Sup Ikan Kembung").waktuMakan("Makan Siang")
                 .deskripsi("Sup bening segar kaya omega 3").targetPorsi(100).listOfResepBahan(new ArrayList<>()).build();
-        r5.getListOfResepBahan().add(ResepBahan.builder().id("RSB0009").resep(r5).bahan(ikan).jumlah(8000.0).build());
-        r5.getListOfResepBahan().add(ResepBahan.builder().id("RSB0010").resep(r5).bahan(wortel).jumlah(3000.0).build());
-        r5.setKaloriPerPorsi(520.0); r5.setProteinPerPorsi(18.0); r5.setLemakPerPorsi(3.5); r5.setKarbohidratPerPorsi(72.0); r5.setBiayaPerPorsi(3160.0); r5.setStatus("Layak");
+        r5.getListOfResepBahan().add(ResepBahan.builder().id("RSB0009").resep(r5).bahan(beras).jumlah(10000.0).build());
+        r5.getListOfResepBahan().add(ResepBahan.builder().id("RSB0010").resep(r5).bahan(ikan).jumlah(8000.0).build());
+        r5.getListOfResepBahan().add(ResepBahan.builder().id("RSB0011").resep(r5).bahan(wortel).jumlah(3000.0).build());
+        r5.setKaloriPerPorsi(472.3); r5.setProteinPerPorsi(24.07); r5.setLemakPerPorsi(3.78); r5.setKarbohidratPerPorsi(83.0); r5.setBiayaPerPorsi(4660.0); r5.setStatus("Layak");
         resepList.add(r5);
 
         // RSP0006 - PERLU REVISI (SMP)
+        // 150g Kentang, 50g Tahu per porsi
         Resep r6 = Resep.builder().id("RSP0006").kelompokSasaran(smp).namaMenu("Perkedel Kentang Tahu").waktuMakan("Sarapan")
                 .deskripsi("Karbohidrat kentang olahan").targetPorsi(100).listOfResepBahan(new ArrayList<>()).build();
-        r6.getListOfResepBahan().add(ResepBahan.builder().id("RSB0011").resep(r6).bahan(kentang).jumlah(15000.0).build());
-        r6.getListOfResepBahan().add(ResepBahan.builder().id("RSB0012").resep(r6).bahan(tahu).jumlah(5000.0).build());
-        r6.setKaloriPerPorsi(480.0); r6.setProteinPerPorsi(10.0); r6.setLemakPerPorsi(2.5); r6.setKarbohidratPerPorsi(76.0); r6.setBiayaPerPorsi(3500.0); r6.setStatus("Perlu Revisi");
+        r6.getListOfResepBahan().add(ResepBahan.builder().id("RSB0012").resep(r6).bahan(kentang).jumlah(15000.0).build());
+        r6.getListOfResepBahan().add(ResepBahan.builder().id("RSB0013").resep(r6).bahan(tahu).jumlah(5000.0).build());
+        r6.setKaloriPerPorsi(153.5); r6.setProteinPerPorsi(7.0); r6.setLemakPerPorsi(2.55); r6.setKarbohidratPerPorsi(26.45); r6.setBiayaPerPorsi(3500.0); r6.setStatus("Perlu Revisi");
         resepList.add(r6);
 
         // RSP0007 - LAYAK (SMP)
+        // 130g Beras, 60g Ayam per porsi
         Resep r7 = Resep.builder().id("RSP0007").kelompokSasaran(smp).namaMenu("Nasi Goreng Ayam").waktuMakan("Sarapan")
                 .deskripsi("Nasi goreng lezat tinggi kalori").targetPorsi(100).listOfResepBahan(new ArrayList<>()).build();
-        r7.getListOfResepBahan().add(ResepBahan.builder().id("RSB0013").resep(r7).bahan(beras).jumlah(13000.0).build());
-        r7.getListOfResepBahan().add(ResepBahan.builder().id("RSB0014").resep(r7).bahan(ayam).jumlah(6000.0).build());
-        r7.setKaloriPerPorsi(610.0); r7.setProteinPerPorsi(25.3); r7.setLemakPerPorsi(9.7); r7.setKarbohidratPerPorsi(81.0); r7.setBiayaPerPorsi(4650.0); r7.setStatus("Layak");
+        r7.getListOfResepBahan().add(ResepBahan.builder().id("RSB0014").resep(r7).bahan(beras).jumlah(13000.0).build());
+        r7.getListOfResepBahan().add(ResepBahan.builder().id("RSB0015").resep(r7).bahan(ayam).jumlah(6000.0).build());
+        r7.setKaloriPerPorsi(611.4); r7.setProteinPerPorsi(25.3); r7.setLemakPerPorsi(9.7); r7.setKarbohidratPerPorsi(104.0); r7.setBiayaPerPorsi(4650.0); r7.setStatus("Layak");
         resepList.add(r7);
 
         // RSP0008 - LAYAK (SMA)
+        // 140g Beras, 60g Ayam, 40g Tempe per porsi
         Resep r8 = Resep.builder().id("RSP0008").kelompokSasaran(sma).namaMenu("Nasi Semur Ayam Tempe").waktuMakan("Makan Siang")
                 .deskripsi("Menu lengkap manis gurih").targetPorsi(100).listOfResepBahan(new ArrayList<>()).build();
-        r8.getListOfResepBahan().add(ResepBahan.builder().id("RSB0015").resep(r8).bahan(beras).jumlah(14000.0).build());
-        r8.getListOfResepBahan().add(ResepBahan.builder().id("RSB0016").resep(r8).bahan(ayam).jumlah(6000.0).build());
-        r8.getListOfResepBahan().add(ResepBahan.builder().id("RSB0017").resep(r8).bahan(tempe).jumlah(4000.0).build());
-        r8.setKaloriPerPorsi(650.0); r8.setProteinPerPorsi(28.0); r8.setLemakPerPorsi(11.0); r8.setKarbohidratPerPorsi(88.0); r8.setBiayaPerPorsi(5280.0); r8.setStatus("Layak");
+        r8.getListOfResepBahan().add(ResepBahan.builder().id("RSB0016").resep(r8).bahan(beras).jumlah(14000.0).build());
+        r8.getListOfResepBahan().add(ResepBahan.builder().id("RSB0017").resep(r8).bahan(ayam).jumlah(6000.0).build());
+        r8.getListOfResepBahan().add(ResepBahan.builder().id("RSB0018").resep(r8).bahan(tempe).jumlah(4000.0).build());
+        r8.setKaloriPerPorsi(724.6); r8.setProteinPerPorsi(33.6); r8.setLemakPerPorsi(14.2); r8.setKarbohidratPerPorsi(115.6); r8.setBiayaPerPorsi(5280.0); r8.setStatus("Layak");
         resepList.add(r8);
 
         // RSP0009 - LAYAK (Ibu Hamil / 3B)
+        // 120g Beras, 1.5 Butir Telur, 50g Bayam per porsi
         Resep r9 = Resep.builder().id("RSP0009").kelompokSasaran(bumil).namaMenu("Nasi Sup Bayam Telur").waktuMakan("Sarapan")
                 .deskripsi("Kaya asam folat dan zat besi").targetPorsi(100).listOfResepBahan(new ArrayList<>()).build();
-        r9.getListOfResepBahan().add(ResepBahan.builder().id("RSB0018").resep(r9).bahan(beras).jumlah(12000.0).build());
-        r9.getListOfResepBahan().add(ResepBahan.builder().id("RSB0019").resep(r9).bahan(telur).jumlah(150.0).build());
-        r9.getListOfResepBahan().add(ResepBahan.builder().id("RSB0020").resep(r9).bahan(bayam).jumlah(5000.0).build());
-        r9.setKaloriPerPorsi(680.0); r9.setProteinPerPorsi(22.0); r9.setLemakPerPorsi(10.5); r9.setKarbohidratPerPorsi(92.0); r9.setBiayaPerPorsi(5300.0); r9.setStatus("Layak");
+        r9.getListOfResepBahan().add(ResepBahan.builder().id("RSB0019").resep(r9).bahan(beras).jumlah(12000.0).build());
+        r9.getListOfResepBahan().add(ResepBahan.builder().id("RSB0020").resep(r9).bahan(telur).jumlah(150.0).build());
+        r9.getListOfResepBahan().add(ResepBahan.builder().id("RSB0021").resep(r9).bahan(bayam).jumlah(5000.0).build());
+        r9.setKaloriPerPorsi(560.5); r9.setProteinPerPorsi(18.85); r9.setLemakPerPorsi(8.9); r9.setKarbohidratPerPorsi(98.7); r9.setBiayaPerPorsi(5300.0); r9.setStatus("Layak");
         resepList.add(r9);
 
         // RSP0010 - NONAKTIF (Soft Delete)
@@ -265,12 +277,12 @@ public class DataSeeder implements CommandLineRunner {
                 .status("Kedaluwarsa")
                 .build(),
 
-            // CASE 2: DISETUJUI (Status Disetujui untuk pengujian penguncian resep & rotasi 5 hari)
+            // CASE 2: DISETUJUI (Status Disetujui untuk penguncian resep & rotasi 5 hari)
             MenuSiklus.builder()
                 .id("MNS0003")
                 .kelompokSasaran(sd)
                 .resep(rsp4)
-                .tanggal(today.minusDays(2)) // Terjadi di H-2 (Akan memicu error rotasi jika RSP0004 dipakai lagi dalam 5 hari ke depan)
+                .tanggal(today.minusDays(2))
                 .targetPenerima(150)
                 .status("Disetujui")
                 .build(),
@@ -279,12 +291,12 @@ public class DataSeeder implements CommandLineRunner {
                 .id("MNS0004")
                 .kelompokSasaran(sd)
                 .resep(rsp5)
-                .tanggal(today.plusDays(1)) // Besok
+                .tanggal(today.plusDays(1))
                 .targetPenerima(150)
                 .status("Disetujui")
                 .build(),
 
-            // CASE 3: DRAFT (Siap untuk diajukan / di-submit)
+            // CASE 3: DRAFT
             MenuSiklus.builder()
                 .id("MNS0005")
                 .kelompokSasaran(paud)

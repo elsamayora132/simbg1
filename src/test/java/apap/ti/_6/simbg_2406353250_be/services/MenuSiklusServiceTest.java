@@ -25,13 +25,14 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 
 import java.time.LocalDate;
-
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -117,27 +118,26 @@ class MenuSiklusServiceTest {
     @Test
     @DisplayName("GIVEN ID valid WHEN getMenuSiklusById THEN kembalikan detail response")
     void getMenuSiklusById_Success() {
-        when(menuSiklusRepository.findByIdAndDeletedAtIsNull("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
+        when(menuSiklusRepository.findById("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
 
         MenuSiklusResponse result = menuSiklusService.getMenuSiklusById("MNS0001");
 
         assertNotNull(result);
         assertEquals("MNS0001", result.getId());
-        assertNotNull(result.getListOfBahan());
-        verify(menuSiklusRepository, times(1)).findByIdAndDeletedAtIsNull("MNS0001");
+        verify(menuSiklusRepository, times(1)).findById("MNS0001");
     }
 
     @Test
     @DisplayName("GIVEN ID tidak ada WHEN getMenuSiklusById THEN lempar MenuSiklusNotFoundException 404")
     void getMenuSiklusById_NotFound_ThrowsException() {
-        when(menuSiklusRepository.findByIdAndDeletedAtIsNull("MNS9999")).thenReturn(Optional.empty());
+        when(menuSiklusRepository.findById("MNS9999")).thenReturn(Optional.empty());
 
         MenuSiklusNotFoundException exception = assertThrows(MenuSiklusNotFoundException.class, () -> {
             menuSiklusService.getMenuSiklusById("MNS9999");
         });
 
         assertEquals(HttpStatus.NOT_FOUND, exception.getStatus());
-        verify(menuSiklusRepository, times(1)).findByIdAndDeletedAtIsNull("MNS9999");
+        verify(menuSiklusRepository, times(1)).findById("MNS9999");
     }
 
     // ==================== CREATE TESTS ====================
@@ -230,7 +230,7 @@ class MenuSiklusServiceTest {
     @Test
     @DisplayName("GIVEN status Draft WHEN ajukanMenuSiklus THEN ubah status ke Review")
     void ajukanMenuSiklus_Success() {
-        when(menuSiklusRepository.findByIdAndDeletedAtIsNull("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
+        when(menuSiklusRepository.findById("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
         when(menuSiklusRepository.save(any(MenuSiklus.class))).thenAnswer(i -> i.getArgument(0));
 
         MenuSiklusResponse result = menuSiklusService.ajukanMenuSiklus("MNS0001");
@@ -243,9 +243,10 @@ class MenuSiklusServiceTest {
     @DisplayName("GIVEN status bukan Draft WHEN ajukanMenuSiklus THEN lempar ApiException 400")
     void ajukanMenuSiklus_NotDraft_ThrowsException() {
         menuSiklusSample.setStatus("Disetujui");
-        when(menuSiklusRepository.findByIdAndDeletedAtIsNull("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
+        when(menuSiklusRepository.findById("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
 
-        assertThrows(ApiException.class, () -> menuSiklusService.ajukanMenuSiklus("MNS0001"));
+        ApiException exception = assertThrows(ApiException.class, () -> menuSiklusService.ajukanMenuSiklus("MNS0001"));
+        assertEquals(HttpStatus.BAD_REQUEST, exception.getStatus());
     }
 
     @Test
@@ -254,7 +255,7 @@ class MenuSiklusServiceTest {
         menuSiklusSample.setStatus("Review");
         ReviewMenuSiklusRequest request = new ReviewMenuSiklusRequest("Setujui");
 
-        when(menuSiklusRepository.findByIdAndDeletedAtIsNull("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
+        when(menuSiklusRepository.findById("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
         when(menuSiklusRepository.save(any(MenuSiklus.class))).thenAnswer(i -> i.getArgument(0));
 
         MenuSiklusResponse result = menuSiklusService.reviewMenuSiklus("MNS0001", request);
@@ -268,7 +269,7 @@ class MenuSiklusServiceTest {
         menuSiklusSample.setStatus("Review");
         ReviewMenuSiklusRequest request = new ReviewMenuSiklusRequest("Tolak");
 
-        when(menuSiklusRepository.findByIdAndDeletedAtIsNull("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
+        when(menuSiklusRepository.findById("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
         when(menuSiklusRepository.save(any(MenuSiklus.class))).thenAnswer(i -> i.getArgument(0));
 
         MenuSiklusResponse result = menuSiklusService.reviewMenuSiklus("MNS0001", request);
@@ -281,7 +282,7 @@ class MenuSiklusServiceTest {
     @Test
     @DisplayName("GIVEN status Draft/Review WHEN softDeleteMenuSiklus THEN set status Dibatalkan dan deletedAt")
     void softDeleteMenuSiklus_Success() {
-        when(menuSiklusRepository.findByIdAndDeletedAtIsNull("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
+        when(menuSiklusRepository.findById("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
 
         menuSiklusService.softDeleteMenuSiklus("MNS0001");
 
@@ -291,12 +292,24 @@ class MenuSiklusServiceTest {
     }
 
     @Test
+    @DisplayName("GIVEN menu sudah pernah dibatalkan WHEN softDeleteMenuSiklus THEN lempar ApiException 400")
+    void softDeleteMenuSiklus_AlreadyDeleted_ThrowsException() {
+        menuSiklusSample.setStatus("Dibatalkan");
+        menuSiklusSample.setDeletedAt(LocalDateTime.now());
+        when(menuSiklusRepository.findById("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
+
+        ApiException exception = assertThrows(ApiException.class, () -> menuSiklusService.softDeleteMenuSiklus("MNS0001"));
+        assertEquals(HttpStatus.BAD_REQUEST, exception.getStatus());
+    }
+
+    @Test
     @DisplayName("GIVEN status sudah Disetujui WHEN softDeleteMenuSiklus THEN lempar ApiException 400")
     void softDeleteMenuSiklus_AlreadyDisetujui_ThrowsException() {
         menuSiklusSample.setStatus("Disetujui");
-        when(menuSiklusRepository.findByIdAndDeletedAtIsNull("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
+        when(menuSiklusRepository.findById("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
 
-        assertThrows(ApiException.class, () -> menuSiklusService.softDeleteMenuSiklus("MNS0001"));
+        ApiException exception = assertThrows(ApiException.class, () -> menuSiklusService.softDeleteMenuSiklus("MNS0001"));
+        assertEquals(HttpStatus.BAD_REQUEST, exception.getStatus());
     }
 
     // ==================== STATISTIK TESTS ====================
@@ -322,7 +335,7 @@ class MenuSiklusServiceTest {
     @DisplayName("GIVEN period kuartalan dan tahun valid WHEN getStatistik THEN hitung 4 kuartal statistik")
     void getStatistik_Kuartalan_Success() {
         menuSiklusSample.setStatus("Disetujui");
-        menuSiklusSample.setTanggal(LocalDate.of(2026, 4, 10)); // Kuartal 2
+        menuSiklusSample.setTanggal(LocalDate.of(2026, 4, 10));
 
         when(menuSiklusRepository.findByDeletedAtIsNull()).thenReturn(List.of(menuSiklusSample));
 
@@ -337,6 +350,7 @@ class MenuSiklusServiceTest {
     @Test
     @DisplayName("GIVEN period tidak valid WHEN getStatistik THEN lempar ApiException 400")
     void getStatistik_InvalidPeriod_ThrowsException() {
-        assertThrows(ApiException.class, () -> menuSiklusService.getStatistik("tahunan", "2026"));
+        ApiException exception = assertThrows(ApiException.class, () -> menuSiklusService.getStatistik("tahunan", "2026"));
+        assertEquals(HttpStatus.BAD_REQUEST, exception.getStatus());
     }
 }
