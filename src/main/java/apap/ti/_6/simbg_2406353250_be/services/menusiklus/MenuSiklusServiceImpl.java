@@ -24,10 +24,12 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
+// Implementasi layanan manajemen menu siklus
 @Service
 @Transactional
 public class MenuSiklusServiceImpl implements MenuSiklusService {
 
+    // Konstanta nama bulan untuk agregasi statistik bulanan
     private static final String[] NAMA_BULAN = {
             "Januari", "Februari", "Maret", "April", "Mei", "Juni",
             "Juli", "Agustus", "September", "Oktober", "November", "Desember"
@@ -38,6 +40,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
     private final ResepRepository resepRepository;
     private final IdGeneratorService idGeneratorService;
 
+    // Dependency Injection via constructor
     public MenuSiklusServiceImpl(MenuSiklusRepository menuSiklusRepository,
                                   KelompokSasaranRepository kelompokSasaranRepository,
                                   ResepRepository resepRepository,
@@ -48,60 +51,71 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
         this.idGeneratorService = idGeneratorService;
     }
 
+    // Mengambil seluruh menu siklus aktif (belum dihapus secara soft delete)
     @Override
     @Transactional(readOnly = true)
     public List<MenuSiklusResponse> getAllMenuSiklus() {
         return menuSiklusRepository.findByDeletedAtIsNull().stream()
+                // Urutkan berdasarkan tanggal terbaru lalu ID terbesar
                 .sorted(Comparator.comparing(MenuSiklus::getTanggal).reversed()
                         .thenComparing(MenuSiklus::getId, Comparator.reverseOrder()))
                 .map(m -> mapToResponse(m, false))
                 .collect(Collectors.toList());
     }
 
+    // Mengambil seluruh entitas menu siklus aktif tanpa pemetaan DTO
     @Override
     @Transactional(readOnly = true)
     public List<MenuSiklus> getAllMenuSiklusEntity() {
         return menuSiklusRepository.findByDeletedAtIsNull();
     }
 
+    // Mengambil detail menu siklus berdasarkan ID
     @Override
     @Transactional(readOnly = true)
     public MenuSiklusResponse getMenuSiklusById(String id) {
         return mapToResponse(cariMenu(id), true);
     }
 
+    // Membuat penjadwalan menu siklus baru dengan serangkaian validasi bisnis
     @Override
     public MenuSiklusResponse createMenuSiklus(CreateMenuSiklusRequest request) {
+        // Validasi keberadaan Kelompok Sasaran
         KelompokSasaran ks = kelompokSasaranRepository.findById(request.getKelompokSasaranId())
                 .orElseThrow(() -> new ApiException("Kelompok sasaran tidak ditemukan", 404));
 
+        // Validasi keberadaan Resep aktif
         Resep resep = resepRepository.findByIdAndDeletedAtIsNull(request.getResepId())
                 .orElseThrow(() -> new ApiException("Resep tidak ditemukan", 404));
 
+        // Validasi kesesuaian Kelompok Sasaran pada resep
         if (!resep.getKelompokSasaran().getId().equals(ks.getId())) {
             throw new ApiException("Resep harus milik kelompok sasaran yang dipilih", 400);
         }
 
-        // Ketentuan Soal: Hanya resep berstatus 'Layak' yang boleh dijadwalkan pada MenuSiklus
+        // Hanya resep berstatus 'Layak' yang boleh dijadwalkan
         if (!"Layak".equalsIgnoreCase(resep.getStatus())) {
             throw new ApiException("Hanya resep berstatus 'Layak' yang dapat dijadwalkan", 400);
         }
 
+        // Validasi tanggal penjadwalan tidak boleh di masa lalu
         if (request.getTanggal().isBefore(LocalDate.now())) {
             throw new ApiException("Tanggal tidak boleh berada di masa lalu", 400);
         }
 
+        // Validasi batas rentang target penerima (1 - 1000)
         if (request.getTargetPenerima() == null
                 || request.getTargetPenerima() < 1 || request.getTargetPenerima() > 1000) {
             throw new ApiException("Target penerima harus antara 1 sampai 1000", 400);
         }
 
-       
+        // Validasi keunikan menu siklus per kelompok sasaran per hari
         if (menuSiklusRepository.existsByKelompokSasaranIdAndTanggalAndStatusNot(
                 ks.getId(), request.getTanggal(), "Dibatalkan")) {
             throw new ApiException("Pada tanggal tersebut kelompok ini sudah memiliki menu siklus", 400);
         }
 
+        // Validasi aturan rotasi resep (resep yang sama tidak boleh digunakan dalam 5 hari terakhir)
         LocalDate batasAwal = request.getTanggal().minusDays(5);
         LocalDate batasAkhir = request.getTanggal().minusDays(1);
         if (menuSiklusRepository.existsByKelompokSasaranIdAndResepIdAndTanggalBetweenAndStatusNot(
@@ -109,6 +123,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
             throw new ApiException("Resep sudah digunakan dalam 5 hari terakhir", 400);
         }
 
+        // Inisialisasi entitas MenuSiklus baru dengan status awal 'Draft'
         MenuSiklus menu = MenuSiklus.builder()
                 .id(idGeneratorService.generateMenuSiklusId())
                 .kelompokSasaran(ks)
@@ -121,6 +136,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
         return mapToResponse(menuSiklusRepository.save(menu), true);
     }
 
+    // Mengajukan menu siklus dari 'Draft' menjadi 'Review'
     @Override
     public MenuSiklusResponse ajukanMenuSiklus(String id) {
         MenuSiklus menu = cariMenu(id);
@@ -133,6 +149,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
         return mapToResponse(menuSiklusRepository.save(menu), true);
     }
 
+    // Meninjau menu siklus (Menyetujui atau Menolak)
     @Override
     public MenuSiklusResponse reviewMenuSiklus(String id, ReviewMenuSiklusRequest request) {
         MenuSiklus menu = cariMenu(id);
@@ -153,11 +170,13 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
         return mapToResponse(menuSiklusRepository.save(menu), true);
     }
 
-   @Override
+    // Membatalkan menu siklus menggunakan mekanisme Soft Delete
+    @Override
     public void softDeleteMenuSiklus(String id) {
         MenuSiklus menu = menuSiklusRepository.findById(id)
                 .orElseThrow(() -> new MenuSiklusNotFoundException(id));
 
+        // Hanya menu yang belum disetujui/ditolak yang dapat dibatalkan
         boolean dapatDibatalkan = "Draft".equalsIgnoreCase(menu.getStatus())
                 || "Review".equalsIgnoreCase(menu.getStatus());
         if (!dapatDibatalkan) {
@@ -169,14 +188,16 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
         menuSiklusRepository.save(menu);
     }
 
-
+    // Menghitung statistik resep dan biaya berdasarkan periode (bulanan/kuartalan)
     @Override
     @Transactional(readOnly = true)
     public List<StatistikMenuResponse> getStatistik(String period, String year) {
+        // Validasi jenis periode
         if (period == null || !(period.equalsIgnoreCase("bulanan") || period.equalsIgnoreCase("kuartalan"))) {
             throw new ApiException("Parameter period tidak valid, gunakan bulanan atau kuartalan", 400);
         }
 
+        // Validasi format angka tahun
         int tahun;
         try {
             tahun = Integer.parseInt(year == null ? "" : year.trim());
@@ -184,6 +205,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
             throw new ApiException("Parameter year tidak valid", 400);
         }
 
+        // Validasi rentang tahun logis
         if (tahun < 1900 || tahun > 2200) {
             throw new ApiException("Parameter year tidak valid", 400);
         }
@@ -193,6 +215,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
         int[] jumlah = new int[jumlahPeriode];
         double[] total = new double[jumlahPeriode];
 
+        // Agregasi jumlah menu dan total biaya per porsi untuk menu yang disetujui pada tahun tersebut
         for (MenuSiklus m : menuSiklusRepository.findByDeletedAtIsNull()) {
             if (!"Disetujui".equalsIgnoreCase(m.getStatus()) || m.getTanggal().getYear() != tahun) continue;
             int bulan = m.getTanggal().getMonthValue() - 1;
@@ -201,10 +224,11 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
             total[idx] += m.getResep().getBiayaPerPorsi() != null ? m.getResep().getBiayaPerPorsi() : 0.0;
         }
 
+        // Menyusun DTO statistik hasil komputasi
         List<StatistikMenuResponse> hasil = new ArrayList<>();
         for (int i = 0; i < jumlahPeriode; i++) {
             Double rata = jumlah[i] > 0 ? Math.round(total[i] / jumlah[i] * 100.0) / 100.0 : null;
-            // FIX: Pembulatan total biaya ke 2 angka desimal untuk menghindari isu floating-point Java
+            // Pembulatan total biaya ke 2 angka desimal untuk menghindari isu floating-point Java
             double totalRounded = Math.round(total[i] * 100.0) / 100.0;
 
             hasil.add(StatistikMenuResponse.builder()
@@ -218,11 +242,13 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
         return hasil;
     }
 
+    // Helper privat untuk pencarian menu berdasarkan ID
     private MenuSiklus cariMenu(String id) {
         return menuSiklusRepository.findById(id)
                 .orElseThrow(() -> new MenuSiklusNotFoundException(id));
     }
 
+    // Helper privat untuk memetakan entitas MenuSiklus ke DTO MenuSiklusResponse
     private MenuSiklusResponse mapToResponse(MenuSiklus m, boolean detail) {
         Resep r = m.getResep();
         double biaya = r.getBiayaPerPorsi() != null ? r.getBiayaPerPorsi() : 0.0;
@@ -246,6 +272,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
                 .createdAt(m.getCreatedAt())
                 .updatedAt(m.getUpdatedAt());
 
+        // Sertakan rincian daftar bahan baku jika flag detail bernilai true
         if (detail) {
             builder.listOfBahan(r.getListOfResepBahan().stream()
                     .map(rb -> ResepBahanResponse.builder()
