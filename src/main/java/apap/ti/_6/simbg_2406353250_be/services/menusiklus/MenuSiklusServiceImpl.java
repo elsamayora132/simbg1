@@ -6,6 +6,7 @@ import apap.ti._6.simbg_2406353250_be.dto.responses.menusiklus.MenuSiklusRespons
 import apap.ti._6.simbg_2406353250_be.dto.responses.menusiklus.StatistikMenuResponse;
 import apap.ti._6.simbg_2406353250_be.dto.responses.resepbahan.ResepBahanResponse;
 import apap.ti._6.simbg_2406353250_be.exceptions.ApiException;
+import apap.ti._6.simbg_2406353250_be.exceptions.menusiklus.MenuSiklusNotFoundException;
 import apap.ti._6.simbg_2406353250_be.models.KelompokSasaran;
 import apap.ti._6.simbg_2406353250_be.models.MenuSiklus;
 import apap.ti._6.simbg_2406353250_be.models.Resep;
@@ -221,7 +222,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
     // Memastikan keberadaan menu siklus yang belum di-soft-delete
     private MenuSiklus cariMenu(String id) {
         return menuSiklusRepository.findByIdAndDeletedAtIsNull(id)
-                .orElseThrow(() -> new ApiException("Menu siklus tidak ditemukan", 404));
+                .orElseThrow(() -> new MenuSiklusNotFoundException(id));
     }
 
     // Memetakan entitas MenuSiklus ke DTO response beserta rincian resep dan daftar bahannya

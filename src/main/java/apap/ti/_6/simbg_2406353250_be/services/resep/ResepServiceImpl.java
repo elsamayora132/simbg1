@@ -175,8 +175,6 @@ public class ResepServiceImpl implements ResepService {
         resepRepository.save(resep);
     }
 
-    // ===================== Helper =====================
-
     // Memastikan resep belum dinonaktifkan dan belum digunakan pada menu berstatus Disetujui
     private void validateEditable(Resep resep) {
         if ("Nonaktif".equalsIgnoreCase(resep.getStatus())) {

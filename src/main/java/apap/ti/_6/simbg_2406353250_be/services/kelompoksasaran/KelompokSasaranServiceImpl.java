@@ -2,6 +2,7 @@ package apap.ti._6.simbg_2406353250_be.services.kelompoksasaran;
 
 import apap.ti._6.simbg_2406353250_be.dto.responses.kelompoksasaran.KelompokSasaranResponse;
 import apap.ti._6.simbg_2406353250_be.exceptions.ApiException;
+import apap.ti._6.simbg_2406353250_be.exceptions.kelompoksasaran.KelompokSasaranNotFoundException;
 import apap.ti._6.simbg_2406353250_be.models.KelompokSasaran;
 import apap.ti._6.simbg_2406353250_be.repo.KelompokSasaranRepository;
 import org.springframework.http.HttpStatus;
@@ -32,7 +33,7 @@ public class KelompokSasaranServiceImpl implements KelompokSasaranService {
     public KelompokSasaranResponse getKelompokSasaranById(String id) {
         // Memastikan entitas kelompok sasaran tersedia di database sebelum dikembalikan
         KelompokSasaran kelompok = kelompokSasaranRepository.findById(id)
-                .orElseThrow(() -> new ApiException("Kelompok sasaran dengan ID " + id + " tidak ditemukan", HttpStatus.NOT_FOUND));
+                .orElseThrow(() -> new KelompokSasaranNotFoundException(id));
         return mapToResponse(kelompok);
     }
 
