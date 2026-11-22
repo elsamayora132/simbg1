@@ -13,7 +13,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -23,6 +25,10 @@ public class BahanBakuServiceImpl implements BahanBakuService {
     private final BahanBakuRepository bahanBakuRepository;
     private final ResepBahanRepository resepBahanRepository;
     private final IdGeneratorService idGeneratorService;
+
+    private static final Set<String> KATEGORI_VALID = Set.of(
+            "Karbohidrat", "Protein Hewani", "Protein Nabati", "Sayur", "Buah", "Lainnya");
+    private static final Set<String> SATUAN_VALID = Set.of("GRAM", "MILILITER", "BUTIR", "BUNGKUS");
 
     public BahanBakuServiceImpl(BahanBakuRepository bahanBakuRepository,
                                 ResepBahanRepository resepBahanRepository,
@@ -47,19 +53,21 @@ public class BahanBakuServiceImpl implements BahanBakuService {
     @Override
     public BahanBakuResponse getBahanBakuById(String id) {
         BahanBaku bahan = bahanBakuRepository.findById(id)
-                .orElseThrow(() -> new BahanBakuNotFoundException(id));
+                .orElseThrow(BahanBakuNotFoundException::new);
         return mapToResponse(bahan);
     }
 
     @Override
     public BahanBakuResponse createBahanBaku(CreateBahanBakuRequest request) {
+        validateNamaTidakKosong(request);
+
         // Validasi keunikan nama bahan baku untuk mencegah duplikasi
         if (bahanBakuRepository.existsByNamaIgnoreCase(request.getNama().trim())) {
             throw new ApiException("Nama bahan sudah digunakan", 400);
         }
 
-        // Memastikan kelayakan kandungan gizi sesuai aturan bisnis
-        validateNilaiGizi(request);
+        // Memastikan kategori, satuan, harga, dan kandungan gizi sesuai aturan bisnis
+        validateAtribut(request);
 
         BahanBaku bahan = BahanBaku.builder()
                 .id(idGeneratorService.generateBahanBakuId())
@@ -80,7 +88,12 @@ public class BahanBakuServiceImpl implements BahanBakuService {
     @Override
     public BahanBakuResponse updateBahanBaku(String id, CreateBahanBakuRequest request) {
         BahanBaku bahan = bahanBakuRepository.findById(id)
-                .orElseThrow(() -> new BahanBakuNotFoundException(id));
+                .orElseThrow(BahanBakuNotFoundException::new);
+
+        // Bahan nonaktif bersifat read-only
+        if ("Nonaktif".equalsIgnoreCase(bahan.getStatus()) || bahan.getDeletedAt() != null) {
+            throw new ApiException("Bahan nonaktif tidak dapat diubah", 400);
+        }
 
         // Mencegah perubahan data jika bahan masih terikat pada resep aktif
         boolean isUsedInActiveResep = resepBahanRepository.existsByBahanIdAndResepStatusNot(id, "Nonaktif");
@@ -88,13 +101,15 @@ public class BahanBakuServiceImpl implements BahanBakuService {
             throw new ApiException("Bahan tidak dapat diubah karena masih dipakai pada resep aktif", 400);
         }
 
+        validateNamaTidakKosong(request);
+
         // Cek keunikan nama baru jika terdapat perubahan nama bahan baku
         if (!bahan.getNama().equalsIgnoreCase(request.getNama().trim()) && 
             bahanBakuRepository.existsByNamaIgnoreCase(request.getNama().trim())) {
             throw new ApiException("Nama bahan sudah digunakan", 400);
         }
 
-        validateNilaiGizi(request);
+        validateAtribut(request);
 
         bahan.setNama(request.getNama().trim());
         bahan.setKategori(request.getKategori());
@@ -111,7 +126,7 @@ public class BahanBakuServiceImpl implements BahanBakuService {
     @Override
     public BahanBakuResponse softDeleteBahanBaku(String id) {
         BahanBaku bahan = bahanBakuRepository.findById(id)
-                .orElseThrow(() -> new ApiException("Bahan baku tidak ditemukan", 404));
+                .orElseThrow(BahanBakuNotFoundException::new);
 
         if ("Nonaktif".equalsIgnoreCase(bahan.getStatus()) || bahan.getDeletedAt() != null) {
             throw new ApiException("Bahan sudah nonaktif", 400);
@@ -129,16 +144,39 @@ public class BahanBakuServiceImpl implements BahanBakuService {
         return mapToResponse(bahanBakuRepository.save(bahan));
     }
 
-    // Memastikan minimal salah satu nilai gizi bernilai positif
-    private void validateNilaiGizi(CreateBahanBakuRequest request) {
-        double kalori = request.getKaloriPerSatuan() != null ? request.getKaloriPerSatuan() : 0;
-        double protein = request.getProteinPerSatuan() != null ? request.getProteinPerSatuan() : 0;
-        double lemak = request.getLemakPerSatuan() != null ? request.getLemakPerSatuan() : 0;
-        double karbo = request.getKarbohidratPerSatuan() != null ? request.getKarbohidratPerSatuan() : 0;
+    private void validateNamaTidakKosong(CreateBahanBakuRequest request) {
+        if (request.getNama() == null || request.getNama().trim().isEmpty()) {
+            throw new ApiException("Nama bahan wajib diisi", 400);
+        }
+    }
 
-        if (kalori == 0 && protein == 0 && lemak == 0 && karbo == 0) {
+    // Memvalidasi kategori, satuan, harga, dan nilai gizi sesuai urutan pada soal
+    private void validateAtribut(CreateBahanBakuRequest request) {
+        if (request.getKategori() == null || !KATEGORI_VALID.contains(request.getKategori())) {
+            throw new ApiException("Kategori tidak valid", 400);
+        }
+        if (request.getSatuan() == null || !SATUAN_VALID.contains(request.getSatuan())) {
+            throw new ApiException("Satuan tidak valid", 400);
+        }
+        if (request.getHargaPerSatuan() == null || request.getHargaPerSatuan() <= 0) {
+            throw new ApiException("Harga per satuan harus lebih dari 0", 400);
+        }
+
+        double[] gizi = {
+                nilaiAtauNol(request.getKaloriPerSatuan()),
+                nilaiAtauNol(request.getProteinPerSatuan()),
+                nilaiAtauNol(request.getLemakPerSatuan()),
+                nilaiAtauNol(request.getKarbohidratPerSatuan())
+        };
+        boolean adaNegatif = Arrays.stream(gizi).anyMatch(v -> v < 0);
+        boolean semuaNol = Arrays.stream(gizi).allMatch(v -> v == 0);
+        if (adaNegatif || semuaNol) {
             throw new ApiException("Nilai gizi tidak boleh negatif dan minimal salah satu harus lebih dari 0", 400);
         }
+    }
+
+    private double nilaiAtauNol(Double nilai) {
+        return nilai != null ? nilai : 0.0;
     }
 
     // Memetakan entitas BahanBaku ke DTO BahanBakuResponse

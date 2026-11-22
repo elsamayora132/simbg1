@@ -3,6 +3,7 @@ package apap.ti._6.simbg_2406353250_be.exceptions;
 import apap.ti._6.simbg_2406353250_be.dto.responses.BaseResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -24,6 +25,13 @@ public class GlobalExceptionHandler {
                 .orElse("Request data tidak valid");
 
         BaseResponse<Void> response = BaseResponse.error(HttpStatus.BAD_REQUEST.value(), errorMessage);
+        return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+    }
+
+    // Body request kosong atau tipe data tidak sesuai (mis. teks pada field angka)
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<BaseResponse<Void>> handleUnreadableBody(HttpMessageNotReadableException ex) {
+        BaseResponse<Void> response = BaseResponse.error(HttpStatus.BAD_REQUEST.value(), "Format request tidak valid");
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
     }
 

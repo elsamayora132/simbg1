@@ -1,5 +1,6 @@
 package apap.ti._6.simbg_2406353250_be.controllers;
 
+import apap.ti._6.simbg_2406353250_be.dto.requests.menusiklus.AjukanMenuSiklusRequest;
 import apap.ti._6.simbg_2406353250_be.dto.requests.menusiklus.CreateMenuSiklusRequest;
 import apap.ti._6.simbg_2406353250_be.dto.requests.menusiklus.ReviewMenuSiklusRequest;
 import apap.ti._6.simbg_2406353250_be.dto.responses.BaseResponse;
@@ -45,15 +46,14 @@ public class MenuSiklusController {
         return BaseResponse.success(menuSiklusService.createMenuSiklus(request), "Success");
     }
 
-    @PutMapping("/{id}/ajukan")
-    public BaseResponse<MenuSiklusResponse> ajukan(@PathVariable String id) {
-        return BaseResponse.success(menuSiklusService.ajukanMenuSiklus(id), "Success");
+    @PutMapping("/ajukan")
+    public BaseResponse<MenuSiklusResponse> ajukan(@Valid @RequestBody AjukanMenuSiklusRequest request) {
+        return BaseResponse.success(menuSiklusService.ajukanMenuSiklus(request.getId()), "Success");
     }
 
-    @PutMapping("/{id}/review")
-    public BaseResponse<MenuSiklusResponse> review(@PathVariable String id,
-                                                   @Valid @RequestBody ReviewMenuSiklusRequest request) {
-        return BaseResponse.success(menuSiklusService.reviewMenuSiklus(id, request), "Success");
+    @PutMapping("/review")
+    public BaseResponse<MenuSiklusResponse> review(@Valid @RequestBody ReviewMenuSiklusRequest request) {
+        return BaseResponse.success(menuSiklusService.reviewMenuSiklus(request.getId(), request), "Success");
     }
 
     @DeleteMapping("/{id}/delete")

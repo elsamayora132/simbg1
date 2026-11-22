@@ -174,7 +174,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
     @Override
     public void softDeleteMenuSiklus(String id) {
         MenuSiklus menu = menuSiklusRepository.findById(id)
-                .orElseThrow(() -> new MenuSiklusNotFoundException(id));
+                .orElseThrow(MenuSiklusNotFoundException::new);
 
         // Hanya menu yang belum disetujui/ditolak yang dapat dibatalkan
         boolean dapatDibatalkan = "Draft".equalsIgnoreCase(menu.getStatus())
@@ -245,7 +245,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
     // Helper privat untuk pencarian menu berdasarkan ID
     private MenuSiklus cariMenu(String id) {
         return menuSiklusRepository.findById(id)
-                .orElseThrow(() -> new MenuSiklusNotFoundException(id));
+                .orElseThrow(MenuSiklusNotFoundException::new);
     }
 
     // Helper privat untuk memetakan entitas MenuSiklus ke DTO MenuSiklusResponse

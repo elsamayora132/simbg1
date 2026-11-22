@@ -36,16 +36,14 @@ public class ResepController {
         return BaseResponse.success(resepService.createResep(request), "Success");
     }
 
-    @PutMapping("/{id}/update")
-    public BaseResponse<ResepResponse> updateResep(@PathVariable String id,
-                                                   @Valid @RequestBody UpdateResepRequest request) {
-        return BaseResponse.success(resepService.updateResep(id, request), "Success");
+    @PutMapping("/update")
+    public BaseResponse<ResepResponse> updateResep(@Valid @RequestBody UpdateResepRequest request) {
+        return BaseResponse.success(resepService.updateResep(request.getId(), request), "Success");
     }
 
-    @PutMapping("/{id}/update-bahan")
-    public BaseResponse<ResepResponse> updateResepBahan(@PathVariable String id,
-                                                        @Valid @RequestBody UpdateResepBahanRequest request) {
-        return BaseResponse.success(resepService.updateResepBahan(id, request), "Success");
+    @PutMapping("/update-bahan")
+    public BaseResponse<ResepResponse> updateResepBahan(@Valid @RequestBody UpdateResepBahanRequest request) {
+        return BaseResponse.success(resepService.updateResepBahan(request.getId(), request), "Success");
     }
 
     @DeleteMapping("/{id}/delete")

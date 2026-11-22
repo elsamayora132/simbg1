@@ -1,6 +1,7 @@
 package apap.ti._6.simbg_2406353250_be.controllers;
 
 import apap.ti._6.simbg_2406353250_be.dto.requests.bahanbaku.CreateBahanBakuRequest;
+import apap.ti._6.simbg_2406353250_be.dto.requests.bahanbaku.UpdateBahanBakuRequest;
 import apap.ti._6.simbg_2406353250_be.dto.responses.BaseResponse;
 import apap.ti._6.simbg_2406353250_be.dto.responses.bahanbaku.BahanBakuResponse;
 import apap.ti._6.simbg_2406353250_be.services.bahanbaku.BahanBakuService;
@@ -31,13 +32,13 @@ public class BahanBakuController {
     }
 
     @PostMapping("/create")
-    public BaseResponse<BahanBakuResponse> createBahanBaku(@Valid @RequestBody CreateBahanBakuRequest request) {
+    public BaseResponse<BahanBakuResponse> createBahanBaku(@RequestBody CreateBahanBakuRequest request) {
         return BaseResponse.success(bahanBakuService.createBahanBaku(request), "Success");
     }
 
-    @PutMapping("/{id}/update")
-    public BaseResponse<BahanBakuResponse> updateBahanBaku(@PathVariable String id, @Valid @RequestBody CreateBahanBakuRequest request) {
-        return BaseResponse.success(bahanBakuService.updateBahanBaku(id, request), "Success");
+    @PutMapping("/update")
+    public BaseResponse<BahanBakuResponse> updateBahanBaku(@Valid @RequestBody UpdateBahanBakuRequest request) {
+        return BaseResponse.success(bahanBakuService.updateBahanBaku(request.getId(), request), "Success");
     }
 
     @DeleteMapping("/{id}/delete")

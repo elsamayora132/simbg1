@@ -248,112 +248,155 @@ public class DataSeeder implements CommandLineRunner {
         KelompokSasaran sma = kelompokSasaranRepository.findById("KLS04").orElse(null);
         KelompokSasaran bumil = kelompokSasaranRepository.findById("KLS05").orElse(null);
 
-        Resep rsp1 = resepRepository.findById("RSP0001").orElse(null);
-        Resep rsp4 = resepRepository.findById("RSP0004").orElse(null);
-        Resep rsp5 = resepRepository.findById("RSP0005").orElse(null);
-        Resep rsp7 = resepRepository.findById("RSP0007").orElse(null);
-        Resep rsp8 = resepRepository.findById("RSP0008").orElse(null);
-        Resep rsp9 = resepRepository.findById("RSP0009").orElse(null);
+        Resep rsp1 = resepRepository.findById("RSP0001").orElse(null); // PAUD
+        Resep rsp4 = resepRepository.findById("RSP0004").orElse(null); // SD 1
+        Resep rsp5 = resepRepository.findById("RSP0005").orElse(null); // SD 2
+        Resep rsp7 = resepRepository.findById("RSP0007").orElse(null); // SMP
+        Resep rsp8 = resepRepository.findById("RSP0008").orElse(null); // SMA
+        Resep rsp9 = resepRepository.findById("RSP0009").orElse(null); // Bumil (3B)
 
         LocalDate today = LocalDate.now();
+        int currentYear = today.getYear();
+        List<MenuSiklus> menuList = new ArrayList<>();
+        int counter = 1;
 
-        List<MenuSiklus> menuList = List.of(
-            // CASE 1: KEDALUWARSA (Menu yang tanggal pelaksanaannya sudah lewat dari hari ini)
-            MenuSiklus.builder()
-                .id("MNS0001")
-                .kelompokSasaran(paud)
-                .resep(rsp1)
-                .tanggal(today.minusDays(5)) // Tanggal H-5 (Masa Lalu)
-                .targetPenerima(100)
-                .status("Kedaluwarsa")
-                .build(),
+        // =========================================================================
+        // CASE 1: 48 DATA DISETUJUI (4 Jadwal Disetujui Setiap Bulan: Jan - Des)
+        // =========================================================================
+        for (int month = 1; month <= 12; month++) {
+            // Minggu 1: PAUD
+            menuList.add(MenuSiklus.builder()
+                .id(String.format("MNS%04d", counter++))
+                .kelompokSasaran(paud).resep(rsp1)
+                .tanggal(LocalDate.of(currentYear, month, 3))
+                .targetPenerima(110 + (month * 5))
+                .status("Disetujui").build());
 
-            MenuSiklus.builder()
-                .id("MNS0002")
-                .kelompokSasaran(smp)
-                .resep(rsp7)
-                .tanggal(today.minusDays(2)) // Tanggal H-2 (Masa Lalu)
-                .targetPenerima(120)
-                .status("Kedaluwarsa")
-                .build(),
+            // Minggu 2: SD (Rotasi resep berbeda antara bulan ganjil & genap)
+            menuList.add(MenuSiklus.builder()
+                .id(String.format("MNS%04d", counter++))
+                .kelompokSasaran(sd).resep(month % 2 == 1 ? rsp4 : rsp5)
+                .tanggal(LocalDate.of(currentYear, month, 10))
+                .targetPenerima(240 + (month * 8))
+                .status("Disetujui").build());
 
-            // CASE 2: DISETUJUI (Status Disetujui untuk penguncian resep & rotasi 5 hari)
-            MenuSiklus.builder()
-                .id("MNS0003")
-                .kelompokSasaran(sd)
-                .resep(rsp4)
-                .tanggal(today.minusDays(2))
-                .targetPenerima(150)
-                .status("Disetujui")
-                .build(),
+            // Minggu 3: SMP & SMA
+            menuList.add(MenuSiklus.builder()
+                .id(String.format("MNS%04d", counter++))
+                .kelompokSasaran(smp).resep(rsp7)
+                .tanggal(LocalDate.of(currentYear, month, 17))
+                .targetPenerima(300 + (month * 10))
+                .status("Disetujui").build());
 
-            MenuSiklus.builder()
-                .id("MNS0004")
-                .kelompokSasaran(sd)
-                .resep(rsp5)
-                .tanggal(today.plusDays(1))
-                .targetPenerima(150)
-                .status("Disetujui")
-                .build(),
+            // Minggu 4: SMA atau Ibu Hamil (Bergantian tiap bulan)
+            menuList.add(MenuSiklus.builder()
+                .id(String.format("MNS%04d", counter++))
+                .kelompokSasaran(month % 2 == 1 ? sma : bumil)
+                .resep(month % 2 == 1 ? rsp8 : rsp9)
+                .tanggal(LocalDate.of(currentYear, month, 24))
+                .targetPenerima(month % 2 == 1 ? 340 + (month * 6) : 90 + (month * 4))
+                .status("Disetujui").build());
+        }
 
-            // CASE 3: DRAFT
-            MenuSiklus.builder()
-                .id("MNS0005")
-                .kelompokSasaran(paud)
-                .resep(rsp1)
-                .tanggal(today.plusDays(2))
-                .targetPenerima(100)
-                .status("Draft")
-                .build(),
+        // =========================================================================
+        // CASE 2: DATA DISETUJUI SEKITAR HARI INI (Untuk Tes Rotasi 5 Hari & Lock Resep)
+        // =========================================================================
+        menuList.add(MenuSiklus.builder()
+            .id(String.format("MNS%04d", counter++)) // MNS0049
+            .kelompokSasaran(sd).resep(rsp4)
+            .tanggal(today.minusDays(2))
+            .targetPenerima(260)
+            .status("Disetujui").build());
 
-            MenuSiklus.builder()
-                .id("MNS0006")
-                .kelompokSasaran(sma)
-                .resep(rsp8)
-                .tanggal(today.plusDays(3))
-                .targetPenerima(250)
-                .status("Draft")
-                .build(),
+        menuList.add(MenuSiklus.builder()
+            .id(String.format("MNS%04d", counter++)) // MNS0050
+            .kelompokSasaran(sd).resep(rsp5)
+            .tanggal(today.plusDays(1))
+            .targetPenerima(265)
+            .status("Disetujui").build());
 
-            MenuSiklus.builder()
-                .id("MNS0007")
-                .kelompokSasaran(bumil)
-                .resep(rsp9)
-                .tanggal(today.plusDays(3))
-                .targetPenerima(80)
-                .status("Draft")
-                .build(),
+        menuList.add(MenuSiklus.builder()
+            .id(String.format("MNS%04d", counter++)) // MNS0051
+            .kelompokSasaran(paud).resep(rsp1)
+            .tanggal(today.plusDays(1))
+            .targetPenerima(125)
+            .status("Disetujui").build());
 
-            // CASE 4: DITOLAK
-            MenuSiklus.builder()
-                .id("MNS0008")
-                .kelompokSasaran(smp)
-                .resep(rsp7)
-                .tanggal(today.plusDays(4))
-                .targetPenerima(200)
-                .status("Ditolak")
-                .build(),
+        menuList.add(MenuSiklus.builder()
+            .id(String.format("MNS%04d", counter++)) // MNS0052
+            .kelompokSasaran(smp).resep(rsp7)
+            .tanggal(today.plusDays(2))
+            .targetPenerima(315)
+            .status("Disetujui").build());
 
-            MenuSiklus.builder()
-                .id("MNS0009")
-                .kelompokSasaran(sma)
-                .resep(rsp8)
-                .tanggal(today.plusDays(4))
-                .targetPenerima(250)
-                .status("Ditolak")
-                .build(),
+        // =========================================================================
+        // CASE 3: KEDALUWARSA (Tanggal Pelaksanaan Sudah Lewat)
+        // =========================================================================
+        menuList.add(MenuSiklus.builder()
+            .id(String.format("MNS%04d", counter++)) // MNS0053
+            .kelompokSasaran(paud).resep(rsp1)
+            .tanggal(today.minusDays(6))
+            .targetPenerima(115)
+            .status("Kedaluwarsa").build());
 
-            // CASE 5: DIBATALKAN (Soft Delete)
-            MenuSiklus.builder()
-                .id("MNS0010")
-                .kelompokSasaran(paud)
-                .resep(rsp1)
-                .tanggal(today.plusDays(5))
-                .targetPenerima(100)
-                .status("Dibatalkan")
-                .deletedAt(LocalDateTime.now())
-                .build()
-        );
+        menuList.add(MenuSiklus.builder()
+            .id(String.format("MNS%04d", counter++)) // MNS0054
+            .kelompokSasaran(smp).resep(rsp7)
+            .tanggal(today.minusDays(4))
+            .targetPenerima(290)
+            .status("Kedaluwarsa").build());
+
+        // =========================================================================
+        // CASE 4: DRAFT (Siap Diajukan ke Review)
+        // =========================================================================
+        menuList.add(MenuSiklus.builder()
+            .id(String.format("MNS%04d", counter++)) // MNS0055
+            .kelompokSasaran(paud).resep(rsp1)
+            .tanggal(today.plusDays(8))
+            .targetPenerima(130)
+            .status("Draft").build());
+
+        menuList.add(MenuSiklus.builder()
+            .id(String.format("MNS%04d", counter++)) // MNS0056
+            .kelompokSasaran(sma).resep(rsp8)
+            .tanggal(today.plusDays(9))
+            .targetPenerima(350)
+            .status("Draft").build());
+
+        menuList.add(MenuSiklus.builder()
+            .id(String.format("MNS%04d", counter++)) // MNS0057
+            .kelompokSasaran(bumil).resep(rsp9)
+            .tanggal(today.plusDays(10))
+            .targetPenerima(95)
+            .status("Draft").build());
+
+        // =========================================================================
+        // CASE 5: DITOLAK
+        // =========================================================================
+        menuList.add(MenuSiklus.builder()
+            .id(String.format("MNS%04d", counter++)) // MNS0058
+            .kelompokSasaran(smp).resep(rsp7)
+            .tanggal(today.plusDays(11))
+            .targetPenerima(310)
+            .status("Ditolak").build());
+
+        menuList.add(MenuSiklus.builder()
+            .id(String.format("MNS%04d", counter++)) // MNS0059
+            .kelompokSasaran(sma).resep(rsp8)
+            .tanggal(today.plusDays(12))
+            .targetPenerima(345)
+            .status("Ditolak").build());
+
+        // =========================================================================
+        // CASE 6: DIBATALKAN (Soft Delete)
+        // =========================================================================
+        menuList.add(MenuSiklus.builder()
+            .id(String.format("MNS%04d", counter++)) // MNS0060
+            .kelompokSasaran(paud).resep(rsp1)
+            .tanggal(today.plusDays(14))
+            .targetPenerima(120)
+            .status("Dibatalkan")
+            .deletedAt(LocalDateTime.now()).build());
 
         menuSiklusRepository.saveAll(menuList);
     }

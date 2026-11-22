@@ -12,6 +12,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class ReviewMenuSiklusRequest {
 
-    @NotBlank(message = "Keputusan wajib diisi")
+    @NotBlank(message = "ID menu siklus wajib diisi")
+    private String id;
+
+    // Divalidasi di MenuSiklusServiceImpl setelah cek 404 dan status Review
     private String keputusan; // "Setujui" atau "Tolak"
 }

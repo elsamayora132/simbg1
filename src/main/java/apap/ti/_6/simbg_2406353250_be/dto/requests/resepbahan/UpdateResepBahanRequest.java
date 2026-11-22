@@ -1,7 +1,7 @@
 package apap.ti._6.simbg_2406353250_be.dto.requests.resepbahan;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,7 +15,10 @@ import java.util.List;
 @AllArgsConstructor
 public class UpdateResepBahanRequest {
 
-    @NotEmpty(message = "Daftar bahan resep tidak boleh kosong")
+    @NotBlank(message = "ID resep wajib diisi")
+    private String id;
+
+    // Daftar kosong dicek di ResepServiceImpl (setelah cek 404 dan status resep)
     @Valid
     private List<CreateResepBahanRequest> items;
 }

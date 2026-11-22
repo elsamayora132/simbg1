@@ -72,7 +72,7 @@ public class ResepServiceImpl implements ResepService {
     @Transactional(readOnly = true)
     public ResepResponse getResepById(String id) {
         Resep resep = resepRepository.findById(id)
-            .orElseThrow(() -> new ResepNotFoundException(id));
+            .orElseThrow(ResepNotFoundException::new);
         return mapToResponse(resep);
     }
 
@@ -83,12 +83,13 @@ public class ResepServiceImpl implements ResepService {
         validateGeneral(request.getNamaMenu(), request.getWaktuMakan(),
                 request.getDeskripsi(), request.getTargetPorsi());
         
+        // Memastikan keunikan nama menu dalam lingkup kelompok sasaran yang sama
+        validateNamaMenuUnik(ks.getId(), request.getNamaMenu());
+
+        // Validasi Halaman 2: minimal satu bahan
         if (request.getItems() == null || request.getItems().isEmpty()) {
             throw new ResepValidationException("Daftar bahan resep tidak boleh kosong");
         }
-        
-        // Memastikan keunikan nama menu dalam lingkup kelompok sasaran yang sama
-        validateNamaMenuUnik(ks.getId(), request.getNamaMenu());
 
         Resep resep = Resep.builder()
                 .id(idGeneratorService.generateResepId())
@@ -110,7 +111,7 @@ public class ResepServiceImpl implements ResepService {
     @Override
     public ResepResponse updateResep(String id, UpdateResepRequest request) {
         Resep resep = resepRepository.findByIdAndDeletedAtIsNull(id)
-                .orElseThrow(() -> new ResepNotFoundException(id));
+                .orElseThrow(ResepNotFoundException::new);
         
         // Memastikan resep dalam status yang diizinkan untuk diubah
         validateEditable(resep);
@@ -139,7 +140,7 @@ public class ResepServiceImpl implements ResepService {
     @Override
     public ResepResponse updateResepBahan(String id, UpdateResepBahanRequest request) {
         Resep resep = resepRepository.findByIdAndDeletedAtIsNull(id)
-                .orElseThrow(() -> new ResepNotFoundException(id));
+                .orElseThrow(ResepNotFoundException::new);
         
         validateEditable(resep);
 
@@ -158,7 +159,7 @@ public class ResepServiceImpl implements ResepService {
     @Override
     public void softDeleteResep(String id) {
         Resep resep = resepRepository.findByIdAndDeletedAtIsNull(id)
-                .orElseThrow(() -> new ResepNotFoundException(id));
+                .orElseThrow(ResepNotFoundException::new);
 
         if ("Nonaktif".equalsIgnoreCase(resep.getStatus()) || resep.getDeletedAt() != null) {
             throw new ResepValidationException("Resep sudah dinonaktifkan");

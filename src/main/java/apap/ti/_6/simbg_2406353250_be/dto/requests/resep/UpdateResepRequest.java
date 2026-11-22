@@ -15,6 +15,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class UpdateResepRequest {
 
+    @NotBlank(message = "ID resep wajib diisi")
+    private String id;
+
     @NotBlank(message = "Nama menu wajib diisi")
     private String namaMenu;
 
