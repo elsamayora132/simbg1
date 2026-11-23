@@ -1,5 +1,6 @@
 package apap.ti._6.simbg_2406353250_be.services;
 
+import apap.ti._6.simbg_2406353250_be.security.CurrentUser;
 import apap.ti._6.simbg_2406353250_be.dto.requests.bahanbaku.CreateBahanBakuRequest;
 import apap.ti._6.simbg_2406353250_be.dto.responses.bahanbaku.BahanBakuResponse;
 import apap.ti._6.simbg_2406353250_be.exceptions.ApiException;
@@ -39,6 +40,9 @@ class BahanBakuServiceTest {
     @Mock
     private IdGeneratorService idGeneratorService;
 
+    @Mock
+    private CurrentUser currentUser;
+
     @InjectMocks
     private BahanBakuServiceImpl bahanBakuService;
 
@@ -47,10 +51,15 @@ class BahanBakuServiceTest {
 
     @BeforeEach
     void setUp() {
+        // Pengguna uji: ADMIN (akses semua dapur) yang memilih dapur DPR0001
+        lenient().when(currentUser.isGlobal()).thenReturn(true);
+        lenient().when(currentUser.canAccess(any())).thenReturn(true);
+        lenient().when(currentUser.resolveDapurId(any())).thenReturn("DPR0001");
+        lenient().when(currentUser.id()).thenReturn("USR0001");
         bahanBakuSample = BahanBaku.builder()
                 .id("BHN0001")
                 .nama("Daging Ayam")
-                .kategori("PROTEIN")
+                .kategori("Protein Hewani")
                 .satuan("GRAM")
                 .hargaPerSatuan(5000.0)
                 .kaloriPerSatuan(165.0)
@@ -62,7 +71,7 @@ class BahanBakuServiceTest {
 
         requestDTO = new CreateBahanBakuRequest();
         requestDTO.setNama("Daging Ayam");
-        requestDTO.setKategori("PROTEIN");
+        requestDTO.setKategori("Protein Hewani");
         requestDTO.setSatuan("GRAM");
         requestDTO.setHargaPerSatuan(5000.0);
         requestDTO.setKaloriPerSatuan(165.0);

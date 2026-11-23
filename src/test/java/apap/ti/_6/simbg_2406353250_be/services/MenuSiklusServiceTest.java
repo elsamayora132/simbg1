@@ -1,5 +1,9 @@
 package apap.ti._6.simbg_2406353250_be.services;
 
+import apap.ti._6.simbg_2406353250_be.clients.PemetaanSekolahClient;
+import apap.ti._6.simbg_2406353250_be.clients.SekolahClient;
+import apap.ti._6.simbg_2406353250_be.clients.StokClient;
+import apap.ti._6.simbg_2406353250_be.security.CurrentUser;
 import apap.ti._6.simbg_2406353250_be.dto.requests.menusiklus.CreateMenuSiklusRequest;
 import apap.ti._6.simbg_2406353250_be.dto.requests.menusiklus.ReviewMenuSiklusRequest;
 import apap.ti._6.simbg_2406353250_be.dto.responses.menusiklus.MenuSiklusResponse;
@@ -50,6 +54,18 @@ class MenuSiklusServiceTest {
     @Mock
     private IdGeneratorService idGeneratorService;
 
+    @Mock
+    private CurrentUser currentUser;
+
+    @Mock
+    private SekolahClient sekolahClient;
+
+    @Mock
+    private PemetaanSekolahClient pemetaanClient;
+
+    @Mock
+    private StokClient stokClient;
+
     @InjectMocks
     private MenuSiklusServiceImpl menuSiklusService;
 
@@ -59,6 +75,11 @@ class MenuSiklusServiceTest {
 
     @BeforeEach
     void setUp() {
+        // Pengguna uji: ADMIN (akses semua dapur) yang memilih dapur DPR0001
+        lenient().when(currentUser.isGlobal()).thenReturn(true);
+        lenient().when(currentUser.canAccess(any())).thenReturn(true);
+        lenient().when(currentUser.resolveDapurId(any())).thenReturn("DPR0001");
+        lenient().when(currentUser.id()).thenReturn("USR0001");
         kelompokSasaranSample = KelompokSasaran.builder()
                 .id("KLS01")
                 .nama("PAUD/TK")
@@ -75,6 +96,7 @@ class MenuSiklusServiceTest {
                 .proteinPerPorsi(15.0)
                 .lemakPerPorsi(8.0)
                 .karbohidratPerPorsi(40.0)
+                .dapurId("DPR0001")
                 .listOfResepBahan(new ArrayList<>())
                 .build();
 
@@ -85,6 +107,7 @@ class MenuSiklusServiceTest {
                 .tanggal(LocalDate.now().plusDays(1))
                 .targetPenerima(100)
                 .status("Draft")
+                .dapurId("DPR0001")
                 .build();
     }
 
@@ -253,7 +276,7 @@ class MenuSiklusServiceTest {
     @DisplayName("GIVEN status Review dan keputusan Setujui WHEN reviewMenuSiklus THEN ubah status ke Disetujui")
     void reviewMenuSiklus_Setujui_Success() {
         menuSiklusSample.setStatus("Review");
-        ReviewMenuSiklusRequest request = new ReviewMenuSiklusRequest("Setujui");
+        ReviewMenuSiklusRequest request = ReviewMenuSiklusRequest.builder().keputusan("Setujui").build();
 
         when(menuSiklusRepository.findById("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
         when(menuSiklusRepository.save(any(MenuSiklus.class))).thenAnswer(i -> i.getArgument(0));
@@ -267,7 +290,7 @@ class MenuSiklusServiceTest {
     @DisplayName("GIVEN status Review dan keputusan Tolak WHEN reviewMenuSiklus THEN ubah status ke Ditolak")
     void reviewMenuSiklus_Tolak_Success() {
         menuSiklusSample.setStatus("Review");
-        ReviewMenuSiklusRequest request = new ReviewMenuSiklusRequest("Tolak");
+        ReviewMenuSiklusRequest request = ReviewMenuSiklusRequest.builder().keputusan("Tolak").build();
 
         when(menuSiklusRepository.findById("MNS0001")).thenReturn(Optional.of(menuSiklusSample));
         when(menuSiklusRepository.save(any(MenuSiklus.class))).thenAnswer(i -> i.getArgument(0));
