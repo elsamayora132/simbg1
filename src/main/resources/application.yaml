@@ -1,10 +1,12 @@
+server:
+  port: 8081
 spring:
   config:
     import: optional:file:.env[.properties]
   application:
     name: simbg-2406353250-be
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:15432/simbg}
+    url: ${DB_URL:jdbc:postgresql://localhost:15432/simbg1_db}
     username: ${DB_USERNAME:simbg}
     password: ${DB_PASSWORD:simbg}
     driver-class-name: org.postgresql.Driver
@@ -15,3 +17,20 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+jwt:
+  secret: ${JWT_SECRET}
+
+api:
+  key: ${API_KEY}
+
+mbg1:
+  base-url: ${MBG1_BASE_URL}
+mbg2:
+  base-url: ${MBG2_BASE_URL}
+mbg3:
+  base-url: ${MBG3_BASE_URL}
+mbg4:
+  base-url: ${MBG4_BASE_URL}
+mbg5:
+  base-url: ${MBG5_BASE_URL}

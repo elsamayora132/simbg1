@@ -27,4 +27,7 @@ public class CreateMenuSiklusRequest {
     // Rentang 1-1000 dicek di MenuSiklusServiceImpl agar urutan validasi sesuai soal
     @NotNull(message = "Target penerima wajib diisi")
     private Integer targetPenerima;
+
+    private String dapurId;
+    private String sekolahId;
 }

@@ -1,9 +1,13 @@
 package apap.ti._6.simbg_2406353250_be.exceptions;
 
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+
 import apap.ti._6.simbg_2406353250_be.dto.responses.BaseResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -28,10 +32,18 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
     }
 
-    // Body request kosong atau tipe data tidak sesuai (mis. teks pada field angka)
-    @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<BaseResponse<Void>> handleUnreadableBody(HttpMessageNotReadableException ex) {
-        BaseResponse<Void> response = BaseResponse.error(HttpStatus.BAD_REQUEST.value(), "Format request tidak valid");
+    // @PreAuthorize melempar AccessDeniedException; tanpa handler ini jatuh ke 500
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<BaseResponse<Void>> handleAccessDenied(AccessDeniedException ex) {
+        BaseResponse<Void> response = BaseResponse.error(HttpStatus.FORBIDDEN.value(), "Akses ditolak untuk peran Anda");
+        return new ResponseEntity<>(response, HttpStatus.FORBIDDEN);
+    }
+
+    @ExceptionHandler({MissingServletRequestParameterException.class,
+            MethodArgumentTypeMismatchException.class,
+            HttpMessageNotReadableException.class})
+    public ResponseEntity<BaseResponse<Void>> handleBadRequest(Exception ex) {
+        BaseResponse<Void> response = BaseResponse.error(HttpStatus.BAD_REQUEST.value(), "Request tidak valid");
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
     }
 

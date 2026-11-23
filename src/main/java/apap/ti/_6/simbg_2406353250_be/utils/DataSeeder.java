@@ -14,6 +14,10 @@ import java.util.List;
 @Component
 public class DataSeeder implements CommandLineRunner {
 
+    // ID referensi saja (bukan data milik service lain). Samakan dapurId dengan klaim token dummy saat testing.
+    private static final String SEED_DAPUR_ID = "DPR0001";
+    private static final String SEED_USER_ID = "USR0001";
+
     private final KelompokSasaranRepository kelompokSasaranRepository;
     private final BahanBakuRepository bahanBakuRepository;
     private final ResepRepository resepRepository;
@@ -114,7 +118,7 @@ public class DataSeeder implements CommandLineRunner {
                 .hargaPerSatuan(12.0).kaloriPerSatuan(0.41).proteinPerSatuan(0.009).lemakPerSatuan(0.002).karbohidratPerSatuan(0.1).status("Tersedia").build(),
             BahanBaku.builder().id("BHN0011").nama("Bayam Hijau").kategori("Sayur").satuan("GRAM")
                 .hargaPerSatuan(10.0).kaloriPerSatuan(0.23).proteinPerSatuan(0.029).lemakPerSatuan(0.004).karbohidratPerSatuan(0.036).status("Tersedia").build(),
-            BahanBaku.builder().id("BHN0012").nama("Pisang Ambon").kategori("Buah").satuan("BUAH")
+            BahanBaku.builder().id("BHN0012").nama("Pisang Ambon").kategori("Buah").satuan("BUTIR")
                 .hargaPerSatuan(3000.0).kaloriPerSatuan(105.0).proteinPerSatuan(1.3).lemakPerSatuan(0.3).karbohidratPerSatuan(27.0).status("Tersedia").build(),
 
             // Bahan Nonaktif (Soft Delete)
@@ -126,6 +130,7 @@ public class DataSeeder implements CommandLineRunner {
                 .status("Nonaktif").deletedAt(LocalDateTime.now()).build()
         );
 
+        bahanList.forEach(b -> { b.setDapurId(SEED_DAPUR_ID); b.setDibuatOleh(SEED_USER_ID); });
         bahanBakuRepository.saveAll(bahanList);
     }
 
@@ -238,6 +243,7 @@ public class DataSeeder implements CommandLineRunner {
                 .deskripsi("Resep lama terhapus").targetPorsi(50).status("Nonaktif").deletedAt(LocalDateTime.now()).listOfResepBahan(new ArrayList<>()).build();
         resepList.add(r10);
 
+        resepList.forEach(r -> { r.setDapurId(SEED_DAPUR_ID); r.setDibuatOleh(SEED_USER_ID); });
         resepRepository.saveAll(resepList);
     }
 
@@ -398,6 +404,7 @@ public class DataSeeder implements CommandLineRunner {
             .status("Dibatalkan")
             .deletedAt(LocalDateTime.now()).build());
 
+        menuList.forEach(m -> { m.setDapurId(SEED_DAPUR_ID); m.setDibuatOleh(SEED_USER_ID); });
         menuSiklusRepository.saveAll(menuList);
     }
 }

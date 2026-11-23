@@ -54,4 +54,10 @@ public class BahanBaku extends BaseEntity {
 
     @Column(name = "deleted_at")
     private LocalDateTime deletedAt;
+    
+    @Column(name = "dapur_id", nullable = false) 
+    private String dapurId;
+
+    @Column(name = "dibuat_oleh", nullable = false)
+    private String dibuatOleh;
 }

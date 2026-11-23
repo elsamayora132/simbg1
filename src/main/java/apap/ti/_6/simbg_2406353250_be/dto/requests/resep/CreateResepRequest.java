@@ -39,4 +39,6 @@ public class CreateResepRequest {
     // Daftar kosong dicek di ResepServiceImpl (setelah validasi Halaman 1)
     @Valid
     private List<CreateResepBahanRequest> items;
+
+    private String dapurId;
 }

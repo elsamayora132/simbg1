@@ -69,7 +69,13 @@ public class Resep extends BaseEntity {
     @Column(name = "deleted_at")
     private LocalDateTime deletedAt;
 
+    @Column(name = "dibuat_oleh", nullable = false)
+    private String dibuatOleh;
+
     @OneToMany(mappedBy = "resep", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<ResepBahan> listOfResepBahan = new ArrayList<>();
+
+    @Column(name = "dapur_id", nullable = false) 
+    private String dapurId;
 }

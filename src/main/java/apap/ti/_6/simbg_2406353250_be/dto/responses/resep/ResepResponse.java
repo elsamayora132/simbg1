@@ -30,4 +30,5 @@ public class ResepResponse {
     private List<ResepBahanResponse> listOfResepBahan;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private String dapurId;
 }

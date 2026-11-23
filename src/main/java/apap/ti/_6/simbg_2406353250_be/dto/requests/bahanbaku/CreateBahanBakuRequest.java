@@ -27,4 +27,6 @@ public class CreateBahanBakuRequest {
     private Double lemakPerSatuan;
 
     private Double karbohidratPerSatuan;
+
+    private String dapurId;
 }

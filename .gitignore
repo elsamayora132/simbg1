@@ -1,24 +1,47 @@
-HELP.md
-.gradle
+
+# ==========================================
+# 1. Environment & Sensitive Data
+# ==========================================
+.env
+*.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# ==========================================
+# 2. Java & Gradle
+# ==========================================
+*.class
+.gradle/
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### STS ###
+*.jar
+*.war
+*.nar
+*.ear
+
+# ==========================================
+# 3. STS / Eclipse
+# ==========================================
 .apt_generated
 .classpath
 .factorypath
 .project
-.settings
+.settings/
 .springBeans
 .sts4-cache
 bin/
 !**/src/main/**/bin/
 !**/src/test/**/bin/
 
-### IntelliJ IDEA ###
-.idea
+# ==========================================
+# 4. IntelliJ IDEA
+# ==========================================
+.idea/
 *.iws
 *.iml
 *.ipr
@@ -26,12 +49,31 @@ out/
 !**/src/main/**/out/
 !**/src/test/**/out/
 
-### NetBeans ###
+# ==========================================
+# 5. NetBeans
+# ==========================================
 /nbproject/private/
 /nbbuild/
 /dist/
 /nbdist/
 /.nb-gradle/
 
-### VS Code ###
+# ==========================================
+# 6. VS Code
+# ==========================================
 .vscode/
+
+# ==========================================
+# 7. Other Files
+# ==========================================
+HELP.md
+*.log
+*.tmp
+*.bak
+
+# ZIP backup
+*.zip
+
+# Log files
+*.log
+log.txt

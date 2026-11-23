@@ -33,4 +33,7 @@ public class MenuSiklusResponse {
     private List<ResepBahanResponse> listOfBahan; // hanya terisi di detail
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private String dapurId;
+    private String sekolahId;
+    private String namaSekolah;
 }

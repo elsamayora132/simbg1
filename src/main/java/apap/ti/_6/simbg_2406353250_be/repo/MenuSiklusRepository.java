@@ -24,4 +24,7 @@ public interface MenuSiklusRepository extends JpaRepository<MenuSiklus, String> 
 
     @Query("SELECT COUNT(m) FROM MenuSiklus m WHERE m.status = 'Disetujui' AND m.deletedAt IS NULL AND MONTH(m.tanggal) = :bulan AND YEAR(m.tanggal) = :tahun")
     long countMenuDisetujuiBulanBerjalan(@Param("bulan") int bulan, @Param("tahun") int tahun);
+    List<MenuSiklus> findByDapurId(String dapurId);
+    List<MenuSiklus> findBySekolahIdAndTanggalAndStatusIgnoreCaseAndDeletedAtIsNull(String sekolahId, LocalDate tanggal, String status);
+    
 }
