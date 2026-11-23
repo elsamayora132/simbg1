@@ -354,6 +354,7 @@ public class ResepServiceImpl implements ResepService {
                 .karbohidratPerPorsi(r.getKarbohidratPerPorsi())
                 .biayaPerPorsi(r.getBiayaPerPorsi())
                 .status(r.getStatus())
+                .dipakaiMenuDisetujui(isDipakaiMenuDisetujui(r.getId()))
                 .dapurId(r.getDapurId())
                 .dibuatOleh(r.getDibuatOleh())
                 .listOfResepBahan(bahanResponses)
