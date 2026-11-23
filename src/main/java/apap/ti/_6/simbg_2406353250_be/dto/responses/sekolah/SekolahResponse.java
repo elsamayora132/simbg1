@@ -4,5 +4,9 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 // Data sekolah milik SIMBG2 (tidak disimpan di database SIMBG1)
 @JsonIgnoreProperties(ignoreUnknown = true)
-public record SekolahResponse(String id, String namaSekolah, String jenjang, String statusMitra) {
-}
+public record SekolahResponse(
+    String id,
+    String namaSekolah,
+    String jenjang,
+    String statusMitra
+) {}

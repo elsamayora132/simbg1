@@ -49,7 +49,7 @@ public class SekolahClientImpl implements SekolahClient {
     public Optional<SekolahResponse> getSekolahById(String sekolahId) {
         return panggilNullable(() -> {
             ExternalResponse<SekolahResponse> res = restClient.get()
-                    .uri("/api/internal/sekolah/{id}", sekolahId)
+                    .uri("/api/internal/sekolah/{sekolahId}", sekolahId)
                     .retrieve()
                     .body(new ParameterizedTypeReference<ExternalResponse<SekolahResponse>>() {});
             return res == null ? null : res.data();
