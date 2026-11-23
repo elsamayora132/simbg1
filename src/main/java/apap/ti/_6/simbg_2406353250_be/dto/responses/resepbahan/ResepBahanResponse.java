@@ -17,4 +17,6 @@ public class ResepBahanResponse {
     private Double hargaPerSatuan;
     private Double jumlah;
     private Double hargaTotal;
+    private Double stokLayak;     // dari SIMBG4, null jika tidak tersedia
+    private String kondisiStok;   // AMAN atau STOK_RENDAH, null jika tidak tersedia
 }

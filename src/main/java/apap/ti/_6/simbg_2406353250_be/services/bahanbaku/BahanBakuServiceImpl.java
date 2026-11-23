@@ -7,6 +7,7 @@ import apap.ti._6.simbg_2406353250_be.exceptions.bahanbaku.BahanBakuNotFoundExce
 import apap.ti._6.simbg_2406353250_be.models.BahanBaku;
 import apap.ti._6.simbg_2406353250_be.repo.BahanBakuRepository;
 import apap.ti._6.simbg_2406353250_be.repo.ResepBahanRepository;
+import apap.ti._6.simbg_2406353250_be.security.CurrentUser;
 import apap.ti._6.simbg_2406353250_be.utils.IdGeneratorService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,6 +26,7 @@ public class BahanBakuServiceImpl implements BahanBakuService {
     private final BahanBakuRepository bahanBakuRepository;
     private final ResepBahanRepository resepBahanRepository;
     private final IdGeneratorService idGeneratorService;
+    private final CurrentUser currentUser;
 
     private static final Set<String> KATEGORI_VALID = Set.of(
             "Karbohidrat", "Protein Hewani", "Protein Nabati", "Sayur", "Buah", "Lainnya");
@@ -32,15 +34,21 @@ public class BahanBakuServiceImpl implements BahanBakuService {
 
     public BahanBakuServiceImpl(BahanBakuRepository bahanBakuRepository,
                                 ResepBahanRepository resepBahanRepository,
-                                IdGeneratorService idGeneratorService) {
+                                IdGeneratorService idGeneratorService,
+                                CurrentUser currentUser) {
         this.bahanBakuRepository = bahanBakuRepository;
         this.resepBahanRepository = resepBahanRepository;
         this.idGeneratorService = idGeneratorService;
+        this.currentUser = currentUser;
     }
 
     @Override
     public List<BahanBakuResponse> getAllBahanBaku() {
-        return bahanBakuRepository.findByDeletedAtIsNullOrderByIdAsc().stream()
+        // ADMIN dan KOORDINATOR_BGN melihat semua dapur; role lain hanya dapurnya sendiri
+        List<BahanBaku> daftar = currentUser.isGlobal()
+                ? bahanBakuRepository.findByDeletedAtIsNullOrderByIdAsc()
+                : bahanBakuRepository.findByDeletedAtIsNullAndDapurIdOrderByIdAsc(currentUser.resolveDapurId(null));
+        return daftar.stream()
                 .map(this::mapToResponse)
                 .collect(Collectors.toList());
     }
@@ -54,11 +62,15 @@ public class BahanBakuServiceImpl implements BahanBakuService {
     public BahanBakuResponse getBahanBakuById(String id) {
         BahanBaku bahan = bahanBakuRepository.findById(id)
                 .orElseThrow(BahanBakuNotFoundException::new);
+        currentUser.assertCanAccess(bahan.getDapurId());
         return mapToResponse(bahan);
     }
 
     @Override
     public BahanBakuResponse createBahanBaku(CreateBahanBakuRequest request) {
+        // ADMIN wajib memilih dapur; role lain memakai dapurId dari token
+        String dapurId = currentUser.resolveDapurId(request.getDapurId());
+
         validateNamaTidakKosong(request);
 
         // Validasi keunikan nama bahan baku untuk mencegah duplikasi
@@ -80,6 +92,8 @@ public class BahanBakuServiceImpl implements BahanBakuService {
                 .lemakPerSatuan(request.getLemakPerSatuan())
                 .karbohidratPerSatuan(request.getKarbohidratPerSatuan())
                 .status("Tersedia")
+                .dapurId(dapurId)
+                .dibuatOleh(currentUser.id())
                 .build();
 
         return mapToResponse(bahanBakuRepository.save(bahan));
@@ -89,6 +103,8 @@ public class BahanBakuServiceImpl implements BahanBakuService {
     public BahanBakuResponse updateBahanBaku(String id, CreateBahanBakuRequest request) {
         BahanBaku bahan = bahanBakuRepository.findById(id)
                 .orElseThrow(BahanBakuNotFoundException::new);
+
+        currentUser.assertCanAccess(bahan.getDapurId());
 
         // Bahan nonaktif bersifat read-only
         if ("Nonaktif".equalsIgnoreCase(bahan.getStatus()) || bahan.getDeletedAt() != null) {
@@ -127,6 +143,8 @@ public class BahanBakuServiceImpl implements BahanBakuService {
     public BahanBakuResponse softDeleteBahanBaku(String id) {
         BahanBaku bahan = bahanBakuRepository.findById(id)
                 .orElseThrow(BahanBakuNotFoundException::new);
+
+        currentUser.assertCanAccess(bahan.getDapurId());
 
         if ("Nonaktif".equalsIgnoreCase(bahan.getStatus()) || bahan.getDeletedAt() != null) {
             throw new ApiException("Bahan sudah nonaktif", 400);
@@ -194,6 +212,7 @@ public class BahanBakuServiceImpl implements BahanBakuService {
                 .status(b.getStatus())
                 .createdAt(b.getCreatedAt())
                 .updatedAt(b.getUpdatedAt())
+                .dapurId(b.getDapurId())
                 .build();
     }
 }

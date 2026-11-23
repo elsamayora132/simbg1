@@ -1,5 +1,18 @@
 package apap.ti._6.simbg_2406353250_be.services.menusiklus;
 
+import apap.ti._6.simbg_2406353250_be.clients.PemetaanSekolahClient;
+import apap.ti._6.simbg_2406353250_be.clients.StokClient;
+import apap.ti._6.simbg_2406353250_be.dto.responses.stok.StokItem;
+import java.util.Set;
+import java.util.Map;
+
+import apap.ti._6.simbg_2406353250_be.security.CurrentUser;
+import apap.ti._6.simbg_2406353250_be.clients.SekolahClient;
+import apap.ti._6.simbg_2406353250_be.dto.responses.sekolah.SekolahResponse;
+import apap.ti._6.simbg_2406353250_be.dto.responses.sekolah.RekapPenerimaResponse;
+import apap.ti._6.simbg_2406353250_be.dto.responses.sekolah.SekolahTujuanResponse;
+import apap.ti._6.simbg_2406353250_be.dto.requests.menusiklus.UpdateSekolahTujuanRequest;
+
 import apap.ti._6.simbg_2406353250_be.dto.requests.menusiklus.CreateMenuSiklusRequest;
 import apap.ti._6.simbg_2406353250_be.dto.requests.menusiklus.ReviewMenuSiklusRequest;
 import apap.ti._6.simbg_2406353250_be.dto.responses.menusiklus.MenuSiklusResponse;
@@ -39,27 +52,50 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
     private final KelompokSasaranRepository kelompokSasaranRepository;
     private final ResepRepository resepRepository;
     private final IdGeneratorService idGeneratorService;
+    private final SekolahClient sekolahClient;
+    private final PemetaanSekolahClient pemetaanClient;
+    private final StokClient stokClient;
+    private final CurrentUser currentUser;
 
     // Dependency Injection via constructor
     public MenuSiklusServiceImpl(MenuSiklusRepository menuSiklusRepository,
                                   KelompokSasaranRepository kelompokSasaranRepository,
                                   ResepRepository resepRepository,
-                                  IdGeneratorService idGeneratorService) {
+                                  IdGeneratorService idGeneratorService,
+                                  SekolahClient sekolahClient,
+                                  PemetaanSekolahClient pemetaanClient,
+                                  StokClient stokClient,
+                                  CurrentUser currentUser) {
         this.menuSiklusRepository = menuSiklusRepository;
         this.kelompokSasaranRepository = kelompokSasaranRepository;
         this.resepRepository = resepRepository;
         this.idGeneratorService = idGeneratorService;
+        this.sekolahClient = sekolahClient;
+        this.pemetaanClient = pemetaanClient;
+        this.stokClient = stokClient;
+        this.currentUser = currentUser;
     }
 
     // Mengambil seluruh menu siklus aktif (belum dihapus secara soft delete)
     @Override
     @Transactional(readOnly = true)
     public List<MenuSiklusResponse> getAllMenuSiklus() {
-        return menuSiklusRepository.findByDeletedAtIsNull().stream()
+        List<MenuSiklus> daftar = menuSiklusRepository.findByDeletedAtIsNull().stream()
+                .filter(m -> currentUser.canAccess(m.getDapurId()))
                 // Urutkan berdasarkan tanggal terbaru lalu ID terbesar
                 .sorted(Comparator.comparing(MenuSiklus::getTanggal).reversed()
                         .thenComparing(MenuSiklus::getId, Comparator.reverseOrder()))
-                .map(m -> mapToResponse(m, false))
+                .collect(Collectors.toList());
+
+        // SIMBG2 dipanggil satu kali per request, hanya jika ada menu yang punya sekolah tujuan
+        java.util.Map<String, String> namaSekolahById = new java.util.HashMap<>();
+        if (daftar.stream().anyMatch(m -> m.getSekolahId() != null)) {
+            sekolahClient.getAllSekolah().forEach(s -> namaSekolahById.put(s.id(), s.namaSekolah()));
+        }
+
+        return daftar.stream()
+                .map(m -> mapToResponse(m, false,
+                        m.getSekolahId() == null ? "-" : namaSekolahById.getOrDefault(m.getSekolahId(), "-")))
                 .collect(Collectors.toList());
     }
 
@@ -74,12 +110,18 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
     @Override
     @Transactional(readOnly = true)
     public MenuSiklusResponse getMenuSiklusById(String id) {
-        return mapToResponse(cariMenu(id), true);
+        MenuSiklus menu = cariMenu(id);
+        MenuSiklusResponse response = mapToResponse(menu, true, namaSekolahDetail(menu));
+        tambahkanStokLayak(response);
+        return response;
     }
 
     // Membuat penjadwalan menu siklus baru dengan serangkaian validasi bisnis
     @Override
     public MenuSiklusResponse createMenuSiklus(CreateMenuSiklusRequest request) {
+        // ADMIN memilih dapur lewat payload, role lain memakai dapurId dari token
+        String dapurId = currentUser.resolveDapurId(request.getDapurId());
+
         // Validasi keberadaan Kelompok Sasaran
         KelompokSasaran ks = kelompokSasaranRepository.findById(request.getKelompokSasaranId())
                 .orElseThrow(() -> new ApiException("Kelompok sasaran tidak ditemukan", 404));
@@ -96,6 +138,11 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
         // Hanya resep berstatus 'Layak' yang boleh dijadwalkan
         if (!"Layak".equalsIgnoreCase(resep.getStatus())) {
             throw new ApiException("Hanya resep berstatus 'Layak' yang dapat dijadwalkan", 400);
+        }
+
+        // Resep harus berasal dari dapur yang sama dengan menu
+        if (!dapurId.equals(resep.getDapurId())) {
+            throw new ApiException("Resep bukan milik dapur yang dipilih", 400);
         }
 
         // Validasi tanggal penjadwalan tidak boleh di masa lalu
@@ -123,6 +170,15 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
             throw new ApiException("Resep sudah digunakan dalam 5 hari terakhir", 400);
         }
 
+        // Validasi sekolah tujuan (opsional) ke SIMBG2 sebelum menyimpan
+        String sekolahId = (request.getSekolahId() == null || request.getSekolahId().isBlank())
+                ? null : request.getSekolahId();
+        String namaSekolah = "-";
+        if (sekolahId != null) {
+            namaSekolah = validasiSekolahAktif(sekolahId).namaSekolah();
+            validasiPemetaan(dapurId, sekolahId);
+        }
+
         // Inisialisasi entitas MenuSiklus baru dengan status awal 'Draft'
         MenuSiklus menu = MenuSiklus.builder()
                 .id(idGeneratorService.generateMenuSiklusId())
@@ -131,9 +187,12 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
                 .tanggal(request.getTanggal())
                 .targetPenerima(request.getTargetPenerima())
                 .status("Draft")
+                .dapurId(dapurId)
+                .sekolahId(sekolahId)
+                .dibuatOleh(currentUser.id())
                 .build();
 
-        return mapToResponse(menuSiklusRepository.save(menu), true);
+        return mapToResponse(menuSiklusRepository.save(menu), true, namaSekolah);
     }
 
     // Mengajukan menu siklus dari 'Draft' menjadi 'Review'
@@ -146,7 +205,8 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
         }
 
         menu.setStatus("Review");
-        return mapToResponse(menuSiklusRepository.save(menu), true);
+        MenuSiklus saved = menuSiklusRepository.save(menu);
+        return mapToResponse(saved, true, namaSekolahLenient(saved));
     }
 
     // Meninjau menu siklus (Menyetujui atau Menolak)
@@ -161,20 +221,23 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
         String keputusan = request.getKeputusan();
         if ("Setujui".equalsIgnoreCase(keputusan)) {
             menu.setStatus("Disetujui");
+            menu.setDisetujuiOleh(currentUser.id());
         } else if ("Tolak".equalsIgnoreCase(keputusan)) {
             menu.setStatus("Ditolak");
         } else {
             throw new ApiException("Keputusan harus berupa Setujui atau Tolak", 400);
         }
 
-        return mapToResponse(menuSiklusRepository.save(menu), true);
+        MenuSiklus saved = menuSiklusRepository.save(menu);
+        return mapToResponse(saved, true, namaSekolahLenient(saved));
     }
 
     // Membatalkan menu siklus menggunakan mekanisme Soft Delete
     @Override
     public void softDeleteMenuSiklus(String id) {
         MenuSiklus menu = menuSiklusRepository.findById(id)
-                .orElseThrow(MenuSiklusNotFoundException::new);
+                .orElseThrow(() -> new MenuSiklusNotFoundException(id));
+        currentUser.assertCanAccess(menu.getDapurId());
 
         // Hanya menu yang belum disetujui/ditolak yang dapat dibatalkan
         boolean dapatDibatalkan = "Draft".equalsIgnoreCase(menu.getStatus())
@@ -217,6 +280,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
 
         // Agregasi jumlah menu dan total biaya per porsi untuk menu yang disetujui pada tahun tersebut
         for (MenuSiklus m : menuSiklusRepository.findByDeletedAtIsNull()) {
+            if (!currentUser.canAccess(m.getDapurId())) continue;
             if (!"Disetujui".equalsIgnoreCase(m.getStatus()) || m.getTanggal().getYear() != tahun) continue;
             int bulan = m.getTanggal().getMonthValue() - 1;
             int idx = bulanan ? bulan : bulan / 3;
@@ -242,14 +306,124 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
         return hasil;
     }
 
+    // Daftar sekolah Aktif dari SIMBG2 (PBI-BE-MBG1-21)
+    @Override
+    @Transactional(readOnly = true)
+    public List<SekolahResponse> getDaftarSekolahAktif(String dapurIdParam) {
+        List<SekolahResponse> aktif = sekolahClient.getAllSekolah().stream()
+                .filter(s -> "Aktif".equalsIgnoreCase(s.statusMitra()))
+                .collect(Collectors.toList());
+
+        // Role berdapur memakai dapurId dari token; ADMIN memakai parameter (opsional)
+        String dapurId;
+        if (currentUser.isGlobal()) {
+            dapurId = (dapurIdParam == null || dapurIdParam.isBlank()) ? null : dapurIdParam.trim();
+        } else {
+            dapurId = currentUser.resolveDapurId(null);
+        }
+        if (dapurId == null) {
+            return aktif;
+        }
+
+        // Hanya sekolah Aktif yang dipetakan ke dapur tersebut (SIMBG3)
+        Set<String> dipetakan = pemetaanClient.getSekolahIdByDapur(dapurId);
+        return aktif.stream()
+                .filter(s -> dipetakan.contains(s.id()))
+                .collect(Collectors.toList());
+    }
+
+    // Rekap penerima Aktif per sekolah dari SIMBG2 (PBI-BE-MBG1-22)
+    @Override
+    @Transactional(readOnly = true)
+    public RekapPenerimaResponse getRekapPenerima(String sekolahId) {
+        if (sekolahId == null || !sekolahId.matches("^SKL\\d{4}$")) {
+            throw new ApiException("Format sekolahId harus SKL diikuti empat digit", 400);
+        }
+        return sekolahClient.getRekapPenerima(sekolahId)
+                .orElseThrow(() -> new ApiException("Sekolah tidak ditemukan", 404));
+    }
+
+    // Mengganti sekolah tujuan menu siklus (PBI-BE-MBG1-23)
+    @Override
+    public SekolahTujuanResponse updateSekolahTujuan(String id, UpdateSekolahTujuanRequest request) {
+        MenuSiklus menu = cariMenu(id); // 404 jika tidak ada, 403 jika bukan dapur pengguna
+
+        // Aturan dari narasi dokumen TK: hanya Draft atau Review. Hapus blok ini jika backlog tidak memintanya.
+        if (!"Draft".equalsIgnoreCase(menu.getStatus()) && !"Review".equalsIgnoreCase(menu.getStatus())) {
+            throw new ApiException("Sekolah tujuan hanya dapat diubah pada menu berstatus Draft atau Review", 409);
+        }
+
+        validasiSekolahAktif(request.getSekolahId());
+        validasiPemetaan(menu.getDapurId(), request.getSekolahId());
+        menu.setSekolahId(request.getSekolahId());
+        menuSiklusRepository.save(menu);
+        return new SekolahTujuanResponse(menu.getId(), menu.getSekolahId());
+    }
+
+    // 404 jika sekolah tidak ada, 409 jika Nonaktif, 503 jika SIMBG2 tidak tersedia
+    private SekolahResponse validasiSekolahAktif(String sekolahId) {
+        SekolahResponse sekolah = sekolahClient.getSekolahById(sekolahId)
+                .orElseThrow(() -> new ApiException("Sekolah tidak ditemukan", 404));
+        if (!"Aktif".equalsIgnoreCase(sekolah.statusMitra())) {
+            throw new ApiException("Sekolah berstatus Nonaktif", 409);
+        }
+        return sekolah;
+    }
+
+    // 409 jika sekolah tidak dipetakan ke dapur menu, 503 jika SIMBG3 tidak tersedia
+    private void validasiPemetaan(String dapurId, String sekolahId) {
+        if (!pemetaanClient.isDipetakan(dapurId, sekolahId)) {
+            throw new ApiException("Sekolah tidak dipetakan ke dapur menu ini", 409);
+        }
+    }
+
+    // Stok layak dari SIMBG4 (PBI-BE-MBG1-30). Tidak dipanggil untuk role tanpa dapurId.
+    // Jika SIMBG4 tidak tersedia, detail menu tetap tampil tanpa informasi stok.
+    private void tambahkanStokLayak(MenuSiklusResponse response) {
+        if (currentUser.isGlobal() || response.getListOfBahan() == null) {
+            return;
+        }
+        try {
+            Map<String, StokItem> stok = stokClient.getStokByDapur(currentUser.resolveDapurId(null));
+            for (ResepBahanResponse bahan : response.getListOfBahan()) {
+                StokItem item = stok.get(bahan.getBahanId());
+                if (item != null) {
+                    bahan.setStokLayak(item.stokLayak());
+                    bahan.setKondisiStok(item.kondisiStok());
+                }
+            }
+        } catch (ApiException e) {
+            // abaikan: stok tidak ditampilkan
+        }
+    }
+
+    // Nama sekolah untuk detail: "-" jika null/tidak ditemukan, 503 jika SIMBG2 tidak tersedia
+    private String namaSekolahDetail(MenuSiklus m) {
+        if (m.getSekolahId() == null) return "-";
+        return sekolahClient.getSekolahById(m.getSekolahId())
+                .map(SekolahResponse::namaSekolah)
+                .orElse("-");
+    }
+
+    // Untuk respons perubahan status: jangan gagal hanya karena SIMBG2 sedang mati
+    private String namaSekolahLenient(MenuSiklus m) {
+        try {
+            return namaSekolahDetail(m);
+        } catch (ApiException e) {
+            return "-";
+        }
+    }
+
     // Helper privat untuk pencarian menu berdasarkan ID
     private MenuSiklus cariMenu(String id) {
-        return menuSiklusRepository.findById(id)
-                .orElseThrow(MenuSiklusNotFoundException::new);
+        MenuSiklus menu = menuSiklusRepository.findById(id)
+                .orElseThrow(() -> new MenuSiklusNotFoundException(id));
+        currentUser.assertCanAccess(menu.getDapurId());
+        return menu;
     }
 
     // Helper privat untuk memetakan entitas MenuSiklus ke DTO MenuSiklusResponse
-    private MenuSiklusResponse mapToResponse(MenuSiklus m, boolean detail) {
+    private MenuSiklusResponse mapToResponse(MenuSiklus m, boolean detail, String namaSekolah) {
         Resep r = m.getResep();
         double biaya = r.getBiayaPerPorsi() != null ? r.getBiayaPerPorsi() : 0.0;
 
@@ -269,6 +443,11 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
                 .karbohidratPerPorsi(r.getKarbohidratPerPorsi())
                 .totalBiayaHari(biaya * m.getTargetPenerima())
                 .status(m.getStatus())
+                .dapurId(m.getDapurId())
+                .sekolahId(m.getSekolahId())
+                .namaSekolah(namaSekolah)
+                .dibuatOleh(m.getDibuatOleh())
+                .disetujuiOleh(m.getDisetujuiOleh())
                 .createdAt(m.getCreatedAt())
                 .updatedAt(m.getUpdatedAt());
 

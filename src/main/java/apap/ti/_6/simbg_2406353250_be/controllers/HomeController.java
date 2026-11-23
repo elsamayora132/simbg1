@@ -1,5 +1,7 @@
 package apap.ti._6.simbg_2406353250_be.controllers;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+
 import apap.ti._6.simbg_2406353250_be.dto.responses.BaseResponse;
 import apap.ti._6.simbg_2406353250_be.dto.responses.home.HomeResponse;
 import apap.ti._6.simbg_2406353250_be.services.home.HomeService;
@@ -18,6 +20,7 @@ public class HomeController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN','AHLI_GIZI','KEPALA_SPPG','PETUGAS_SPPG','KOORDINATOR_BGN')")
     public BaseResponse<HomeResponse> getDashboardSummary() {
         return BaseResponse.success(homeService.getDashboardSummary(), "Success");
     }

@@ -46,19 +46,18 @@ public class MenuSiklus extends BaseEntity {
     @Column(name = "status", nullable = false)
     private String status;
 
-    @Column(name = "deleted_at")
-    private LocalDateTime deletedAt;
-
-    @Column(name = "dapur_id", nullable = false) 
+    @Column(name = "dapur_id", nullable = false)
     private String dapurId;
 
-    @Column(name = "sekolah_id") 
-    private String sekolahId;
-
+    @Column(name = "sekolah_id")
+    private String sekolahId; // Referensi ke Sekolah milik SIMBG2, null = belum ada sekolah tujuan
 
     @Column(name = "dibuat_oleh", nullable = false)
     private String dibuatOleh;
 
     @Column(name = "disetujui_oleh")
     private String disetujuiOleh;
+
+    @Column(name = "deleted_at")
+    private LocalDateTime deletedAt;
 }
