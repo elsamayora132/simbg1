@@ -4,6 +4,8 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import apap.ti._6.simbg_2406353250_be.dto.responses.BaseResponse;
 import org.springframework.http.HttpStatus;
@@ -45,6 +47,19 @@ public class GlobalExceptionHandler {
     public ResponseEntity<BaseResponse<Void>> handleBadRequest(Exception ex) {
         BaseResponse<Void> response = BaseResponse.error(HttpStatus.BAD_REQUEST.value(), "Request tidak valid");
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+    }
+
+    // Path yang tidak dikenal (setelah lolos autentikasi) dikembalikan 404, bukan 500
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<BaseResponse<Void>> handleNoResource(NoResourceFoundException ex) {
+        BaseResponse<Void> response = BaseResponse.error(HttpStatus.NOT_FOUND.value(), "Endpoint tidak ditemukan");
+        return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<BaseResponse<Void>> handleMethodNotSupported(HttpRequestMethodNotSupportedException ex) {
+        BaseResponse<Void> response = BaseResponse.error(HttpStatus.METHOD_NOT_ALLOWED.value(), "Method HTTP tidak didukung");
+        return new ResponseEntity<>(response, HttpStatus.METHOD_NOT_ALLOWED);
     }
 
     @ExceptionHandler(Exception.class)

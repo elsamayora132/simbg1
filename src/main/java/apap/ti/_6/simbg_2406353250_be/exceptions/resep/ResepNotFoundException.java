@@ -8,8 +8,4 @@ public class ResepNotFoundException extends ApiException {
     public ResepNotFoundException() {
         super("Resep tidak ditemukan", HttpStatus.NOT_FOUND);
     }
-
-    public ResepNotFoundException(String id) {
-        super("Resep dengan ID " + id + " tidak ditemukan", HttpStatus.NOT_FOUND);
-    }
 }
