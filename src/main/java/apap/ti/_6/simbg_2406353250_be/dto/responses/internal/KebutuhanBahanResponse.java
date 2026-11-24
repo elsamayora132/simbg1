@@ -6,7 +6,6 @@ public record KebutuhanBahanResponse(
         String id, String resepId, String namaMenu,
         Integer targetPenerima, Integer targetPorsiResep, List<Bahan> bahan) {
 
-    public record Bahan(String bahanBakuId, Double jumlahPerPorsiResep,
-                        Double jumlahUntukTargetPorsi, String satuan) {
+    public record Bahan(String bahanBakuId, Double jumlahUntukTargetPorsi, String satuan) {
     }
 }
