@@ -41,18 +41,18 @@ public class ResepController {
         return BaseResponse.success(resepService.createResep(request), "Success");
     }
 
-    @PutMapping("/{id}/update")
+    // Sesuai soal TI: PUT /resep/update, id resep dikirim pada body
+    @PutMapping("/update")
     @PreAuthorize("hasAnyRole('ADMIN','AHLI_GIZI')")
-    public BaseResponse<ResepResponse> updateResep(@PathVariable String id,
-                                                   @Valid @RequestBody UpdateResepRequest request) {
-        return BaseResponse.success(resepService.updateResep(id, request), "Success");
+    public BaseResponse<ResepResponse> updateResep(@Valid @RequestBody UpdateResepRequest request) {
+        return BaseResponse.success(resepService.updateResep(request.getId(), request), "Success");
     }
 
-    @PutMapping("/{id}/update-bahan")
+    // Sesuai soal TI: PUT /resep/update-bahan, id resep dikirim pada body
+    @PutMapping("/update-bahan")
     @PreAuthorize("hasAnyRole('ADMIN','AHLI_GIZI')")
-    public BaseResponse<ResepResponse> updateResepBahan(@PathVariable String id,
-                                                        @Valid @RequestBody UpdateResepBahanRequest request) {
-        return BaseResponse.success(resepService.updateResepBahan(id, request), "Success");
+    public BaseResponse<ResepResponse> updateResepBahan(@Valid @RequestBody UpdateResepBahanRequest request) {
+        return BaseResponse.success(resepService.updateResepBahan(request.getId(), request), "Success");
     }
 
     @DeleteMapping("/{id}/delete")

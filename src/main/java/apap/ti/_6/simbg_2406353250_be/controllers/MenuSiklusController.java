@@ -6,6 +6,7 @@ import apap.ti._6.simbg_2406353250_be.dto.responses.sekolah.SekolahResponse;
 import apap.ti._6.simbg_2406353250_be.dto.responses.sekolah.RekapPenerimaResponse;
 import apap.ti._6.simbg_2406353250_be.dto.responses.sekolah.SekolahTujuanResponse;
 
+import apap.ti._6.simbg_2406353250_be.dto.requests.menusiklus.AjukanMenuSiklusRequest;
 import apap.ti._6.simbg_2406353250_be.dto.requests.menusiklus.CreateMenuSiklusRequest;
 import apap.ti._6.simbg_2406353250_be.dto.requests.menusiklus.ReviewMenuSiklusRequest;
 import apap.ti._6.simbg_2406353250_be.dto.responses.BaseResponse;
@@ -55,17 +56,18 @@ public class MenuSiklusController {
         return BaseResponse.success(menuSiklusService.createMenuSiklus(request), "Success");
     }
 
-    @PutMapping("/{id}/ajukan")
+    // Sesuai soal TI: PUT /menu/ajukan, id menu dikirim pada body
+    @PutMapping("/ajukan")
     @PreAuthorize("hasAnyRole('ADMIN','AHLI_GIZI')")
-    public BaseResponse<MenuSiklusResponse> ajukan(@PathVariable String id) {
-        return BaseResponse.success(menuSiklusService.ajukanMenuSiklus(id), "Success");
+    public BaseResponse<MenuSiklusResponse> ajukan(@Valid @RequestBody AjukanMenuSiklusRequest request) {
+        return BaseResponse.success(menuSiklusService.ajukanMenuSiklus(request.getId()), "Success");
     }
 
-    @PutMapping("/{id}/review")
+    // Sesuai soal TI: PUT /menu/review, id menu dan keputusan dikirim pada body
+    @PutMapping("/review")
     @PreAuthorize("hasAnyRole('ADMIN','KEPALA_SPPG')")
-    public BaseResponse<MenuSiklusResponse> review(@PathVariable String id,
-                                                   @Valid @RequestBody ReviewMenuSiklusRequest request) {
-        return BaseResponse.success(menuSiklusService.reviewMenuSiklus(id, request), "Success");
+    public BaseResponse<MenuSiklusResponse> review(@Valid @RequestBody ReviewMenuSiklusRequest request) {
+        return BaseResponse.success(menuSiklusService.reviewMenuSiklus(request.getId(), request), "Success");
     }
 
     @DeleteMapping("/{id}/delete")
