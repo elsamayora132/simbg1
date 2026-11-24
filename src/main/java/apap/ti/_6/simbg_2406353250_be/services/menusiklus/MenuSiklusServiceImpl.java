@@ -236,7 +236,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
     @Override
     public void softDeleteMenuSiklus(String id) {
         MenuSiklus menu = menuSiklusRepository.findById(id)
-                .orElseThrow(() -> new MenuSiklusNotFoundException(id));
+                .orElseThrow(MenuSiklusNotFoundException::new);
         currentUser.assertCanAccess(menu.getDapurId());
 
         // Hanya menu yang belum disetujui/ditolak yang dapat dibatalkan
@@ -348,7 +348,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
     public SekolahTujuanResponse updateSekolahTujuan(String id, UpdateSekolahTujuanRequest request) {
         MenuSiklus menu = cariMenu(id); // 404 jika tidak ada, 403 jika bukan dapur pengguna
 
-        // Aturan dari narasi dokumen TK: hanya Draft atau Review. Hapus blok ini jika backlog tidak memintanya.
+        // Dokumen TK (Mengganti Sekolah Tujuan): sekolah tujuan hanya dapat diganti saat menu masih Draft atau Review
         if (!"Draft".equalsIgnoreCase(menu.getStatus()) && !"Review".equalsIgnoreCase(menu.getStatus())) {
             throw new ApiException("Sekolah tujuan hanya dapat diubah pada menu berstatus Draft atau Review", 409);
         }
@@ -393,7 +393,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
                 }
             }
         } catch (ApiException e) {
-            // abaikan: stok tidak ditampilkan
+            // SIMBG4 tidak tersedia: detail menu tetap ditampilkan tanpa informasi stok
         }
     }
 
@@ -405,7 +405,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
                 .orElse("-");
     }
 
-    // Untuk respons perubahan status: jangan gagal hanya karena SIMBG2 sedang mati
+    // Respons ajukan dan review tidak boleh gagal karena SIMBG2 tidak tersedia; nama sekolah diganti "-"
     private String namaSekolahLenient(MenuSiklus m) {
         try {
             return namaSekolahDetail(m);
@@ -417,7 +417,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
     // Helper privat untuk pencarian menu berdasarkan ID
     private MenuSiklus cariMenu(String id) {
         MenuSiklus menu = menuSiklusRepository.findById(id)
-                .orElseThrow(() -> new MenuSiklusNotFoundException(id));
+                .orElseThrow(MenuSiklusNotFoundException::new);
         currentUser.assertCanAccess(menu.getDapurId());
         return menu;
     }

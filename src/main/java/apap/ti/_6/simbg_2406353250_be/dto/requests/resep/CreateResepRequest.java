@@ -5,7 +5,6 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -37,7 +36,7 @@ public class CreateResepRequest {
     @Max(value = 1000, message = "Target porsi maksimal 1000")
     private Integer targetPorsi;
 
-    @NotEmpty(message = "Daftar bahan resep tidak boleh kosong")
+    
     @Valid
     private List<CreateResepBahanRequest> items;
 

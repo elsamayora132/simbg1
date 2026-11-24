@@ -78,27 +78,27 @@ public class ResepServiceImpl implements ResepService {
     @Transactional(readOnly = true)
     public ResepResponse getResepById(String id) {
         Resep resep = resepRepository.findById(id)
-            .orElseThrow(() -> new ResepNotFoundException(id));
+            .orElseThrow(ResepNotFoundException::new);
         currentUser.assertCanAccess(resep.getDapurId());
         return mapToResponse(resep);
     }
 
     @Override
     public ResepResponse createResep(CreateResepRequest request) {
-        // Validasi keberadaan kelompok sasaran dan kelayakan data umum resep
         // ADMIN memilih dapur lewat payload, role lain memakai dapurId dari token
         String dapurId = currentUser.resolveDapurId(request.getDapurId());
 
+        // Validasi Halaman 1: kelompok sasaran, data umum, dan keunikan nama menu
         KelompokSasaran ks = validateAndGetKelompokSasaran(request.getKelompokSasaranId());
         validateGeneral(request.getNamaMenu(), request.getWaktuMakan(),
                 request.getDeskripsi(), request.getTargetPorsi());
-        
+        // Memastikan keunikan nama menu dalam lingkup kelompok sasaran yang sama
+        validateNamaMenuUnik(ks.getId(), request.getNamaMenu());
+
+        // Validasi Halaman 2: minimal satu bahan
         if (request.getItems() == null || request.getItems().isEmpty()) {
             throw new ResepValidationException("Daftar bahan resep tidak boleh kosong");
         }
-        
-        // Memastikan keunikan nama menu dalam lingkup kelompok sasaran yang sama
-        validateNamaMenuUnik(ks.getId(), request.getNamaMenu());
 
         Resep resep = Resep.builder()
                 .id(idGeneratorService.generateResepId())
@@ -122,7 +122,7 @@ public class ResepServiceImpl implements ResepService {
     @Override
     public ResepResponse updateResep(String id, UpdateResepRequest request) {
         Resep resep = resepRepository.findByIdAndDeletedAtIsNull(id)
-                .orElseThrow(() -> new ResepNotFoundException(id));
+                .orElseThrow(ResepNotFoundException::new);
         currentUser.assertCanAccess(resep.getDapurId());
         
         // Memastikan resep dalam status yang diizinkan untuk diubah
@@ -152,7 +152,7 @@ public class ResepServiceImpl implements ResepService {
     @Override
     public ResepResponse updateResepBahan(String id, UpdateResepBahanRequest request) {
         Resep resep = resepRepository.findByIdAndDeletedAtIsNull(id)
-                .orElseThrow(() -> new ResepNotFoundException(id));
+                .orElseThrow(ResepNotFoundException::new);
         currentUser.assertCanAccess(resep.getDapurId());
         
         validateEditable(resep);
@@ -171,12 +171,13 @@ public class ResepServiceImpl implements ResepService {
 
     @Override
     public void softDeleteResep(String id) {
-        Resep resep = resepRepository.findByIdAndDeletedAtIsNull(id)
-                .orElseThrow(() -> new ResepNotFoundException(id));
+        // findById (bukan ...DeletedAtIsNull) agar resep yang sudah Nonaktif menghasilkan 400, bukan 404
+        Resep resep = resepRepository.findById(id)
+                .orElseThrow(ResepNotFoundException::new);
         currentUser.assertCanAccess(resep.getDapurId());
 
         if ("Nonaktif".equalsIgnoreCase(resep.getStatus()) || resep.getDeletedAt() != null) {
-            throw new ResepValidationException("Resep sudah dinonaktifkan");
+            throw new ResepValidationException("Resep sudah berstatus Nonaktif");
         }
         
         // Mencegah penonaktifan jika resep sudah terikat pada menu siklus berstatus Disetujui
