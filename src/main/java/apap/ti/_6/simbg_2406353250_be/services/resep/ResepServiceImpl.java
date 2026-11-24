@@ -1,5 +1,7 @@
 package apap.ti._6.simbg_2406353250_be.services.resep;
 
+import apap.ti._6.simbg_2406353250_be.security.CurrentUser;
+
 import apap.ti._6.simbg_2406353250_be.dto.requests.resep.CreateResepRequest;
 import apap.ti._6.simbg_2406353250_be.dto.requests.resep.UpdateResepRequest;
 import apap.ti._6.simbg_2406353250_be.dto.requests.resepbahan.CreateResepBahanRequest;
@@ -37,6 +39,7 @@ public class ResepServiceImpl implements ResepService {
     private final BahanBakuRepository bahanBakuRepository;
     private final MenuSiklusRepository menuSiklusRepository;
     private final IdGeneratorService idGeneratorService;
+    private final CurrentUser currentUser;
 
     private static final Set<String> VALID_WAKTU_MAKAN = Set.of("Sarapan", "Makan Siang");
     private static final double PAGU_BIAYA_PER_PORSI = 13000.0;
@@ -45,18 +48,21 @@ public class ResepServiceImpl implements ResepService {
                             KelompokSasaranRepository kelompokSasaranRepository,
                             BahanBakuRepository bahanBakuRepository,
                             IdGeneratorService idGeneratorService, 
-                            MenuSiklusRepository menuSiklusRepository) {
+                            MenuSiklusRepository menuSiklusRepository,
+                            CurrentUser currentUser) {
         this.resepRepository = resepRepository;
         this.kelompokSasaranRepository = kelompokSasaranRepository;
         this.bahanBakuRepository = bahanBakuRepository;
         this.idGeneratorService = idGeneratorService;
         this.menuSiklusRepository = menuSiklusRepository;
+        this.currentUser = currentUser;
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<ResepResponse> getAllResep() {
         return resepRepository.findByDeletedAtIsNull().stream()
+                .filter(r -> currentUser.canAccess(r.getDapurId()))
                 .sorted(Comparator.comparing(Resep::getId))
                 .map(this::mapToResponse)
                 .collect(Collectors.toList());
@@ -72,24 +78,27 @@ public class ResepServiceImpl implements ResepService {
     @Transactional(readOnly = true)
     public ResepResponse getResepById(String id) {
         Resep resep = resepRepository.findById(id)
-            .orElseThrow(ResepNotFoundException::new);
+            .orElseThrow(() -> new ResepNotFoundException(id));
+        currentUser.assertCanAccess(resep.getDapurId());
         return mapToResponse(resep);
     }
 
     @Override
     public ResepResponse createResep(CreateResepRequest request) {
         // Validasi keberadaan kelompok sasaran dan kelayakan data umum resep
+        // ADMIN memilih dapur lewat payload, role lain memakai dapurId dari token
+        String dapurId = currentUser.resolveDapurId(request.getDapurId());
+
         KelompokSasaran ks = validateAndGetKelompokSasaran(request.getKelompokSasaranId());
         validateGeneral(request.getNamaMenu(), request.getWaktuMakan(),
                 request.getDeskripsi(), request.getTargetPorsi());
         
-        // Memastikan keunikan nama menu dalam lingkup kelompok sasaran yang sama
-        validateNamaMenuUnik(ks.getId(), request.getNamaMenu());
-
-        // Validasi Halaman 2: minimal satu bahan
         if (request.getItems() == null || request.getItems().isEmpty()) {
             throw new ResepValidationException("Daftar bahan resep tidak boleh kosong");
         }
+        
+        // Memastikan keunikan nama menu dalam lingkup kelompok sasaran yang sama
+        validateNamaMenuUnik(ks.getId(), request.getNamaMenu());
 
         Resep resep = Resep.builder()
                 .id(idGeneratorService.generateResepId())
@@ -98,6 +107,8 @@ public class ResepServiceImpl implements ResepService {
                 .waktuMakan(request.getWaktuMakan())
                 .deskripsi(request.getDeskripsi().trim())
                 .targetPorsi(request.getTargetPorsi())
+                .dapurId(dapurId)
+                .dibuatOleh(currentUser.id())
                 .listOfResepBahan(new ArrayList<>())
                 .build();
 
@@ -111,7 +122,8 @@ public class ResepServiceImpl implements ResepService {
     @Override
     public ResepResponse updateResep(String id, UpdateResepRequest request) {
         Resep resep = resepRepository.findByIdAndDeletedAtIsNull(id)
-                .orElseThrow(ResepNotFoundException::new);
+                .orElseThrow(() -> new ResepNotFoundException(id));
+        currentUser.assertCanAccess(resep.getDapurId());
         
         // Memastikan resep dalam status yang diizinkan untuk diubah
         validateEditable(resep);
@@ -140,7 +152,8 @@ public class ResepServiceImpl implements ResepService {
     @Override
     public ResepResponse updateResepBahan(String id, UpdateResepBahanRequest request) {
         Resep resep = resepRepository.findByIdAndDeletedAtIsNull(id)
-                .orElseThrow(ResepNotFoundException::new);
+                .orElseThrow(() -> new ResepNotFoundException(id));
+        currentUser.assertCanAccess(resep.getDapurId());
         
         validateEditable(resep);
 
@@ -159,7 +172,8 @@ public class ResepServiceImpl implements ResepService {
     @Override
     public void softDeleteResep(String id) {
         Resep resep = resepRepository.findByIdAndDeletedAtIsNull(id)
-                .orElseThrow(ResepNotFoundException::new);
+                .orElseThrow(() -> new ResepNotFoundException(id));
+        currentUser.assertCanAccess(resep.getDapurId());
 
         if ("Nonaktif".equalsIgnoreCase(resep.getStatus()) || resep.getDeletedAt() != null) {
             throw new ResepValidationException("Resep sudah dinonaktifkan");
@@ -236,6 +250,12 @@ public class ResepServiceImpl implements ResepService {
             if ("Nonaktif".equalsIgnoreCase(bahan.getStatus()) || bahan.getDeletedAt() != null) {
                 throw new ResepValidationException(
                         "Bahan baku '" + bahan.getNama() + "' sudah dinonaktifkan dan tidak dapat digunakan");
+            }
+
+            // Resep dan bahan baku harus berasal dari dapur yang sama
+            if (!java.util.Objects.equals(bahan.getDapurId(), resep.getDapurId())) {
+                throw new ResepValidationException(
+                        "Bahan baku '" + bahan.getNama() + "' bukan milik dapur yang sama dengan resep");
             }
 
             if (itemReq.getJumlah() == null || itemReq.getJumlah() <= 0) {
@@ -334,6 +354,9 @@ public class ResepServiceImpl implements ResepService {
                 .karbohidratPerPorsi(r.getKarbohidratPerPorsi())
                 .biayaPerPorsi(r.getBiayaPerPorsi())
                 .status(r.getStatus())
+                .dipakaiMenuDisetujui(isDipakaiMenuDisetujui(r.getId()))
+                .dapurId(r.getDapurId())
+                .dibuatOleh(r.getDibuatOleh())
                 .listOfResepBahan(bahanResponses)
                 .createdAt(r.getCreatedAt())
                 .updatedAt(r.getUpdatedAt())

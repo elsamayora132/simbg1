@@ -11,6 +11,7 @@ import java.util.Optional;
 @Repository
 public interface BahanBakuRepository extends JpaRepository<BahanBaku, String> {
     List<BahanBaku> findByDeletedAtIsNullOrderByIdAsc();
+    List<BahanBaku> findByDeletedAtIsNullAndDapurIdOrderByIdAsc(String dapurId);
     Optional<BahanBaku> findByIdAndDeletedAtIsNull(String id);
     boolean existsByNamaIgnoreCase(String nama);
     long countByStatusAndDeletedAtIsNull(String status);

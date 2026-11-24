@@ -30,10 +30,12 @@ public class MenuSiklusResponse {
     private Double karbohidratPerPorsi;
     private Double totalBiayaHari;      // biayaPerPorsi x targetPenerima
     private String status;
+    private String dapurId;
+    private String sekolahId;     // null jika belum ada sekolah tujuan
+    private String namaSekolah;   // dari SIMBG2, "-" jika tidak ada
+    private String dibuatOleh;
+    private String disetujuiOleh;
     private List<ResepBahanResponse> listOfBahan; // hanya terisi di detail
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private String dapurId;
-    private String sekolahId;
-    private String namaSekolah;
 }

@@ -66,16 +66,16 @@ public class Resep extends BaseEntity {
     @Column(name = "status", nullable = false)
     private String status;
 
-    @Column(name = "deleted_at")
-    private LocalDateTime deletedAt;
+    @Column(name = "dapur_id", nullable = false)
+    private String dapurId;
 
     @Column(name = "dibuat_oleh", nullable = false)
     private String dibuatOleh;
 
+    @Column(name = "deleted_at")
+    private LocalDateTime deletedAt;
+
     @OneToMany(mappedBy = "resep", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<ResepBahan> listOfResepBahan = new ArrayList<>();
-
-    @Column(name = "dapur_id", nullable = false) 
-    private String dapurId;
 }

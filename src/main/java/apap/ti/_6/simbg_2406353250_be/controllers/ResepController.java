@@ -1,5 +1,7 @@
 package apap.ti._6.simbg_2406353250_be.controllers;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+
 import apap.ti._6.simbg_2406353250_be.dto.requests.resep.CreateResepRequest;
 import apap.ti._6.simbg_2406353250_be.dto.requests.resep.UpdateResepRequest;
 import apap.ti._6.simbg_2406353250_be.dto.requests.resepbahan.UpdateResepBahanRequest;
@@ -22,31 +24,39 @@ public class ResepController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN','AHLI_GIZI','KEPALA_SPPG')")
     public BaseResponse<List<ResepResponse>> getAllResep() {
         return BaseResponse.success(resepService.getAllResep(), "Success");
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','AHLI_GIZI','KEPALA_SPPG')")
     public BaseResponse<ResepResponse> getResepById(@PathVariable String id) {
         return BaseResponse.success(resepService.getResepById(id), "Success");
     }
 
     @PostMapping("/create")
+    @PreAuthorize("hasAnyRole('ADMIN','AHLI_GIZI')")
     public BaseResponse<ResepResponse> createResep(@Valid @RequestBody CreateResepRequest request) {
         return BaseResponse.success(resepService.createResep(request), "Success");
     }
 
-    @PutMapping("/update")
-    public BaseResponse<ResepResponse> updateResep(@Valid @RequestBody UpdateResepRequest request) {
-        return BaseResponse.success(resepService.updateResep(request.getId(), request), "Success");
+    @PutMapping("/{id}/update")
+    @PreAuthorize("hasAnyRole('ADMIN','AHLI_GIZI')")
+    public BaseResponse<ResepResponse> updateResep(@PathVariable String id,
+                                                   @Valid @RequestBody UpdateResepRequest request) {
+        return BaseResponse.success(resepService.updateResep(id, request), "Success");
     }
 
-    @PutMapping("/update-bahan")
-    public BaseResponse<ResepResponse> updateResepBahan(@Valid @RequestBody UpdateResepBahanRequest request) {
-        return BaseResponse.success(resepService.updateResepBahan(request.getId(), request), "Success");
+    @PutMapping("/{id}/update-bahan")
+    @PreAuthorize("hasAnyRole('ADMIN','AHLI_GIZI')")
+    public BaseResponse<ResepResponse> updateResepBahan(@PathVariable String id,
+                                                        @Valid @RequestBody UpdateResepBahanRequest request) {
+        return BaseResponse.success(resepService.updateResepBahan(id, request), "Success");
     }
 
     @DeleteMapping("/{id}/delete")
+    @PreAuthorize("hasAnyRole('ADMIN','AHLI_GIZI')")
     public BaseResponse<Void> deleteResep(@PathVariable String id) {
         resepService.softDeleteResep(id);
         return BaseResponse.success(null, "Success");

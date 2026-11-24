@@ -1,5 +1,6 @@
 package apap.ti._6.simbg_2406353250_be.services;
 
+import apap.ti._6.simbg_2406353250_be.security.CurrentUser;
 import apap.ti._6.simbg_2406353250_be.dto.requests.resep.CreateResepRequest;
 import apap.ti._6.simbg_2406353250_be.dto.requests.resep.UpdateResepRequest;
 import apap.ti._6.simbg_2406353250_be.dto.requests.resepbahan.CreateResepBahanRequest;
@@ -53,6 +54,9 @@ class ResepServiceTest {
     @Mock
     private IdGeneratorService idGeneratorService;
 
+    @Mock
+    private CurrentUser currentUser;
+
     @InjectMocks
     private ResepServiceImpl resepService;
 
@@ -62,6 +66,11 @@ class ResepServiceTest {
 
     @BeforeEach
     void setUp() {
+        // Pengguna uji: ADMIN (akses semua dapur) yang memilih dapur DPR0001
+        lenient().when(currentUser.isGlobal()).thenReturn(true);
+        lenient().when(currentUser.canAccess(any())).thenReturn(true);
+        lenient().when(currentUser.resolveDapurId(any())).thenReturn("DPR0001");
+        lenient().when(currentUser.id()).thenReturn("USR0001");
         kelompokSasaranSample = KelompokSasaran.builder()
                 .id("KLS01")
                 .nama("PAUD/TK")
@@ -83,6 +92,7 @@ class ResepServiceTest {
                 .lemakPerSatuan(0.05)
                 .karbohidratPerSatuan(0.5)
                 .status("Tersedia")
+                .dapurId("DPR0001")
                 .build();
 
         resepSample = Resep.builder()
@@ -93,6 +103,7 @@ class ResepServiceTest {
             .deskripsi("Resep sarapan sehat")
             .targetPorsi(10)
             .status("Layak")
+            .dapurId("DPR0001")
             .listOfResepBahan(new ArrayList<>())
             .build();
 
@@ -224,6 +235,7 @@ class ResepServiceTest {
                 .nama("Daging Wagyu")
                 .hargaPerSatuan(1000.0)
                 .status("Tersedia")
+                .dapurId("DPR0001")
                 .build();
 
         CreateResepBahanRequest itemReq = new CreateResepBahanRequest();

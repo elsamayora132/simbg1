@@ -23,7 +23,7 @@ public class MenuSiklusScheduler {
     // Menjalankan pembaruan otomatis status menu siklus setiap hari pukul 00:00 WIB
     // Menu yang telah melewati tanggal pelaksanaan akan diperbarui statusnya secara otomatis
 
-    @Scheduled(cron = "0 * * * * *")
+    @Scheduled(cron = "0 0 0 * * *", zone = "Asia/Jakarta")
     @Transactional
     public void tandaiKedaluwarsa() {
         List<MenuSiklus> daftar = menuSiklusRepository

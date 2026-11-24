@@ -27,8 +27,10 @@ public class ResepResponse {
     private Double karbohidratPerPorsi;
     private Double biayaPerPorsi;
     private String status; // Layak, Perlu Revisi, Tidak Layak
+    private Boolean dipakaiMenuDisetujui; // true jika dipakai MenuSiklus berstatus Disetujui
+    private String dapurId;
+    private String dibuatOleh;
     private List<ResepBahanResponse> listOfResepBahan;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private String dapurId;
 }
