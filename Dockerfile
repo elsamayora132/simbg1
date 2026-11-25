@@ -16,7 +16,6 @@ WORKDIR /app
 
 COPY --from=build --chown=10001:10001 /app/app.jar ./app.jar
 
-# Jangan jalankan sebagai root
 USER 10001:10001
 
 EXPOSE 8081
