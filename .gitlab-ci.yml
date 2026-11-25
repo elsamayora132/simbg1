@@ -24,6 +24,7 @@ deploy:
     - build-be
   only:
     - main
+    - dev
   image: alpine:3.23.4
   resource_group: production
   before_script:
