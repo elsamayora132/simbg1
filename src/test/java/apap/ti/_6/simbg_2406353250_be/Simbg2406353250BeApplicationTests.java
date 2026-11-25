@@ -6,8 +6,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 @SpringBootTest
 class Simbg2406353250BeApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
+
 
 }

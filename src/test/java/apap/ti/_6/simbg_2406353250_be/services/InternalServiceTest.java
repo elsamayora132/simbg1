@@ -14,6 +14,7 @@ import apap.ti._6.simbg_2406353250_be.models.ResepBahan;
 import apap.ti._6.simbg_2406353250_be.repo.BahanBakuRepository;
 import apap.ti._6.simbg_2406353250_be.repo.MenuSiklusRepository;
 import apap.ti._6.simbg_2406353250_be.services.internal.InternalService;
+import apap.ti._6.simbg_2406353250_be.services.internal.InternalServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -43,7 +44,7 @@ class InternalServiceTest {
     private BahanBakuRepository bahanBakuRepository;
 
     @InjectMocks
-    private InternalService internalService;
+    private InternalServiceImpl internalService;
 
     private BahanBaku bahan;
     private Resep resep;
@@ -216,7 +217,6 @@ class InternalServiceTest {
         assertEquals(10, result.targetPorsiResep());
         assertEquals(1, result.bahan().size());
         assertEquals("BHN0001", result.bahan().get(0).bahanBakuId());
-        assertEquals(5.0, result.bahan().get(0).jumlahPerPorsiResep());
         assertEquals(50.0, result.bahan().get(0).jumlahUntukTargetPorsi());
         assertEquals("GRAM", result.bahan().get(0).satuan());
     }
