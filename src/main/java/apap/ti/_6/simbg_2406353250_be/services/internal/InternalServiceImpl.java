@@ -74,7 +74,6 @@ public class InternalServiceImpl implements InternalService {
         List<KebutuhanBahanResponse.Bahan> bahan = r.getListOfResepBahan().stream()
                 .map(rb -> new KebutuhanBahanResponse.Bahan(
                         rb.getBahan().getId(),
-                        rb.getJumlah() / r.getTargetPorsi(),
                         rb.getJumlah(),
                         rb.getBahan().getSatuan()))
                 .collect(Collectors.toList());
