@@ -359,7 +359,7 @@ class ResepServiceTest {
     @Test
     @DisplayName("GIVEN resep aktif WHEN softDeleteResep THEN ubah status ke Nonaktif dan set deletedAt")
     void softDeleteResep_Success() {
-        when(resepRepository.findByIdAndDeletedAtIsNull("RSP0001")).thenReturn(Optional.of(resepSample));
+        when(resepRepository.findById("RSP0001")).thenReturn(Optional.of(resepSample));
         when(menuSiklusRepository.existsByResepIdAndStatus("RSP0001", "Disetujui")).thenReturn(false);
 
         resepService.softDeleteResep("RSP0001");
@@ -373,7 +373,7 @@ class ResepServiceTest {
     @DisplayName("GIVEN resep sudah Nonaktif WHEN softDeleteResep THEN lempar ResepValidationException")
     void softDeleteResep_AlreadyNonaktif_ThrowsException() {
         resepSample.setStatus("Nonaktif");
-        when(resepRepository.findByIdAndDeletedAtIsNull("RSP0001")).thenReturn(Optional.of(resepSample));
+        when(resepRepository.findById("RSP0001")).thenReturn(Optional.of(resepSample));
 
         assertThrows(ResepValidationException.class, () -> resepService.softDeleteResep("RSP0001"));
     }
