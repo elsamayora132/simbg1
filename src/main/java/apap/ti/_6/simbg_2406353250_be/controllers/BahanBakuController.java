@@ -30,7 +30,7 @@ public class BahanBakuController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'PETUGAS_SPPG')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PETUGAS_SPPG', 'AHLI_GIZI')")
     public BaseResponse<BahanBakuResponse> getBahanBakuById(@PathVariable String id) {
         return BaseResponse.success(bahanBakuService.getBahanBakuById(id), "Success");
     }

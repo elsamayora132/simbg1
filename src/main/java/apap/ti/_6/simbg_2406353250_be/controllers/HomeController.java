@@ -8,7 +8,7 @@ import apap.ti._6.simbg_2406353250_be.services.home.HomeService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/home")
+@RequestMapping("/")
 
 // Controller untuk menangani endpoint halaman utama
 public class HomeController {
