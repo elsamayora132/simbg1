@@ -73,6 +73,29 @@ class GlobalExceptionHandlerTest {
         assertEquals("Request tidak valid", res.getBody().getMessage());
     }
 
+
+    @Test
+    @DisplayName("Resource tidak ditemukan: 404")
+    void resourceTidakDitemukan() {
+        org.springframework.web.servlet.resource.NoResourceFoundException ex =
+                mock(org.springframework.web.servlet.resource.NoResourceFoundException.class);
+        ResponseEntity<BaseResponse<Void>> res = handler.handleNoResource(ex);
+
+        assertEquals(HttpStatus.NOT_FOUND, res.getStatusCode());
+        assertEquals("Endpoint tidak ditemukan", res.getBody().getMessage());
+    }
+
+    @Test
+    @DisplayName("Method HTTP tidak didukung: 405")
+    void methodTidakDidukung() {
+        org.springframework.web.HttpRequestMethodNotSupportedException ex =
+                mock(org.springframework.web.HttpRequestMethodNotSupportedException.class);
+        ResponseEntity<BaseResponse<Void>> res = handler.handleMethodNotSupported(ex);
+
+        assertEquals(HttpStatus.METHOD_NOT_ALLOWED, res.getStatusCode());
+        assertEquals("Method HTTP tidak didukung", res.getBody().getMessage());
+    }
+
     @Test
     @DisplayName("Exception lain: 500")
     void umum() {
