@@ -112,7 +112,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
     public MenuSiklusResponse getMenuSiklusById(String id) {
         MenuSiklus menu = cariMenu(id);
         MenuSiklusResponse response = mapToResponse(menu, true, namaSekolahDetail(menu));
-        tambahkanStokLayak(response);
+        tambahkanStokLayak(response, menu.getDapurId());
         return response;
     }
 
@@ -377,14 +377,19 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
         }
     }
 
-    // Stok layak dari SIMBG4 (PBI-BE-MBG1-30). Tidak dipanggil untuk role tanpa dapurId.
+    // Stok layak dari SIMBG4 (PBI-BE-MBG1-30). Role berdapur memakai dapurId dari token,
+    // ADMIN memakai dapur milik menu, KOORDINATOR_BGN tidak melihat stok.
     // Jika SIMBG4 tidak tersedia, detail menu tetap tampil tanpa informasi stok.
-    private void tambahkanStokLayak(MenuSiklusResponse response) {
-        if (currentUser.isGlobal() || response.getListOfBahan() == null) {
+    private void tambahkanStokLayak(MenuSiklusResponse response, String dapurMenu) {
+        if (response.getListOfBahan() == null) {
+            return;
+        }
+        if (currentUser.isGlobal() && !"ADMIN".equals(currentUser.role())) {
             return;
         }
         try {
-            Map<String, StokItem> stok = stokClient.getStokByDapur(currentUser.resolveDapurId(null));
+            String dapurId = currentUser.isGlobal() ? dapurMenu : currentUser.resolveDapurId(null);
+            Map<String, StokItem> stok = stokClient.getStokByDapur(dapurId);
             for (ResepBahanResponse bahan : response.getListOfBahan()) {
                 StokItem item = stok.get(bahan.getBahanId());
                 if (item != null) {
