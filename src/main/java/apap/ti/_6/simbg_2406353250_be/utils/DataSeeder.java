@@ -10,6 +10,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @Component
 public class DataSeeder implements CommandLineRunner {
@@ -17,6 +18,16 @@ public class DataSeeder implements CommandLineRunner {
     // ID referensi saja (bukan data milik service lain). Samakan dapurId dengan klaim token dummy saat testing.
     private static final String SEED_DAPUR_ID = "DPR0001";
     private static final String SEED_USER_ID = "USR0001";
+
+    // Sekolah tujuan untuk beberapa menu Disetujui, supaya endpoint internal
+    // GET /api/internal/menu-siklus punya data untuk SIMBG3 dan SIMBG4.
+    // Ganti ID sekolah dengan ID yang ada di seeder SIMBG2 dan dipetakan ke DPR0001 di SIMBG3.
+    // Tanggal menu bulanan tetap (tgl 17 dan 24), jadi hasil tes stabil.
+    private static final Map<String, String> SEED_SEKOLAH = Map.of(
+        "MNS0043", "SKL0001",   // SMP, Disetujui, 17 Nov
+        "MNS0044", "SKL0001",   // SMA, Disetujui, 24 Nov
+        "MNS0047", "SKL0002"    // SMP, Disetujui, 17 Des
+    );
 
     private final KelompokSasaranRepository kelompokSasaranRepository;
     private final BahanBakuRepository bahanBakuRepository;
@@ -404,7 +415,11 @@ public class DataSeeder implements CommandLineRunner {
             .status("Dibatalkan")
             .deletedAt(LocalDateTime.now()).build());
 
-        menuList.forEach(m -> { m.setDapurId(SEED_DAPUR_ID); m.setDibuatOleh(SEED_USER_ID); });
+        menuList.forEach(m -> {
+            m.setDapurId(SEED_DAPUR_ID);
+            m.setDibuatOleh(SEED_USER_ID);
+            m.setSekolahId(SEED_SEKOLAH.get(m.getId())); // null untuk menu yang tidak terdaftar
+        });
         menuSiklusRepository.saveAll(menuList);
     }
 }
