@@ -90,7 +90,11 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
         // SIMBG2 dipanggil satu kali per request, hanya jika ada menu yang punya sekolah tujuan
         java.util.Map<String, String> namaSekolahById = new java.util.HashMap<>();
         if (daftar.stream().anyMatch(m -> m.getSekolahId() != null)) {
-            sekolahClient.getAllSekolah().forEach(s -> namaSekolahById.put(s.id(), s.namaSekolah()));
+            try {
+                sekolahClient.getAllSekolah().forEach(s -> namaSekolahById.put(s.id(), s.namaSekolah()));
+            } catch (ApiException e) {
+                // SIMBG2 tidak tersedia: daftar menu tetap tampil, nama sekolah diganti "-"
+            }
         }
 
         return daftar.stream()
@@ -111,7 +115,7 @@ public class MenuSiklusServiceImpl implements MenuSiklusService {
     @Transactional(readOnly = true)
     public MenuSiklusResponse getMenuSiklusById(String id) {
         MenuSiklus menu = cariMenu(id);
-        MenuSiklusResponse response = mapToResponse(menu, true, namaSekolahDetail(menu));
+        MenuSiklusResponse response = mapToResponse(menu, true, namaSekolahLenient(menu));
         tambahkanStokLayak(response, menu.getDapurId());
         return response;
     }

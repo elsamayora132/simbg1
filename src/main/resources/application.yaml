@@ -34,3 +34,9 @@ mbg4:
   base-url: ${MBG4_BASE_URL}
 mbg5:
   base-url: ${MBG5_BASE_URL}
+
+app:
+  demo-seed:
+    enabled: ${DEMO_SEED:false}
+    berkas: ${DEMO_SEED_BERKAS:classpath:demo/simbg1.json}
+    geser-hari: ${DEMO_SEED_GESER_HARI:0}

@@ -73,7 +73,7 @@ public class SekolahClientImpl implements SekolahClient {
             return Optional.ofNullable(call.get());
         } catch (HttpClientErrorException.NotFound e) {
             return Optional.empty();
-        } catch (RestClientException e) {
+        } catch (RestClientException | IllegalArgumentException e) {
             throw new ApiException("Layanan sekolah tidak tersedia", 503);
         }
     }
@@ -81,7 +81,7 @@ public class SekolahClientImpl implements SekolahClient {
     private <T> T panggil(Supplier<T> call) {
         try {
             return call.get();
-        } catch (RestClientException e) {
+        } catch (RestClientException | IllegalArgumentException e) {
             throw new ApiException("Layanan sekolah tidak tersedia", 503);
         }
     }

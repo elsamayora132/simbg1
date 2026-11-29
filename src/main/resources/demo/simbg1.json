@@ -1,0 +1,883 @@
+{
+  "versi": 1,
+  "modul": "simbg1",
+  "commitAcuan": "8c3a1e6",
+  "tanggalAcuan": "2026-11-28",
+  "pemetaanSeeder": {
+    "kelompokSasaran": "Gunakan KLS02 yang sudah ada. Buat jika belum tersedia.",
+    "resepBahan": "Jumlah untuk satu batch resep. bahanBakuId menunjuk ke relasi bahan."
+  },
+  "data": {
+    "kelompokSasaran": [
+      {
+        "id": "KLS02",
+        "kode": "SD",
+        "nama": "Peserta Didik SD",
+        "targetKaloriMin": 500,
+        "targetKaloriMax": 600,
+        "targetProteinMin": 15,
+        "targetLemakMax": 25,
+        "targetKarbohidratMin": 70,
+        "targetKarbohidratMax": 90
+      }
+    ],
+    "bahanBaku": [
+      {
+        "id": "BHN0901",
+        "nama": "Beras Demo Lazuardi",
+        "kategori": "Karbohidrat",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 15.0,
+        "kaloriPerSatuan": 3.6,
+        "proteinPerSatuan": 0.07,
+        "lemakPerSatuan": 0.01,
+        "karbohidratPerSatuan": 0.8,
+        "status": "Tersedia",
+        "dapurId": "DPR0901",
+        "dibuatOleh": "USR0904"
+      },
+      {
+        "id": "BHN0902",
+        "nama": "Ayam Demo Lazuardi",
+        "kategori": "Protein Hewani",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 45.0,
+        "kaloriPerSatuan": 2.39,
+        "proteinPerSatuan": 0.27,
+        "lemakPerSatuan": 0.14,
+        "karbohidratPerSatuan": 0.0,
+        "status": "Tersedia",
+        "dapurId": "DPR0901",
+        "dibuatOleh": "USR0904"
+      },
+      {
+        "id": "BHN0903",
+        "nama": "Wortel Demo Lazuardi",
+        "kategori": "Sayur",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 12.0,
+        "kaloriPerSatuan": 0.41,
+        "proteinPerSatuan": 0.009,
+        "lemakPerSatuan": 0.002,
+        "karbohidratPerSatuan": 0.096,
+        "status": "Tersedia",
+        "dapurId": "DPR0901",
+        "dibuatOleh": "USR0904"
+      },
+      {
+        "id": "BHN0904",
+        "nama": "Beras Demo Bintang Pagi",
+        "kategori": "Karbohidrat",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 15.0,
+        "kaloriPerSatuan": 3.6,
+        "proteinPerSatuan": 0.07,
+        "lemakPerSatuan": 0.01,
+        "karbohidratPerSatuan": 0.8,
+        "status": "Tersedia",
+        "dapurId": "DPR0902",
+        "dibuatOleh": "USR0908"
+      },
+      {
+        "id": "BHN0905",
+        "nama": "Ayam Demo Bintang Pagi",
+        "kategori": "Protein Hewani",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 45.0,
+        "kaloriPerSatuan": 2.39,
+        "proteinPerSatuan": 0.27,
+        "lemakPerSatuan": 0.14,
+        "karbohidratPerSatuan": 0.0,
+        "status": "Tersedia",
+        "dapurId": "DPR0902",
+        "dibuatOleh": "USR0908"
+      },
+      {
+        "id": "BHN0906",
+        "nama": "Wortel Demo Bintang Pagi",
+        "kategori": "Sayur",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 12.0,
+        "kaloriPerSatuan": 0.41,
+        "proteinPerSatuan": 0.009,
+        "lemakPerSatuan": 0.002,
+        "karbohidratPerSatuan": 0.096,
+        "status": "Tersedia",
+        "dapurId": "DPR0902",
+        "dibuatOleh": "USR0908"
+      },
+      {
+        "id": "BHN0907",
+        "nama": "Telur Ayam Demo Lazuardi",
+        "kategori": "Protein Hewani",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 28.0,
+        "kaloriPerSatuan": 1.55,
+        "proteinPerSatuan": 0.13,
+        "lemakPerSatuan": 0.11,
+        "karbohidratPerSatuan": 0.011,
+        "status": "Tersedia",
+        "dapurId": "DPR0901",
+        "dibuatOleh": "USR0904"
+      },
+      {
+        "id": "BHN0908",
+        "nama": "Bayam Demo Lazuardi",
+        "kategori": "Sayur",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 8.0,
+        "kaloriPerSatuan": 0.23,
+        "proteinPerSatuan": 0.029,
+        "lemakPerSatuan": 0.004,
+        "karbohidratPerSatuan": 0.036,
+        "status": "Tersedia",
+        "dapurId": "DPR0901",
+        "dibuatOleh": "USR0904"
+      },
+      {
+        "id": "BHN0909",
+        "nama": "Minyak Goreng Demo Lazuardi",
+        "kategori": "Lainnya",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 20.0,
+        "kaloriPerSatuan": 8.84,
+        "proteinPerSatuan": 0.0,
+        "lemakPerSatuan": 0.999,
+        "karbohidratPerSatuan": 0.0,
+        "status": "Tersedia",
+        "dapurId": "DPR0901",
+        "dibuatOleh": "USR0904"
+      },
+      {
+        "id": "BHN0910",
+        "nama": "Ikan Kembung Demo Lazuardi",
+        "kategori": "Protein Hewani",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 35.0,
+        "kaloriPerSatuan": 1.67,
+        "proteinPerSatuan": 0.186,
+        "lemakPerSatuan": 0.094,
+        "karbohidratPerSatuan": 0.0,
+        "status": "Tersedia",
+        "dapurId": "DPR0901",
+        "dibuatOleh": "USR0904"
+      },
+      {
+        "id": "BHN0911",
+        "nama": "Tempe Demo Lazuardi",
+        "kategori": "Protein Nabati",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 18.0,
+        "kaloriPerSatuan": 1.93,
+        "proteinPerSatuan": 0.2,
+        "lemakPerSatuan": 0.11,
+        "karbohidratPerSatuan": 0.09,
+        "status": "Tersedia",
+        "dapurId": "DPR0901",
+        "dibuatOleh": "USR0904"
+      },
+      {
+        "id": "BHN0912",
+        "nama": "Telur Ayam Demo Bintang Pagi",
+        "kategori": "Protein Hewani",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 28.0,
+        "kaloriPerSatuan": 1.55,
+        "proteinPerSatuan": 0.13,
+        "lemakPerSatuan": 0.11,
+        "karbohidratPerSatuan": 0.011,
+        "status": "Tersedia",
+        "dapurId": "DPR0902",
+        "dibuatOleh": "USR0908"
+      },
+      {
+        "id": "BHN0913",
+        "nama": "Bayam Demo Bintang Pagi",
+        "kategori": "Sayur",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 8.0,
+        "kaloriPerSatuan": 0.23,
+        "proteinPerSatuan": 0.029,
+        "lemakPerSatuan": 0.004,
+        "karbohidratPerSatuan": 0.036,
+        "status": "Tersedia",
+        "dapurId": "DPR0902",
+        "dibuatOleh": "USR0908"
+      },
+      {
+        "id": "BHN0914",
+        "nama": "Minyak Goreng Demo Bintang Pagi",
+        "kategori": "Lainnya",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 20.0,
+        "kaloriPerSatuan": 8.84,
+        "proteinPerSatuan": 0.0,
+        "lemakPerSatuan": 0.999,
+        "karbohidratPerSatuan": 0.0,
+        "status": "Tersedia",
+        "dapurId": "DPR0902",
+        "dibuatOleh": "USR0908"
+      },
+      {
+        "id": "BHN0915",
+        "nama": "Ikan Kembung Demo Bintang Pagi",
+        "kategori": "Protein Hewani",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 35.0,
+        "kaloriPerSatuan": 1.67,
+        "proteinPerSatuan": 0.186,
+        "lemakPerSatuan": 0.094,
+        "karbohidratPerSatuan": 0.0,
+        "status": "Tersedia",
+        "dapurId": "DPR0902",
+        "dibuatOleh": "USR0908"
+      },
+      {
+        "id": "BHN0916",
+        "nama": "Tempe Demo Bintang Pagi",
+        "kategori": "Protein Nabati",
+        "satuan": "GRAM",
+        "hargaPerSatuan": 18.0,
+        "kaloriPerSatuan": 1.93,
+        "proteinPerSatuan": 0.2,
+        "lemakPerSatuan": 0.11,
+        "karbohidratPerSatuan": 0.09,
+        "status": "Tersedia",
+        "dapurId": "DPR0902",
+        "dibuatOleh": "USR0908"
+      }
+    ],
+    "resep": [
+      {
+        "id": "RSP0901",
+        "kelompokSasaranId": "KLS02",
+        "namaMenu": "Nasi Ayam Wortel Demo Lazuardi",
+        "waktuMakan": "Makan Siang",
+        "deskripsi": "Resep fiktif untuk demo A10.",
+        "targetPorsi": 20,
+        "status": "Layak",
+        "dapurId": "DPR0901",
+        "dibuatOleh": "USR0904",
+        "kaloriPerPorsi": 539.8,
+        "proteinPerPorsi": 28.44,
+        "lemakPerPorsi": 12.22,
+        "karbohidratPerPorsi": 77.76,
+        "biayaPerPorsi": 5670.0
+      },
+      {
+        "id": "RSP0902",
+        "kelompokSasaranId": "KLS02",
+        "namaMenu": "Nasi Ayam Wortel Demo Bintang Pagi",
+        "waktuMakan": "Makan Siang",
+        "deskripsi": "Resep fiktif untuk demo A10.",
+        "targetPorsi": 20,
+        "status": "Layak",
+        "dapurId": "DPR0902",
+        "dibuatOleh": "USR0908",
+        "kaloriPerPorsi": 539.8,
+        "proteinPerPorsi": 28.44,
+        "lemakPerPorsi": 12.22,
+        "karbohidratPerPorsi": 77.76,
+        "biayaPerPorsi": 5670.0
+      },
+      {
+        "id": "RSP0903",
+        "kelompokSasaranId": "KLS02",
+        "namaMenu": "Nasi Telur Ayam dan Bayam Demo Lazuardi",
+        "waktuMakan": "Sarapan",
+        "deskripsi": "Menu sarapan demo dengan nasi, ayam, telur, bayam, dan sedikit minyak.",
+        "targetPorsi": 20,
+        "status": "Layak",
+        "dapurId": "DPR0901",
+        "dibuatOleh": "USR0904",
+        "kaloriPerPorsi": 585.62,
+        "proteinPerPorsi": 28.26,
+        "lemakPerPorsi": 15.86,
+        "karbohidratPerPorsi": 81.77,
+        "biayaPerPorsi": 5420.0
+      },
+      {
+        "id": "RSP0904",
+        "kelompokSasaranId": "KLS02",
+        "namaMenu": "Nasi Ikan Tempe Wortel Demo Lazuardi",
+        "waktuMakan": "Makan Siang",
+        "deskripsi": "Menu makan siang demo dengan ikan kembung, tempe, dan wortel.",
+        "targetPorsi": 20,
+        "status": "Layak",
+        "dapurId": "DPR0901",
+        "dibuatOleh": "USR0904",
+        "kaloriPerPorsi": 553.68,
+        "proteinPerPorsi": 27.63,
+        "lemakPerPorsi": 13.82,
+        "karbohidratPerPorsi": 79.5,
+        "biayaPerPorsi": 5330.0
+      },
+      {
+        "id": "RSP0905",
+        "kelompokSasaranId": "KLS02",
+        "namaMenu": "Nasi Telur Ayam dan Bayam Demo Bintang Pagi",
+        "waktuMakan": "Sarapan",
+        "deskripsi": "Menu sarapan demo dengan nasi, ayam, telur, bayam, dan sedikit minyak.",
+        "targetPorsi": 20,
+        "status": "Layak",
+        "dapurId": "DPR0902",
+        "dibuatOleh": "USR0908",
+        "kaloriPerPorsi": 585.62,
+        "proteinPerPorsi": 28.26,
+        "lemakPerPorsi": 15.86,
+        "karbohidratPerPorsi": 81.77,
+        "biayaPerPorsi": 5420.0
+      },
+      {
+        "id": "RSP0906",
+        "kelompokSasaranId": "KLS02",
+        "namaMenu": "Nasi Ikan Tempe Wortel Demo Bintang Pagi",
+        "waktuMakan": "Makan Siang",
+        "deskripsi": "Menu makan siang demo dengan ikan kembung, tempe, dan wortel.",
+        "targetPorsi": 20,
+        "status": "Layak",
+        "dapurId": "DPR0902",
+        "dibuatOleh": "USR0908",
+        "kaloriPerPorsi": 553.68,
+        "proteinPerPorsi": 27.63,
+        "lemakPerPorsi": 13.82,
+        "karbohidratPerPorsi": 79.5,
+        "biayaPerPorsi": 5330.0
+      },
+      {
+        "id": "RSP0907",
+        "kelompokSasaranId": "KLS02",
+        "namaMenu": "Nasi Sayur Sederhana Demo Lazuardi",
+        "waktuMakan": "Makan Siang",
+        "deskripsi": "Contoh resep yang perlu penyesuaian karena nilai gizi per porsinya belum memenuhi target kelompok sasaran.",
+        "targetPorsi": 20,
+        "status": "Perlu Revisi",
+        "dapurId": "DPR0901",
+        "dibuatOleh": "USR0904",
+        "kaloriPerPorsi": 300.8,
+        "proteinPerPorsi": 6.36,
+        "lemakPerPorsi": 0.92,
+        "karbohidratPerPorsi": 66.64,
+        "biayaPerPorsi": 1600.0
+      },
+      {
+        "id": "RSP0908",
+        "kelompokSasaranId": "KLS02",
+        "namaMenu": "Nasi Sayur Sederhana Demo Bintang Pagi",
+        "waktuMakan": "Makan Siang",
+        "deskripsi": "Contoh resep yang perlu penyesuaian karena nilai gizi per porsinya belum memenuhi target kelompok sasaran.",
+        "targetPorsi": 20,
+        "status": "Perlu Revisi",
+        "dapurId": "DPR0902",
+        "dibuatOleh": "USR0908",
+        "kaloriPerPorsi": 300.8,
+        "proteinPerPorsi": 6.36,
+        "lemakPerPorsi": 0.92,
+        "karbohidratPerPorsi": 66.64,
+        "biayaPerPorsi": 1600.0
+      },
+      {
+        "id": "RSP0909",
+        "kelompokSasaranId": "KLS02",
+        "namaMenu": "Paket Ayam Premium Demo Lazuardi",
+        "waktuMakan": "Makan Siang",
+        "deskripsi": "Contoh resep yang tidak layak karena biaya per porsinya melampaui pagu.",
+        "targetPorsi": 20,
+        "status": "Tidak Layak",
+        "dapurId": "DPR0901",
+        "dibuatOleh": "USR0904",
+        "kaloriPerPorsi": 1439.2,
+        "proteinPerPorsi": 88.0,
+        "lemakPerPorsi": 47.5,
+        "karbohidratPerPorsi": 160.55,
+        "biayaPerPorsi": 15750.0
+      },
+      {
+        "id": "RSP0910",
+        "kelompokSasaranId": "KLS02",
+        "namaMenu": "Paket Ayam Premium Demo Bintang Pagi",
+        "waktuMakan": "Makan Siang",
+        "deskripsi": "Contoh resep yang tidak layak karena biaya per porsinya melampaui pagu.",
+        "targetPorsi": 20,
+        "status": "Tidak Layak",
+        "dapurId": "DPR0902",
+        "dibuatOleh": "USR0908",
+        "kaloriPerPorsi": 1439.2,
+        "proteinPerPorsi": 88.0,
+        "lemakPerPorsi": 47.5,
+        "karbohidratPerPorsi": 160.55,
+        "biayaPerPorsi": 15750.0
+      }
+    ],
+    "resepBahan": [
+      {
+        "id": "RSB0901",
+        "resepId": "RSP0901",
+        "bahanBakuId": "BHN0901",
+        "jumlah": 1800.0
+      },
+      {
+        "id": "RSB0902",
+        "resepId": "RSP0901",
+        "bahanBakuId": "BHN0902",
+        "jumlah": 1600.0
+      },
+      {
+        "id": "RSB0903",
+        "resepId": "RSP0901",
+        "bahanBakuId": "BHN0903",
+        "jumlah": 1200.0
+      },
+      {
+        "id": "RSB0904",
+        "resepId": "RSP0902",
+        "bahanBakuId": "BHN0904",
+        "jumlah": 1800.0
+      },
+      {
+        "id": "RSB0905",
+        "resepId": "RSP0902",
+        "bahanBakuId": "BHN0905",
+        "jumlah": 1600.0
+      },
+      {
+        "id": "RSB0906",
+        "resepId": "RSP0902",
+        "bahanBakuId": "BHN0906",
+        "jumlah": 1200.0
+      },
+      {
+        "id": "RSB0907",
+        "resepId": "RSP0903",
+        "bahanBakuId": "BHN0901",
+        "jumlah": 2000.0
+      },
+      {
+        "id": "RSB0908",
+        "resepId": "RSP0903",
+        "bahanBakuId": "BHN0902",
+        "jumlah": 1200.0
+      },
+      {
+        "id": "RSB0909",
+        "resepId": "RSP0903",
+        "bahanBakuId": "BHN0907",
+        "jumlah": 600.0
+      },
+      {
+        "id": "RSB0910",
+        "resepId": "RSP0903",
+        "bahanBakuId": "BHN0908",
+        "jumlah": 800.0
+      },
+      {
+        "id": "RSB0911",
+        "resepId": "RSP0903",
+        "bahanBakuId": "BHN0909",
+        "jumlah": 60.0
+      },
+      {
+        "id": "RSB0912",
+        "resepId": "RSP0904",
+        "bahanBakuId": "BHN0901",
+        "jumlah": 1800.0
+      },
+      {
+        "id": "RSB0913",
+        "resepId": "RSP0904",
+        "bahanBakuId": "BHN0910",
+        "jumlah": 1600.0
+      },
+      {
+        "id": "RSB0914",
+        "resepId": "RSP0904",
+        "bahanBakuId": "BHN0911",
+        "jumlah": 600.0
+      },
+      {
+        "id": "RSB0915",
+        "resepId": "RSP0904",
+        "bahanBakuId": "BHN0903",
+        "jumlah": 1000.0
+      },
+      {
+        "id": "RSB0916",
+        "resepId": "RSP0904",
+        "bahanBakuId": "BHN0909",
+        "jumlah": 40.0
+      },
+      {
+        "id": "RSB0917",
+        "resepId": "RSP0905",
+        "bahanBakuId": "BHN0904",
+        "jumlah": 2000.0
+      },
+      {
+        "id": "RSB0918",
+        "resepId": "RSP0905",
+        "bahanBakuId": "BHN0905",
+        "jumlah": 1200.0
+      },
+      {
+        "id": "RSB0919",
+        "resepId": "RSP0905",
+        "bahanBakuId": "BHN0912",
+        "jumlah": 600.0
+      },
+      {
+        "id": "RSB0920",
+        "resepId": "RSP0905",
+        "bahanBakuId": "BHN0913",
+        "jumlah": 800.0
+      },
+      {
+        "id": "RSB0921",
+        "resepId": "RSP0905",
+        "bahanBakuId": "BHN0914",
+        "jumlah": 60.0
+      },
+      {
+        "id": "RSB0922",
+        "resepId": "RSP0906",
+        "bahanBakuId": "BHN0904",
+        "jumlah": 1800.0
+      },
+      {
+        "id": "RSB0923",
+        "resepId": "RSP0906",
+        "bahanBakuId": "BHN0915",
+        "jumlah": 1600.0
+      },
+      {
+        "id": "RSB0924",
+        "resepId": "RSP0906",
+        "bahanBakuId": "BHN0916",
+        "jumlah": 600.0
+      },
+      {
+        "id": "RSB0925",
+        "resepId": "RSP0906",
+        "bahanBakuId": "BHN0906",
+        "jumlah": 1000.0
+      },
+      {
+        "id": "RSB0926",
+        "resepId": "RSP0906",
+        "bahanBakuId": "BHN0914",
+        "jumlah": 40.0
+      },
+      {
+        "id": "RSB0927",
+        "resepId": "RSP0907",
+        "bahanBakuId": "BHN0901",
+        "jumlah": 1600.0
+      },
+      {
+        "id": "RSB0928",
+        "resepId": "RSP0907",
+        "bahanBakuId": "BHN0903",
+        "jumlah": 400.0
+      },
+      {
+        "id": "RSB0929",
+        "resepId": "RSP0907",
+        "bahanBakuId": "BHN0908",
+        "jumlah": 400.0
+      },
+      {
+        "id": "RSB0930",
+        "resepId": "RSP0908",
+        "bahanBakuId": "BHN0904",
+        "jumlah": 1600.0
+      },
+      {
+        "id": "RSB0931",
+        "resepId": "RSP0908",
+        "bahanBakuId": "BHN0906",
+        "jumlah": 400.0
+      },
+      {
+        "id": "RSB0932",
+        "resepId": "RSP0908",
+        "bahanBakuId": "BHN0913",
+        "jumlah": 400.0
+      },
+      {
+        "id": "RSB0933",
+        "resepId": "RSP0909",
+        "bahanBakuId": "BHN0901",
+        "jumlah": 4000.0
+      },
+      {
+        "id": "RSB0934",
+        "resepId": "RSP0909",
+        "bahanBakuId": "BHN0902",
+        "jumlah": 5000.0
+      },
+      {
+        "id": "RSB0935",
+        "resepId": "RSP0909",
+        "bahanBakuId": "BHN0907",
+        "jumlah": 1000.0
+      },
+      {
+        "id": "RSB0936",
+        "resepId": "RSP0909",
+        "bahanBakuId": "BHN0909",
+        "jumlah": 100.0
+      },
+      {
+        "id": "RSB0937",
+        "resepId": "RSP0910",
+        "bahanBakuId": "BHN0904",
+        "jumlah": 4000.0
+      },
+      {
+        "id": "RSB0938",
+        "resepId": "RSP0910",
+        "bahanBakuId": "BHN0905",
+        "jumlah": 5000.0
+      },
+      {
+        "id": "RSB0939",
+        "resepId": "RSP0910",
+        "bahanBakuId": "BHN0912",
+        "jumlah": 1000.0
+      },
+      {
+        "id": "RSB0940",
+        "resepId": "RSP0910",
+        "bahanBakuId": "BHN0914",
+        "jumlah": 100.0
+      }
+    ],
+    "menuSiklus": [
+      {
+        "id": "MNS0901",
+        "resepId": "RSP0901",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-11-25",
+        "targetPenerima": 12,
+        "status": "Disetujui",
+        "dapurId": "DPR0901",
+        "sekolahId": "SKL0901",
+        "dibuatOleh": "USR0904",
+        "disetujuiOleh": "USR0903"
+      },
+      {
+        "id": "MNS0902",
+        "resepId": "RSP0901",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-12-01",
+        "targetPenerima": 12,
+        "status": "Disetujui",
+        "dapurId": "DPR0901",
+        "sekolahId": "SKL0901",
+        "dibuatOleh": "USR0904",
+        "disetujuiOleh": "USR0903"
+      },
+      {
+        "id": "MNS0903",
+        "resepId": "RSP0902",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-11-30",
+        "targetPenerima": 8,
+        "status": "Disetujui",
+        "dapurId": "DPR0902",
+        "sekolahId": "SKL0902",
+        "dibuatOleh": "USR0908",
+        "disetujuiOleh": "USR0907"
+      },
+      {
+        "id": "MNS0904",
+        "resepId": "RSP0902",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-12-06",
+        "targetPenerima": 8,
+        "status": "Draft",
+        "dapurId": "DPR0902",
+        "sekolahId": "SKL0902",
+        "dibuatOleh": "USR0908",
+        "disetujuiOleh": null
+      },
+      {
+        "id": "MNS0905",
+        "resepId": "RSP0903",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-12-07",
+        "targetPenerima": 12,
+        "status": "Review",
+        "dapurId": "DPR0901",
+        "sekolahId": "SKL0901",
+        "dibuatOleh": "USR0904",
+        "disetujuiOleh": null
+      },
+      {
+        "id": "MNS0906",
+        "resepId": "RSP0905",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-12-08",
+        "targetPenerima": 8,
+        "status": "Disetujui",
+        "dapurId": "DPR0902",
+        "sekolahId": "SKL0902",
+        "dibuatOleh": "USR0908",
+        "disetujuiOleh": "USR0907"
+      },
+      {
+        "id": "MNS0907",
+        "resepId": "RSP0904",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-12-09",
+        "targetPenerima": 12,
+        "status": "Draft",
+        "dapurId": "DPR0901",
+        "sekolahId": "SKL0901",
+        "dibuatOleh": "USR0904",
+        "disetujuiOleh": null
+      },
+      {
+        "id": "MNS0908",
+        "resepId": "RSP0906",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-12-10",
+        "targetPenerima": 8,
+        "status": "Review",
+        "dapurId": "DPR0902",
+        "sekolahId": "SKL0902",
+        "dibuatOleh": "USR0908",
+        "disetujuiOleh": null
+      },
+      {
+        "id": "MNS0909",
+        "resepId": "RSP0903",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-12-13",
+        "targetPenerima": 12,
+        "status": "Disetujui",
+        "dapurId": "DPR0901",
+        "sekolahId": "SKL0901",
+        "dibuatOleh": "USR0904",
+        "disetujuiOleh": "USR0903"
+      },
+      {
+        "id": "MNS0910",
+        "resepId": "RSP0905",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-12-14",
+        "targetPenerima": 8,
+        "status": "Disetujui",
+        "dapurId": "DPR0902",
+        "sekolahId": "SKL0902",
+        "dibuatOleh": "USR0908",
+        "disetujuiOleh": "USR0907"
+      },
+      {
+        "id": "MNS0911",
+        "resepId": "RSP0904",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-12-15",
+        "targetPenerima": 12,
+        "status": "Ditolak",
+        "dapurId": "DPR0901",
+        "sekolahId": "SKL0901",
+        "dibuatOleh": "USR0904",
+        "disetujuiOleh": null
+      },
+      {
+        "id": "MNS0912",
+        "resepId": "RSP0906",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-12-16",
+        "targetPenerima": 8,
+        "status": "Draft",
+        "dapurId": "DPR0902",
+        "sekolahId": "SKL0902",
+        "dibuatOleh": "USR0908",
+        "disetujuiOleh": null
+      },
+      {
+        "id": "MNS0913",
+        "resepId": "RSP0903",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-12-19",
+        "targetPenerima": 12,
+        "status": "Disetujui",
+        "dapurId": "DPR0901",
+        "sekolahId": "SKL0901",
+        "dibuatOleh": "USR0904",
+        "disetujuiOleh": "USR0903"
+      },
+      {
+        "id": "MNS0914",
+        "resepId": "RSP0905",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-12-20",
+        "targetPenerima": 8,
+        "status": "Review",
+        "dapurId": "DPR0902",
+        "sekolahId": "SKL0902",
+        "dibuatOleh": "USR0908",
+        "disetujuiOleh": null
+      },
+      {
+        "id": "MNS0915",
+        "resepId": "RSP0904",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-12-21",
+        "targetPenerima": 12,
+        "status": "Disetujui",
+        "dapurId": "DPR0901",
+        "sekolahId": "SKL0901",
+        "dibuatOleh": "USR0904",
+        "disetujuiOleh": "USR0903"
+      },
+      {
+        "id": "MNS0916",
+        "resepId": "RSP0906",
+        "kelompokSasaranId": "KLS02",
+        "tanggal": "2026-12-22",
+        "targetPenerima": 8,
+        "status": "Dibatalkan",
+        "dapurId": "DPR0902",
+        "sekolahId": "SKL0902",
+        "dibuatOleh": "USR0908",
+        "disetujuiOleh": null
+      }
+    ]
+  },
+  "catatanIntegrasi": {
+    "profile": [
+      "USR0903",
+      "USR0904",
+      "USR0907",
+      "USR0908"
+    ],
+    "simbg2": [
+      "SKL0901",
+      "SKL0902"
+    ],
+    "simbg3": [
+      "DPR0901",
+      "DPR0902"
+    ],
+    "masterKelompokSasaran": [
+      "KLS02"
+    ],
+    "referensiLintasModulYangDipertahankan": {
+      "menuSiklus": [
+        "MNS0901",
+        "MNS0902",
+        "MNS0903"
+      ],
+      "bahanBaku": [
+        "BHN0901",
+        "BHN0902",
+        "BHN0903",
+        "BHN0904",
+        "BHN0905",
+        "BHN0906"
+      ]
+    }
+  }
+}

@@ -79,9 +79,8 @@ deploy:
     - job: build-be
       artifacts: false
 
-  only:
-    - main
-    - dev
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
 
   image: alpine:3.23.4
   resource_group: production
@@ -130,6 +129,7 @@ deploy:
         --env MBG3_BASE_URL='$(escape "$MBG3_BASE_URL")' \
         --env MBG4_BASE_URL='$(escape "$MBG4_BASE_URL")' \
         --env MBG5_BASE_URL='$(escape "$MBG5_BASE_URL")' \
+        --env DEMO_SEED='$(escape "$DEMO_SEED")' \
         '$BE_IMAGE'
 
       sleep 25
