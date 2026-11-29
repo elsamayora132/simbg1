@@ -440,14 +440,29 @@ class MenuSiklusSekolahServiceTest {
     }
 
     @Test
-    @DisplayName("Detail: MBG2 mati -> 503")
-    void detail_MBG2Mati() {
+    @DisplayName("Detail: MBG2 mati tidak menggagalkan, nama sekolah '-'")
+    void detail_MBG2Mati_TetapTampil() {
         menu.setSekolahId("SKL0001");
         when(menuSiklusRepository.findById("MNS0001")).thenReturn(Optional.of(menu));
         when(sekolahClient.getSekolahById("SKL0001")).thenThrow(new ApiException("Layanan sekolah tidak tersedia", 503));
 
-        ApiException ex = assertThrows(ApiException.class, () -> service.getMenuSiklusById("MNS0001"));
-        assertEquals(HttpStatus.SERVICE_UNAVAILABLE, ex.getStatus());
+        MenuSiklusResponse result = service.getMenuSiklusById("MNS0001");
+
+        assertEquals("MNS0001", result.getId());
+        assertEquals("-", result.getNamaSekolah());
+    }
+
+    @Test
+    @DisplayName("List: MBG2 mati tidak menggagalkan, nama sekolah '-'")
+    void list_MBG2Mati_TetapTampil() {
+        menu.setSekolahId("SKL0001");
+        when(menuSiklusRepository.findByDeletedAtIsNull()).thenReturn(List.of(menu));
+        when(sekolahClient.getAllSekolah()).thenThrow(new ApiException("Layanan sekolah tidak tersedia", 503));
+
+        List<MenuSiklusResponse> hasil = service.getAllMenuSiklus();
+
+        assertEquals(1, hasil.size());
+        assertEquals("-", hasil.get(0).getNamaSekolah());
     }
 
     @Test

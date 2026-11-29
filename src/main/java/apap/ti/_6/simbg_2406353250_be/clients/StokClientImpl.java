@@ -44,7 +44,7 @@ public class StokClientImpl implements StokClient {
                 res.data().forEach(s -> hasil.put(s.bahanBakuId(), s));
             }
             return hasil;
-        } catch (RestClientException e) {
+        } catch (RestClientException | IllegalArgumentException e) {
             throw new ApiException("Layanan stok tidak tersedia", 503);
         }
     }
