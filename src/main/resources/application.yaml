@@ -35,6 +35,19 @@ mbg4:
 mbg5:
   base-url: ${MBG5_BASE_URL}
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: never
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+
 app:
   demo-seed:
     enabled: ${DEMO_SEED:false}
