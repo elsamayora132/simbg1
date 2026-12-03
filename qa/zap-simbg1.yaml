@@ -1,0 +1,59 @@
+# ZAP Automation Framework - security scan SIMBG1 (hanya GET, tidak membuat data)
+# Placeholder __TARGET__ dan __TOKEN__ diganti oleh jalankan-zap.ps1 (jangan komit file hasil penggantian).
+env:
+  contexts:
+    - name: simbg1
+      urls:
+        - http://__TARGET__
+      includePaths:
+        - http://__TARGET__/api/.*
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+  - type: requestor
+    requests:
+      - url: http://__TARGET__/
+        method: GET
+        responseCode: 200
+        headers: ["Authorization: Bearer __TOKEN__"]
+      - url: http://__TARGET__/api/bahan-baku
+        method: GET
+        responseCode: 200
+        headers: ["Authorization: Bearer __TOKEN__"]
+      - url: http://__TARGET__/api/bahan-baku/BHN0901
+        method: GET
+        responseCode: 200
+        headers: ["Authorization: Bearer __TOKEN__"]
+      - url: http://__TARGET__/api/resep
+        method: GET
+        responseCode: 200
+        headers: ["Authorization: Bearer __TOKEN__"]
+      - url: http://__TARGET__/api/resep/RSP0901
+        method: GET
+        responseCode: 200
+        headers: ["Authorization: Bearer __TOKEN__"]
+      - url: http://__TARGET__/api/kelompok
+        method: GET
+        responseCode: 200
+        headers: ["Authorization: Bearer __TOKEN__"]
+      - url: http://__TARGET__/api/kelompok/KLS02
+        method: GET
+        responseCode: 200
+        headers: ["Authorization: Bearer __TOKEN__"]
+      - url: http://__TARGET__/api/menu/statistik?period=bulanan&year=2026
+        method: GET
+        responseCode: 200
+        headers: ["Authorization: Bearer __TOKEN__"]
+  - type: passiveScan-wait
+  - type: activeScan
+    parameters:
+      context: simbg1
+      maxScanDurationInMins: 6
+      maxRuleDurationInMins: 1
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: /zap/wrk
+      reportFile: zap-simbg1
+    risks: [high, medium, low, info]

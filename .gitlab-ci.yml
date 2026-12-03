@@ -1,0 +1,139 @@
+
+stages:
+  - test
+  - build
+  - deploy
+
+variables:
+  STORAGE_DRIVER: vfs
+  BUILDAH_FORMAT: docker
+  BUILDAH_ISOLATION: chroot
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  BE_IMAGE: "docker.io/$DOCKERHUB_USERNAME/$BE_CONTAINER_NAME:$CI_COMMIT_SHORT_SHA"
+
+# ==========================================
+# 1. TEST
+# ==========================================
+test-be:
+  stage: test
+  image: eclipse-temurin:25-jdk
+
+  cache:
+    key:
+      files:
+        - gradle/wrapper/gradle-wrapper.properties
+    paths:
+      - .gradle/caches/
+      - .gradle/wrapper/
+
+  script:
+    - chmod +x gradlew
+    - ./gradlew --no-daemon clean test jacocoTestReport jacocoTestCoverageVerification
+
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/**/TEST-*.xml
+      coverage_report:
+        coverage_format: jacoco
+        path: build/reports/jacoco/test/jacocoTestReport.xml
+    paths:
+      - build/reports/tests/test/
+      - build/reports/jacoco/test/
+    expire_in: 7 days
+
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'
+
+# ==========================================
+# 2. BUILD
+# ==========================================
+build-be:
+  stage: build
+  image: quay.io/buildah/stable
+
+  needs:
+    - job: test-be
+      artifacts: false
+
+  before_script:
+    - printf 'unqualified-search-registries = ["docker.io"]\nshort-name-mode = "disabled"\n' > /etc/containers/registries.conf
+    - printf '%s' "$DOCKERHUB_PASSWORD" | buildah login -u "$DOCKERHUB_USERNAME" --password-stdin docker.io
+
+  script:
+    - buildah build --platform=linux/amd64 -t "$BE_IMAGE" .
+    - buildah push "$BE_IMAGE"
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "dev"'
+
+# ==========================================
+# 3. DEPLOY
+# ==========================================
+deploy:
+  stage: deploy
+
+  needs:
+    - job: build-be
+      artifacts: false
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+  image: alpine:3.23.4
+  resource_group: production
+
+  before_script:
+    - apk add --no-cache openssh-client
+    - tr -d '\r' < "$SSH_PRIVATE_KEY" > /tmp/deploy_key
+    - chmod 400 /tmp/deploy_key
+    - ssh-keygen -y -f /tmp/deploy_key > /dev/null
+
+  script:
+    - |
+      escape() { printf '%s' "$1" | sed "s/'/'\\\\''/g"; }
+
+      ssh -T -o StrictHostKeyChecking=no \
+        -p "$SSH_PORT" \
+        -i /tmp/deploy_key \
+        "$SSH_USER@$SSH_HOST" << EOF
+
+      set -e
+
+      docker network inspect '$DOCKER_NETWORK' > /dev/null
+
+      printf '%s' '$(escape "$DOCKERHUB_PASSWORD")' | \
+        docker login docker.io \
+        -u '$DOCKERHUB_USERNAME' \
+        --password-stdin
+
+      docker container rm -f '$BE_CONTAINER_NAME' || true
+
+      docker image rm \$(docker image ls --format '{{.Repository}}:{{.Tag}}' \
+        --filter reference='$DOCKERHUB_USERNAME/$BE_CONTAINER_NAME:*') || true
+
+      docker run --detach --pull always \
+        --name '$BE_CONTAINER_NAME' \
+        --restart unless-stopped \
+        --network '$DOCKER_NETWORK' \
+        --publish '$BE_PORT:8081' \
+        --env DB_URL='$(escape "$DB_URL")' \
+        --env DB_USERNAME='$(escape "$DB_USERNAME")' \
+        --env DB_PASSWORD='$(escape "$DB_PASSWORD")' \
+        --env JWT_SECRET='$(escape "$JWT_SECRET")' \
+        --env API_KEY='$(escape "$API_KEY")' \
+        --env MBG1_BASE_URL='$(escape "$MBG1_BASE_URL")' \
+        --env MBG2_BASE_URL='$(escape "$MBG2_BASE_URL")' \
+        --env MBG3_BASE_URL='$(escape "$MBG3_BASE_URL")' \
+        --env MBG4_BASE_URL='$(escape "$MBG4_BASE_URL")' \
+        --env MBG5_BASE_URL='$(escape "$MBG5_BASE_URL")' \
+        --env DEMO_SEED='$(escape "$DEMO_SEED")' \
+        '$BE_IMAGE'
+
+      sleep 25
+
+      docker logs --tail 30 '$BE_CONTAINER_NAME'
+
+      EOF

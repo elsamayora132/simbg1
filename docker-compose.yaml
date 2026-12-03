@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: simbg1-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-simbg1_db}
+      POSTGRES_USER: ${DB_USERNAME:-simbg}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:15435:5432"
+    volumes:
+      - simbg-postgres-data:/var/lib/postgresql/data
+    networks:
+      - apap-network
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${DB_USERNAME:-simbg} -d ${DB_NAME:-simbg1_db}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+networks:
+  apap-network:
+    name: apap-network
+    driver: bridge
+
+volumes:
+  simbg-postgres-data:
