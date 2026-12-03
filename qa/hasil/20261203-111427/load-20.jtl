@@ -1,0 +1,857 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796271274499,575,GET / (Beranda),200,,Pengguna 1-1,text,true,,619,373,4,4,http://52.87.56.189:8081/,568,0,296
+1796271274782,495,GET / (Beranda),200,,Pengguna 1-2,text,true,,619,373,5,5,http://52.87.56.189:8081/,495,0,245
+1796271275277,496,GET / (Beranda),200,,Pengguna 1-3,text,true,,619,373,5,5,http://52.87.56.189:8081/,496,0,246
+1796271275776,503,GET / (Beranda),200,,Pengguna 1-4,text,true,,619,373,7,7,http://52.87.56.189:8081/,503,0,248
+1796271276082,259,GET /api/bahan-baku,200,,Pengguna 1-1,text,true,,10660,387,7,7,http://52.87.56.189:8081/api/bahan-baku,258,0,0
+1796271276279,248,GET /api/bahan-baku,200,,Pengguna 1-2,text,true,,10660,387,7,7,http://52.87.56.189:8081/api/bahan-baku,248,0,0
+1796271276275,501,GET / (Beranda),200,,Pengguna 1-5,text,true,,619,373,8,8,http://52.87.56.189:8081/,501,0,245
+1796271276774,250,GET /api/bahan-baku,200,,Pengguna 1-3,text,true,,10660,387,8,8,http://52.87.56.189:8081/api/bahan-baku,249,0,0
+1796271276779,487,GET / (Beranda),200,,Pengguna 1-6,text,true,,619,373,8,8,http://52.87.56.189:8081/,487,0,242
+1796271277281,261,GET /api/bahan-baku,200,,Pengguna 1-4,text,true,,10660,387,9,9,http://52.87.56.189:8081/api/bahan-baku,261,0,0
+1796271277353,255,GET /api/bahan-baku/{id},200,,Pengguna 1-1,text,true,,826,395,9,9,http://52.87.56.189:8081/api/bahan-baku/BHN0901,255,0,0
+1796271277528,247,GET /api/bahan-baku/{id},200,,Pengguna 1-2,text,true,,825,395,10,10,http://52.87.56.189:8081/api/bahan-baku/BHN0901,247,0,0
+1796271277274,528,GET / (Beranda),200,,Pengguna 1-7,text,true,,619,373,10,10,http://52.87.56.189:8081/,528,0,267
+1796271277777,261,GET /api/bahan-baku,200,,Pengguna 1-5,text,true,,10660,387,10,10,http://52.87.56.189:8081/api/bahan-baku,261,0,0
+1796271278027,250,GET /api/bahan-baku/{id},200,,Pengguna 1-3,text,true,,826,395,11,11,http://52.87.56.189:8081/api/bahan-baku/BHN0901,250,0,0
+1796271277773,521,GET / (Beranda),200,,Pengguna 1-8,text,true,,619,373,11,11,http://52.87.56.189:8081/,521,0,265
+1796271278267,247,GET /api/bahan-baku,200,,Pengguna 1-6,text,true,,10660,387,11,11,http://52.87.56.189:8081/api/bahan-baku,246,0,0
+1796271278274,502,GET / (Beranda),200,,Pengguna 1-9,text,true,,619,373,12,12,http://52.87.56.189:8081/,502,0,248
+1796271278543,249,GET /api/bahan-baku/{id},200,,Pengguna 1-4,text,true,,826,395,12,12,http://52.87.56.189:8081/api/bahan-baku/BHN0901,249,0,0
+1796271278804,260,GET /api/bahan-baku,200,,Pengguna 1-7,text,true,,10660,387,12,12,http://52.87.56.189:8081/api/bahan-baku,260,0,0
+1796271278610,526,GET /api/resep,200,,Pengguna 1-1,text,true,,22848,382,12,12,http://52.87.56.189:8081/api/resep,269,0,0
+1796271278772,486,GET / (Beranda),200,,Pengguna 1-10,text,true,,619,373,12,12,http://52.87.56.189:8081/,486,0,242
+1796271278776,502,GET /api/resep,200,,Pengguna 1-2,text,true,,22847,382,13,13,http://52.87.56.189:8081/api/resep,260,0,0
+1796271279039,246,GET /api/bahan-baku/{id},200,,Pengguna 1-5,text,true,,826,395,13,13,http://52.87.56.189:8081/api/bahan-baku/BHN0901,246,0,0
+1796271279295,256,GET /api/bahan-baku,200,,Pengguna 1-8,text,true,,10660,387,13,13,http://52.87.56.189:8081/api/bahan-baku,256,0,0
+1796271279516,244,GET /api/bahan-baku/{id},200,,Pengguna 1-6,text,true,,826,395,13,13,http://52.87.56.189:8081/api/bahan-baku/BHN0901,244,0,0
+1796271279272,503,GET / (Beranda),200,,Pengguna 1-11,text,true,,619,373,14,14,http://52.87.56.189:8081/,503,0,251
+1796271279278,505,GET /api/resep,200,,Pengguna 1-3,text,true,,22848,382,14,14,http://52.87.56.189:8081/api/resep,259,0,0
+1796271279778,250,GET /api/bahan-baku,200,,Pengguna 1-9,text,true,,10660,387,14,14,http://52.87.56.189:8081/api/bahan-baku,250,0,0
+1796271279772,497,GET / (Beranda),200,,Pengguna 1-12,text,true,,619,373,14,14,http://52.87.56.189:8081/,497,0,246
+1796271279793,510,GET /api/resep,200,,Pengguna 1-4,text,true,,22848,382,15,15,http://52.87.56.189:8081/api/resep,262,0,0
+1796271280065,259,GET /api/bahan-baku/{id},200,,Pengguna 1-7,text,true,,826,395,15,15,http://52.87.56.189:8081/api/bahan-baku/BHN0901,259,0,0
+1796271280137,258,GET /api/resep/{id},200,,Pengguna 1-1,text,true,,1575,390,15,15,http://52.87.56.189:8081/api/resep/RSP0901,258,0,0
+1796271280259,245,GET /api/bahan-baku,200,,Pengguna 1-10,text,true,,10660,387,15,15,http://52.87.56.189:8081/api/bahan-baku,245,0,0
+1796271280280,247,GET /api/resep/{id},200,,Pengguna 1-2,text,true,,1575,390,15,15,http://52.87.56.189:8081/api/resep/RSP0901,247,0,0
+1796271280270,491,GET / (Beranda),200,,Pengguna 1-13,text,true,,619,373,15,15,http://52.87.56.189:8081/,491,0,244
+1796271280286,505,GET /api/resep,200,,Pengguna 1-5,text,true,,22847,382,16,16,http://52.87.56.189:8081/api/resep,259,0,0
+1796271280552,256,GET /api/bahan-baku/{id},200,,Pengguna 1-8,text,true,,826,395,16,16,http://52.87.56.189:8081/api/bahan-baku/BHN0901,256,0,0
+1796271280776,252,GET /api/bahan-baku,200,,Pengguna 1-11,text,true,,10660,387,16,16,http://52.87.56.189:8081/api/bahan-baku,251,0,0
+1796271280783,249,GET /api/resep/{id},200,,Pengguna 1-3,text,true,,1575,390,16,16,http://52.87.56.189:8081/api/resep/RSP0901,249,0,0
+1796271280762,504,GET /api/resep,200,,Pengguna 1-6,text,true,,22848,382,16,16,http://52.87.56.189:8081/api/resep,261,0,0
+1796271281029,251,GET /api/bahan-baku/{id},200,,Pengguna 1-9,text,true,,826,395,17,17,http://52.87.56.189:8081/api/bahan-baku/BHN0901,251,0,0
+1796271280776,525,GET / (Beranda),200,,Pengguna 1-14,text,true,,619,373,17,17,http://52.87.56.189:8081/,525,0,261
+1796271281270,247,GET /api/bahan-baku,200,,Pengguna 1-12,text,true,,10660,387,17,17,http://52.87.56.189:8081/api/bahan-baku,247,0,0
+1796271281304,251,GET /api/resep/{id},200,,Pengguna 1-4,text,true,,1575,390,17,17,http://52.87.56.189:8081/api/resep/RSP0901,251,0,0
+1796271281397,255,GET /api/kelompok,200,,Pengguna 1-1,text,true,,1553,385,17,17,http://52.87.56.189:8081/api/kelompok,255,0,0
+1796271281507,244,GET /api/bahan-baku/{id},200,,Pengguna 1-10,text,true,,826,395,17,17,http://52.87.56.189:8081/api/bahan-baku/BHN0901,243,0,0
+1796271281274,493,GET / (Beranda),200,,Pengguna 1-15,text,true,,619,373,17,17,http://52.87.56.189:8081/,493,0,246
+1796271281528,246,GET /api/kelompok,200,,Pengguna 1-2,text,true,,1552,385,18,18,http://52.87.56.189:8081/api/kelompok,246,0,0
+1796271281325,527,GET /api/resep,200,,Pengguna 1-7,text,true,,22848,382,18,18,http://52.87.56.189:8081/api/resep,270,0,0
+1796271281763,246,GET /api/bahan-baku,200,,Pengguna 1-13,text,true,,10660,387,18,18,http://52.87.56.189:8081/api/bahan-baku,246,0,0
+1796271281793,248,GET /api/resep/{id},200,,Pengguna 1-5,text,true,,1575,390,18,18,http://52.87.56.189:8081/api/resep/RSP0901,248,0,0
+1796271281774,487,GET / (Beranda),200,,Pengguna 1-16,text,true,,619,373,18,18,http://52.87.56.189:8081/,487,0,243
+1796271282033,247,GET /api/kelompok,200,,Pengguna 1-3,text,true,,1553,385,19,19,http://52.87.56.189:8081/api/kelompok,247,0,0
+1796271282030,251,GET /api/bahan-baku/{id},200,,Pengguna 1-11,text,true,,826,395,19,19,http://52.87.56.189:8081/api/bahan-baku/BHN0901,251,0,0
+1796271281809,518,GET /api/resep,200,,Pengguna 1-8,text,true,,22847,382,19,19,http://52.87.56.189:8081/api/resep,266,0,0
+1796271282268,245,GET /api/resep/{id},200,,Pengguna 1-6,text,true,,1575,390,19,19,http://52.87.56.189:8081/api/resep/RSP0901,245,0,0
+1796271282302,262,GET /api/bahan-baku,200,,Pengguna 1-14,text,true,,10660,387,19,19,http://52.87.56.189:8081/api/bahan-baku,262,0,0
+1796271282518,247,GET /api/bahan-baku/{id},200,,Pengguna 1-12,text,true,,826,395,19,19,http://52.87.56.189:8081/api/bahan-baku/BHN0901,247,0,0
+1796271282272,501,GET / (Beranda),200,,Pengguna 1-17,text,true,,619,373,20,20,http://52.87.56.189:8081/,501,0,250
+1796271282281,508,GET /api/resep,200,,Pengguna 1-9,text,true,,22847,382,20,20,http://52.87.56.189:8081/api/resep,260,0,0
+1796271282556,255,GET /api/kelompok,200,,Pengguna 1-4,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,255,0,0
+1796271282655,259,GET /api/kelompok/{id},200,,Pengguna 1-1,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,259,0,0
+1796271282769,250,GET /api/bahan-baku,200,,Pengguna 1-15,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,250,0,0
+1796271282774,246,GET /api/kelompok/{id},200,,Pengguna 1-2,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,246,0,0
+1796271282854,259,GET /api/resep/{id},200,,Pengguna 1-7,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,259,0,0
+1796271282752,494,GET /api/resep,200,,Pengguna 1-10,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,253,0,0
+1796271283012,250,GET /api/bahan-baku/{id},200,,Pengguna 1-13,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,250,0,0
+1796271282774,497,GET / (Beranda),200,,Pengguna 1-18,text,true,,619,373,20,20,http://52.87.56.189:8081/,497,0,244
+1796271283042,247,GET /api/kelompok,200,,Pengguna 1-5,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,247,0,0
+1796271283262,245,GET /api/bahan-baku,200,,Pengguna 1-16,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,245,0,0
+1796271283281,255,GET /api/kelompok/{id},200,,Pengguna 1-3,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,255,0,0
+1796271283329,260,GET /api/resep/{id},200,,Pengguna 1-8,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,260,0,0
+1796271283514,244,GET /api/kelompok,200,,Pengguna 1-6,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,244,0,0
+1796271283272,494,GET / (Beranda),200,,Pengguna 1-19,text,true,,619,373,20,20,http://52.87.56.189:8081/,494,0,246
+1796271283282,515,GET /api/resep,200,,Pengguna 1-11,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,265,0,0
+1796271283565,262,GET /api/bahan-baku/{id},200,,Pengguna 1-14,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,262,0,0
+1796271283774,258,GET /api/bahan-baku,200,,Pengguna 1-17,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,258,0,0
+1796271283791,251,GET /api/resep/{id},200,,Pengguna 1-9,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,251,0,0
+1796271283811,263,GET /api/kelompok/{id},200,,Pengguna 1-4,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,263,0,0
+1796271283915,261,GET /api/menu/statistik (bulanan),200,,Pengguna 1-1,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,260,0,0
+1796271284020,249,GET /api/bahan-baku/{id},200,,Pengguna 1-15,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,249,0,0
+1796271284021,252,GET /api/menu/statistik (bulanan),200,,Pengguna 1-2,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,252,0,0
+1796271283766,509,GET /api/resep,200,,Pengguna 1-12,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,261,0,0
+1796271283773,518,GET / (Beranda),200,,Pengguna 1-20,text,true,,619,373,20,20,http://52.87.56.189:8081/,518,0,259
+1796271284115,261,GET /api/kelompok,200,,Pengguna 1-7,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,261,0,0
+1796271284247,244,GET /api/resep/{id},200,,Pengguna 1-10,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,244,0,0
+1796271284272,247,GET /api/bahan-baku,200,,Pengguna 1-18,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,247,0,0
+1796271284291,246,GET /api/kelompok/{id},200,,Pengguna 1-5,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,246,0,0
+1796271284509,244,GET /api/bahan-baku/{id},200,,Pengguna 1-16,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,244,0,0
+1796271284265,496,GET /api/resep,200,,Pengguna 1-13,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,252,0,0
+1796271284537,251,GET /api/menu/statistik (bulanan),200,,Pengguna 1-3,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,251,0,0
+1796271284590,257,GET /api/kelompok,200,,Pengguna 1-8,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,257,0,0
+1796271284759,244,GET /api/kelompok/{id},200,,Pengguna 1-6,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,244,0,0
+1796271284767,250,GET /api/bahan-baku,200,,Pengguna 1-19,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,249,0,0
+1796271284797,254,GET /api/resep/{id},200,,Pengguna 1-11,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,253,0,0
+1796271285033,251,GET /api/bahan-baku/{id},200,,Pengguna 1-17,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,251,0,0
+1796271285043,250,GET /api/kelompok,200,,Pengguna 1-9,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,250,0,0
+1796271285075,259,GET /api/menu/statistik (bulanan),200,,Pengguna 1-4,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,259,0,0
+1796271284829,536,GET /api/resep,200,,Pengguna 1-14,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,273,0,0
+1796271285177,266,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-1,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,266,0,0
+1796271285274,258,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-2,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,258,0,0
+1796271285276,262,GET /api/resep/{id},200,,Pengguna 1-12,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,262,0,0
+1796271285292,273,GET /api/bahan-baku,200,,Pengguna 1-20,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,273,0,0
+1796271285376,261,GET /api/kelompok/{id},200,,Pengguna 1-7,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,261,0,0
+1796271285492,244,GET /api/kelompok,200,,Pengguna 1-10,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,244,0,0
+1796271285520,244,GET /api/bahan-baku/{id},200,,Pengguna 1-18,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,244,0,0
+1796271285540,274,GET /api/menu/statistik (bulanan),200,,Pengguna 1-5,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,274,0,0
+1796271285763,253,GET /api/resep/{id},200,,Pengguna 1-13,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,253,0,0
+1796271285790,256,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-3,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,256,0,0
+1796271285271,781,GET /api/resep,200,,Pengguna 1-15,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,538,0,0
+1796271285849,255,GET /api/kelompok/{id},200,,Pengguna 1-8,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,255,0,0
+1796271285754,503,GET /api/resep,200,,Pengguna 1-16,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,262,0,0
+1796271286006,255,GET /api/menu/statistik (bulanan),200,,Pengguna 1-6,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,255,0,0
+1796271286018,255,GET /api/bahan-baku/{id},200,,Pengguna 1-19,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,255,0,0
+1796271286051,252,GET /api/kelompok,200,,Pengguna 1-11,text,true,,1552,385,20,20,http://52.87.56.189:8081/api/kelompok,251,0,0
+1796271286294,255,GET /api/kelompok/{id},200,,Pengguna 1-9,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,255,0,0
+1796271286335,253,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-4,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,253,0,0
+1796271286367,266,GET /api/resep/{id},200,,Pengguna 1-14,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,266,0,0
+1796271286445,256,GET /api/internal/bahan-baku,200,,Pengguna 1-1,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,256,0,0
+1796271286534,248,GET /api/internal/bahan-baku,200,,Pengguna 1-2,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,245,0,0
+1796271286539,247,GET /api/kelompok,200,,Pengguna 1-12,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,247,0,0
+1796271286287,511,GET /api/resep,200,,Pengguna 1-17,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,262,0,0
+1796271286566,259,GET /api/bahan-baku/{id},200,,Pengguna 1-20,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,259,0,0
+1796271286638,267,GET /api/menu/statistik (bulanan),200,,Pengguna 1-7,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,267,0,0
+1796271286737,244,GET /api/kelompok/{id},200,,Pengguna 1-10,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,244,0,0
+1796271286815,252,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-5,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,252,0,0
+1796271287017,246,GET /api/kelompok,200,,Pengguna 1-13,text,true,,1551,385,20,20,http://52.87.56.189:8081/api/kelompok,246,0,0
+1796271286766,503,GET /api/resep,200,,Pengguna 1-18,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,260,0,0
+1796271287047,249,GET /api/internal/bahan-baku,200,,Pengguna 1-3,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,249,0,0
+1796271287053,246,GET /api/resep/{id},200,,Pengguna 1-15,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,246,0,0
+1796271287105,262,GET /api/menu/statistik (bulanan),200,,Pengguna 1-8,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,262,0,0
+1796271287258,249,GET /api/resep/{id},200,,Pengguna 1-16,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,248,0,0
+1796271287262,249,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-6,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,249,0,0
+1796271287305,251,GET /api/kelompok/{id},200,,Pengguna 1-11,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,251,0,0
+1796271287274,509,GET /api/resep,200,,Pengguna 1-19,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,258,0,0
+1796271287551,253,GET /api/menu/statistik (bulanan),200,,Pengguna 1-9,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,253,0,0
+1796271287589,250,GET /api/internal/bahan-baku,200,,Pengguna 1-4,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,250,0,0
+1796271287635,263,GET /api/kelompok,200,,Pengguna 1-14,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,263,0,0
+1796271287704,256,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-1,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,256,0,0
+1796271287783,248,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-2,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,248,0,0
+1796271287787,251,GET /api/kelompok/{id},200,,Pengguna 1-12,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,250,0,0
+1796271287799,258,GET /api/resep/{id},200,,Pengguna 1-17,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,258,0,0
+1796271287907,271,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-7,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,271,0,0
+1796271287983,249,GET /api/menu/statistik (bulanan),200,,Pengguna 1-10,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,249,0,0
+1796271288068,248,GET /api/internal/bahan-baku,200,,Pengguna 1-5,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,248,0,0
+1796271287826,534,GET /api/resep,200,,Pengguna 1-20,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,278,0,0
+1796271288264,245,GET /api/kelompok/{id},200,,Pengguna 1-13,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,245,0,0
+1796271288270,246,GET /api/resep/{id},200,,Pengguna 1-18,text,true,,1574,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,245,0,0
+1796271288301,247,GET /api/kelompok,200,,Pengguna 1-15,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,247,0,0
+1796271288298,250,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-3,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,250,0,0
+1796271288369,266,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-8,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,266,0,0
+1796271288507,246,GET /api/kelompok,200,,Pengguna 1-16,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,246,0,0
+1796271288512,248,GET /api/internal/bahan-baku,200,,Pengguna 1-6,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,248,0,0
+1796271288557,257,GET /api/menu/statistik (bulanan),200,,Pengguna 1-11,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,257,0,0
+1796271288784,251,GET /api/resep/{id},200,,Pengguna 1-19,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,251,0,0
+1796271288806,257,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-9,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,257,0,0
+1796271288841,251,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-4,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,251,0,0
+1796271288900,264,GET /api/kelompok/{id},200,,Pengguna 1-14,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,264,0,0
+1796271288961,256,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-1,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,256,0,0
+1796271289031,247,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-2,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,247,0,0
+1796271289039,255,GET /api/menu/statistik (bulanan),200,,Pengguna 1-12,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,255,0,0
+1796271289058,257,GET /api/kelompok,200,,Pengguna 1-17,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,256,0,0
+1796271289180,260,GET /api/internal/bahan-baku,200,,Pengguna 1-7,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,258,0,0
+1796271289234,255,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-10,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,255,0,0
+1796271289316,247,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-5,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,247,0,0
+1796271289363,265,GET /api/resep/{id},200,,Pengguna 1-20,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,265,0,0
+1796271289512,250,GET /api/menu/statistik (bulanan),200,,Pengguna 1-13,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,250,0,0
+1796271289517,245,GET /api/kelompok,200,,Pengguna 1-18,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,245,0,0
+1796271289549,246,GET /api/kelompok/{id},200,,Pengguna 1-15,text,true,,702,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,246,0,0
+1796271289549,248,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-3,text,true,,884,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,248,0,0
+1796271289637,256,GET /api/internal/bahan-baku,200,,Pengguna 1-8,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,256,0,0
+1796271289755,243,GET /api/kelompok/{id},200,,Pengguna 1-16,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,243,0,0
+1796271289761,243,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-6,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,243,0,0
+1796271289815,255,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-11,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,255,0,0
+1796271290036,248,GET /api/kelompok,200,,Pengguna 1-19,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,248,0,0
+1796271290066,252,GET /api/internal/bahan-baku,200,,Pengguna 1-9,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,251,0,0
+1796271290094,253,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-4,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,253,0,0
+1796271290165,268,GET /api/menu/statistik (bulanan),200,,Pengguna 1-14,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,268,0,0
+1796271290219,257,GET / (Beranda),200,,Pengguna 1-1,text,true,,619,373,20,20,http://52.87.56.189:8081/,257,0,0
+1796271290280,247,GET / (Beranda),200,,Pengguna 1-2,text,true,,619,373,20,20,http://52.87.56.189:8081/,247,0,0
+1796271290295,270,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-12,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,270,0,0
+1796271290316,253,GET /api/kelompok/{id},200,,Pengguna 1-17,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,253,0,0
+1796271290441,259,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-7,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,259,0,0
+1796271290489,267,GET /api/internal/bahan-baku,200,,Pengguna 1-10,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,266,0,0
+1796271290565,249,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-5,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,249,0,0
+1796271290629,259,GET /api/kelompok,200,,Pengguna 1-20,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,259,0,0
+1796271290763,244,GET /api/kelompok/{id},200,,Pengguna 1-18,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,244,0,0
+1796271290763,248,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-13,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,248,0,0
+1796271290796,253,GET /api/menu/statistik (bulanan),200,,Pengguna 1-15,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,253,0,0
+1796271290798,252,GET / (Beranda),200,,Pengguna 1-3,text,true,,619,373,20,20,http://52.87.56.189:8081/,252,0,0
+1796271290895,255,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-8,text,true,,586,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,255,0,0
+1796271290999,248,GET /api/menu/statistik (bulanan),200,,Pengguna 1-16,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,248,0,0
+1796271291005,255,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-6,text,true,,884,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,255,0,0
+1796271291071,254,GET /api/internal/bahan-baku,200,,Pengguna 1-11,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,253,0,0
+1796271291286,262,GET /api/kelompok/{id},200,,Pengguna 1-19,text,true,,702,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,262,0,0
+1796271291319,253,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-9,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,253,0,0
+1796271291348,252,GET / (Beranda),200,,Pengguna 1-4,text,true,,619,373,20,20,http://52.87.56.189:8081/,252,0,0
+1796271291433,267,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-14,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,267,0,0
+1796271291477,257,GET /api/bahan-baku,200,,Pengguna 1-1,text,true,,10659,387,20,20,http://52.87.56.189:8081/api/bahan-baku,256,0,0
+1796271291529,245,GET /api/bahan-baku,200,,Pengguna 1-2,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,244,0,0
+1796271291567,248,GET /api/internal/bahan-baku,200,,Pengguna 1-12,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,248,0,0
+1796271291570,255,GET /api/menu/statistik (bulanan),200,,Pengguna 1-17,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,255,0,0
+1796271291702,259,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-7,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,259,0,0
+1796271291757,242,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-10,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,242,0,0
+1796271291816,247,GET / (Beranda),200,,Pengguna 1-5,text,true,,619,373,20,20,http://52.87.56.189:8081/,247,0,0
+1796271291890,260,GET /api/kelompok/{id},200,,Pengguna 1-20,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,260,0,0
+1796271292008,248,GET /api/menu/statistik (bulanan),200,,Pengguna 1-18,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,248,0,0
+1796271292013,245,GET /api/internal/bahan-baku,200,,Pengguna 1-13,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,245,0,0
+1796271292051,252,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-15,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,252,0,0
+1796271292051,252,GET /api/bahan-baku,200,,Pengguna 1-3,text,true,,10659,387,20,20,http://52.87.56.189:8081/api/bahan-baku,252,0,0
+1796271292151,257,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-8,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,257,0,0
+1796271292249,246,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-16,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,246,0,0
+1796271292262,244,GET / (Beranda),200,,Pengguna 1-6,text,true,,619,373,20,20,http://52.87.56.189:8081/,244,0,0
+1796271292326,251,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-11,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,251,0,0
+1796271292549,254,GET /api/menu/statistik (bulanan),200,,Pengguna 1-19,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,254,0,0
+1796271292574,250,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-9,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,250,0,0
+1796271292602,251,GET /api/bahan-baku,200,,Pengguna 1-4,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,251,0,0
+1796271292702,266,GET /api/internal/bahan-baku,200,,Pengguna 1-14,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,266,0,0
+1796271292736,255,GET /api/bahan-baku/{id},200,,Pengguna 1-1,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,255,0,0
+1796271292775,245,GET /api/bahan-baku/{id},200,,Pengguna 1-2,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,245,0,0
+1796271292816,246,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-12,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,246,0,0
+1796271292826,254,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-17,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,254,0,0
+1796271292963,259,GET / (Beranda),200,,Pengguna 1-7,text,true,,619,373,20,20,http://52.87.56.189:8081/,259,0,0
+1796271293001,243,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-10,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,242,0,0
+1796271293064,249,GET /api/bahan-baku,200,,Pengguna 1-5,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,249,0,0
+1796271293151,265,GET /api/menu/statistik (bulanan),200,,Pengguna 1-20,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,265,0,0
+1796271293260,252,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-13,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,252,0,0
+1796271293257,255,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-18,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,255,0,0
+1796271293304,247,GET /api/internal/bahan-baku,200,,Pengguna 1-15,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,247,0,0
+1796271293304,247,GET /api/bahan-baku/{id},200,,Pengguna 1-3,text,true,,825,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,247,0,0
+1796271293409,259,GET / (Beranda),200,,Pengguna 1-8,text,true,,619,373,20,20,http://52.87.56.189:8081/,259,0,0
+1796271293496,245,GET /api/internal/bahan-baku,200,,Pengguna 1-16,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,245,0,0
+1796271293509,248,GET /api/bahan-baku,200,,Pengguna 1-6,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,246,0,0
+1796271293580,253,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-11,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,253,0,0
+1796271293805,252,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-19,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,252,0,0
+1796271293826,251,GET / (Beranda),200,,Pengguna 1-9,text,true,,619,373,20,20,http://52.87.56.189:8081/,251,0,0
+1796271293855,248,GET /api/bahan-baku/{id},200,,Pengguna 1-4,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,248,0,0
+1796271293970,263,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-14,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,263,0,0
+1796271294063,249,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-12,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,248,0,0
+1796271294081,252,GET /api/internal/bahan-baku,200,,Pengguna 1-17,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,252,0,0
+1796271294223,260,GET /api/bahan-baku,200,,Pengguna 1-7,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,260,0,0
+1796271294245,246,GET / (Beranda),200,,Pengguna 1-10,text,true,,619,373,20,20,http://52.87.56.189:8081/,246,0,0
+1796271293992,521,GET /api/resep,200,,Pengguna 1-1,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,268,0,0
+1796271294022,496,GET /api/resep,200,,Pengguna 1-2,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,254,0,0
+1796271294314,247,GET /api/bahan-baku/{id},200,,Pengguna 1-5,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,247,0,0
+1796271294417,263,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-20,text,true,,898,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,263,0,0
+1796271294513,243,GET /api/internal/bahan-baku,200,,Pengguna 1-18,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,243,0,0
+1796271294513,245,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-13,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,245,0,0
+1796271294551,246,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-15,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,246,0,0
+1796271294669,257,GET /api/bahan-baku,200,,Pengguna 1-8,text,true,,10659,387,20,20,http://52.87.56.189:8081/api/bahan-baku,256,0,0
+1796271294552,503,GET /api/resep,200,,Pengguna 1-3,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,257,0,0
+1796271294834,252,GET / (Beranda),200,,Pengguna 1-11,text,true,,619,373,20,20,http://52.87.56.189:8081/,252,0,0
+1796271295058,252,GET /api/internal/bahan-baku,200,,Pengguna 1-19,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,252,0,0
+1796271295079,250,GET /api/bahan-baku,200,,Pengguna 1-9,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,249,0,0
+1796271294742,595,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-16,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,595,0,0
+1796271294759,580,GET /api/bahan-baku/{id},200,,Pengguna 1-6,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,579,0,0
+1796271295235,264,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-14,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,263,0,0
+1796271295313,247,GET / (Beranda),200,,Pengguna 1-12,text,true,,619,373,20,20,http://52.87.56.189:8081/,247,0,0
+1796271295334,253,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-17,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,253,0,0
+1796271295104,506,GET /api/resep,200,,Pengguna 1-4,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,260,0,0
+1796271295492,244,GET /api/bahan-baku,200,,Pengguna 1-10,text,true,,10659,387,20,20,http://52.87.56.189:8081/api/bahan-baku,243,0,0
+1796271295484,261,GET /api/bahan-baku/{id},200,,Pengguna 1-7,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,261,0,0
+1796271295520,244,GET /api/resep/{id},200,,Pengguna 1-2,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,244,0,0
+1796271295514,256,GET /api/resep/{id},200,,Pengguna 1-1,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,256,0,0
+1796271295681,270,GET /api/internal/bahan-baku,200,,Pengguna 1-20,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,270,0,0
+1796271295759,244,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-18,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,244,0,0
+1796271295759,246,GET / (Beranda),200,,Pengguna 1-13,text,true,,619,373,20,20,http://52.87.56.189:8081/,246,0,0
+1796271295798,246,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-15,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,246,0,0
+1796271295562,504,GET /api/resep,200,,Pengguna 1-5,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,258,0,0
+1796271295928,255,GET /api/bahan-baku/{id},200,,Pengguna 1-8,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,255,0,0
+1796271296056,248,GET /api/resep/{id},200,,Pengguna 1-3,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,248,0,0
+1796271296087,252,GET /api/bahan-baku,200,,Pengguna 1-11,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,252,0,0
+1796271296312,250,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-19,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,249,0,0
+1796271296331,249,GET /api/bahan-baku/{id},200,,Pengguna 1-9,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,249,0,0
+1796271296339,242,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-16,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,242,0,0
+1796271296500,265,GET / (Beranda),200,,Pengguna 1-14,text,true,,619,373,20,20,http://52.87.56.189:8081/,265,0,0
+1796271296562,247,GET /api/bahan-baku,200,,Pengguna 1-12,text,true,,10658,387,20,20,http://52.87.56.189:8081/api/bahan-baku,247,0,0
+1796271296340,493,GET /api/resep,200,,Pengguna 1-6,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,253,0,0
+1796271296588,251,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-17,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,251,0,0
+1796271296737,245,GET /api/bahan-baku/{id},200,,Pengguna 1-10,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,245,0,0
+1796271296765,245,GET /api/kelompok,200,,Pengguna 1-2,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,245,0,0
+1796271296771,254,GET /api/kelompok,200,,Pengguna 1-1,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,254,0,0
+1796271296612,577,GET /api/resep/{id},200,,Pengguna 1-4,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,577,0,0
+1796271296952,259,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-20,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,259,0,0
+1796271297004,243,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-18,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,243,0,0
+1796271297006,249,GET /api/bahan-baku,200,,Pengguna 1-13,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,249,0,0
+1796271296747,529,GET /api/resep,200,,Pengguna 1-7,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,270,0,0
+1796271297047,246,GET / (Beranda),200,,Pengguna 1-15,text,true,,619,373,20,20,http://52.87.56.189:8081/,246,0,0
+1796271297067,248,GET /api/resep/{id},200,,Pengguna 1-5,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,248,0,0
+1796271297306,247,GET /api/kelompok,200,,Pengguna 1-3,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,247,0,0
+1796271297341,251,GET /api/bahan-baku/{id},200,,Pengguna 1-11,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,251,0,0
+1796271297184,527,GET /api/resep,200,,Pengguna 1-8,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,269,0,0
+1796271297563,249,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-19,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,249,0,0
+1796271297582,248,GET / (Beranda),200,,Pengguna 1-16,text,true,,619,373,20,20,http://52.87.56.189:8081/,248,0,0
+1796271297767,264,GET /api/bahan-baku,200,,Pengguna 1-14,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,263,0,0
+1796271297810,247,GET /api/bahan-baku/{id},200,,Pengguna 1-12,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,246,0,0
+1796271297834,248,GET /api/resep/{id},200,,Pengguna 1-6,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,248,0,0
+1796271297840,255,GET / (Beranda),200,,Pengguna 1-17,text,true,,619,373,20,20,http://52.87.56.189:8081/,255,0,0
+1796271297581,518,GET /api/resep,200,,Pengguna 1-9,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,268,0,0
+1796271298011,246,GET /api/kelompok/{id},200,,Pengguna 1-2,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,245,0,0
+1796271298026,254,GET /api/kelompok/{id},200,,Pengguna 1-1,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,254,0,0
+1796271298191,250,GET /api/kelompok,200,,Pengguna 1-4,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,250,0,0
+1796271298212,260,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-20,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,260,0,0
+1796271297984,500,GET /api/resep,200,,Pengguna 1-10,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,258,0,0
+1796271298248,243,GET / (Beranda),200,,Pengguna 1-18,text,true,,618,373,20,20,http://52.87.56.189:8081/,243,0,0
+1796271298256,245,GET /api/bahan-baku/{id},200,,Pengguna 1-13,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,245,0,0
+1796271298277,259,GET /api/resep/{id},200,,Pengguna 1-7,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,259,0,0
+1796271298294,246,GET /api/bahan-baku,200,,Pengguna 1-15,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,246,0,0
+1796271298315,248,GET /api/kelompok,200,,Pengguna 1-5,text,true,,1552,385,20,20,http://52.87.56.189:8081/api/kelompok,248,0,0
+1796271298553,249,GET /api/kelompok/{id},200,,Pengguna 1-3,text,true,,702,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,249,0,0
+1796271298712,256,GET /api/resep/{id},200,,Pengguna 1-8,text,true,,1574,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,256,0,0
+1796271298813,248,GET / (Beranda),200,,Pengguna 1-19,text,true,,619,373,20,20,http://52.87.56.189:8081/,248,0,0
+1796271298830,246,GET /api/bahan-baku,200,,Pengguna 1-16,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,246,0,0
+1796271298594,517,GET /api/resep,200,,Pengguna 1-11,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,265,0,0
+1796271299033,270,GET /api/bahan-baku/{id},200,,Pengguna 1-14,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,270,0,0
+1796271299083,245,GET /api/kelompok,200,,Pengguna 1-6,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,245,0,0
+1796271299097,253,GET /api/bahan-baku,200,,Pengguna 1-17,text,true,,10659,387,20,20,http://52.87.56.189:8081/api/bahan-baku,253,0,0
+1796271299100,250,GET /api/resep/{id},200,,Pengguna 1-9,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,250,0,0
+1796271299257,250,GET /api/menu/statistik (bulanan),200,,Pengguna 1-2,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,250,0,0
+1796271299282,257,GET /api/menu/statistik (bulanan),200,,Pengguna 1-1,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,257,0,0
+1796271299059,499,GET /api/resep,200,,Pengguna 1-12,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,255,0,0
+1796271299441,252,GET /api/kelompok/{id},200,,Pengguna 1-4,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,252,0,0
+1796271299485,246,GET /api/resep/{id},200,,Pengguna 1-10,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,246,0,0
+1796271299492,244,GET /api/bahan-baku,200,,Pengguna 1-18,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,243,0,0
+1796271299473,264,GET / (Beranda),200,,Pengguna 1-20,text,true,,619,373,20,20,http://52.87.56.189:8081/,264,0,0
+1796271299541,245,GET /api/bahan-baku/{id},200,,Pengguna 1-15,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,245,0,0
+1796271299536,260,GET /api/kelompok,200,,Pengguna 1-7,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,260,0,0
+1796271299564,248,GET /api/kelompok/{id},200,,Pengguna 1-5,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,248,0,0
+1796271299503,501,GET /api/resep,200,,Pengguna 1-13,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,254,0,0
+1796271299803,253,GET /api/menu/statistik (bulanan),200,,Pengguna 1-3,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,253,0,0
+1796271299969,255,GET /api/kelompok,200,,Pengguna 1-8,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,255,0,0
+1796271300063,250,GET /api/bahan-baku,200,,Pengguna 1-19,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,250,0,0
+1796271300077,248,GET /api/bahan-baku/{id},200,,Pengguna 1-16,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,248,0,0
+1796271300112,251,GET /api/resep/{id},200,,Pengguna 1-11,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,251,0,0
+1796271300329,243,GET /api/kelompok/{id},200,,Pengguna 1-6,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,243,0,0
+1796271300352,249,GET /api/kelompok,200,,Pengguna 1-9,text,true,,1552,385,20,20,http://52.87.56.189:8081/api/kelompok,249,0,0
+1796271300352,251,GET /api/bahan-baku/{id},200,,Pengguna 1-17,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,251,0,0
+1796271300509,252,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-2,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,251,0,0
+1796271300541,258,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-1,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,258,0,0
+1796271300560,248,GET /api/resep/{id},200,,Pengguna 1-12,text,true,,1574,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,248,0,0
+1796271300304,541,GET /api/resep,200,,Pengguna 1-14,text,true,,22847,382,20,20,http://52.87.56.189:8081/api/resep,279,0,0
+1796271300694,257,GET /api/menu/statistik (bulanan),200,,Pengguna 1-4,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,257,0,0
+1796271300731,246,GET /api/kelompok,200,,Pengguna 1-10,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,245,0,0
+1796271300737,247,GET /api/bahan-baku/{id},200,,Pengguna 1-18,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,247,0,0
+1796271300737,260,GET /api/bahan-baku,200,,Pengguna 1-20,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,260,0,0
+1796271300796,260,GET /api/kelompok/{id},200,,Pengguna 1-7,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,260,0,0
+1796271300813,249,GET /api/menu/statistik (bulanan),200,,Pengguna 1-5,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,249,0,0
+1796271301007,248,GET /api/resep/{id},200,,Pengguna 1-13,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,248,0,0
+1796271300788,500,GET /api/resep,200,,Pengguna 1-15,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,256,0,0
+1796271301057,253,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-3,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,253,0,0
+1796271301225,255,GET /api/kelompok/{id},200,,Pengguna 1-8,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,255,0,0
+1796271301314,249,GET /api/bahan-baku/{id},200,,Pengguna 1-19,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,249,0,0
+1796271301364,251,GET /api/kelompok,200,,Pengguna 1-11,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,250,0,0
+1796271301326,493,GET /api/resep,200,,Pengguna 1-16,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,252,0,0
+1796271301573,251,GET /api/menu/statistik (bulanan),200,,Pengguna 1-6,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,251,0,0
+1796271301603,251,GET /api/kelompok/{id},200,,Pengguna 1-9,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,251,0,0
+1796271301762,246,GET /api/internal/bahan-baku,200,,Pengguna 1-2,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,246,0,0
+1796271301810,251,GET /api/kelompok,200,,Pengguna 1-12,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,251,0,0
+1796271301800,261,GET /api/internal/bahan-baku,200,,Pengguna 1-1,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,261,0,0
+1796271301846,265,GET /api/resep/{id},200,,Pengguna 1-14,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,265,0,0
+1796271301604,513,GET /api/resep,200,,Pengguna 1-17,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,264,0,0
+1796271301952,255,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-4,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,255,0,0
+1796271301977,245,GET /api/kelompok/{id},200,,Pengguna 1-10,text,true,,702,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,245,0,0
+1796271301998,262,GET /api/bahan-baku/{id},200,,Pengguna 1-20,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,262,0,0
+1796271302058,282,GET /api/menu/statistik (bulanan),200,,Pengguna 1-7,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,282,0,0
+1796271302063,281,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-5,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,281,0,0
+1796271301984,505,GET /api/resep,200,,Pengguna 1-18,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,265,0,0
+1796271302256,245,GET /api/kelompok,200,,Pengguna 1-13,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,245,0,0
+1796271302290,250,GET /api/resep/{id},200,,Pengguna 1-15,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,250,0,0
+1796271302311,248,GET /api/internal/bahan-baku,200,,Pengguna 1-3,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,248,0,0
+1796271302480,258,GET /api/menu/statistik (bulanan),200,,Pengguna 1-8,text,true,,1636,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,258,0,0
+1796271302615,252,GET /api/kelompok/{id},200,,Pengguna 1-11,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,252,0,0
+1796271302564,506,GET /api/resep,200,,Pengguna 1-19,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,258,0,0
+1796271302820,251,GET /api/resep/{id},200,,Pengguna 1-16,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,251,0,0
+1796271302824,248,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-6,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,248,0,0
+1796271302856,255,GET /api/menu/statistik (bulanan),200,,Pengguna 1-9,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,255,0,0
+1796271303009,246,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-2,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,246,0,0
+1796271303063,247,GET /api/kelompok/{id},200,,Pengguna 1-12,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,247,0,0
+1796271303063,254,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-1,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,254,0,0
+1796271303118,252,GET /api/resep/{id},200,,Pengguna 1-17,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,252,0,0
+1796271303112,262,GET /api/kelompok,200,,Pengguna 1-14,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,262,0,0
+1796271303208,249,GET /api/internal/bahan-baku,200,,Pengguna 1-4,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,249,0,0
+1796271303223,249,GET /api/menu/statistik (bulanan),200,,Pengguna 1-10,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,249,0,0
+1796271303346,247,GET /api/internal/bahan-baku,200,,Pengguna 1-5,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,247,0,0
+1796271303342,264,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-7,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,264,0,0
+1796271303491,245,GET /api/resep/{id},200,,Pengguna 1-18,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,245,0,0
+1796271303502,246,GET /api/kelompok/{id},200,,Pengguna 1-13,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,246,0,0
+1796271303542,246,GET /api/kelompok,200,,Pengguna 1-15,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,246,0,0
+1796271303262,529,GET /api/resep,200,,Pengguna 1-20,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,272,0,0
+1796271303560,248,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-3,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,248,0,0
+1796271303739,258,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-8,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,258,0,0
+1796271303868,255,GET /api/menu/statistik (bulanan),200,,Pengguna 1-11,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,255,0,0
+1796271304071,252,GET /api/resep/{id},200,,Pengguna 1-19,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,252,0,0
+1796271304074,249,GET /api/internal/bahan-baku,200,,Pengguna 1-6,text,true,,9603,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,249,0,0
+1796271304072,251,GET /api/kelompok,200,,Pengguna 1-16,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,251,0,0
+1796271304112,258,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-9,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,257,0,0
+1796271304256,245,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-2,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,245,0,0
+1796271304311,253,GET /api/menu/statistik (bulanan),200,,Pengguna 1-12,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,253,0,0
+1796271304319,257,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-1,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,257,0,0
+1796271304371,255,GET /api/kelompok,200,,Pengguna 1-17,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,255,0,0
+1796271304374,261,GET /api/kelompok/{id},200,,Pengguna 1-14,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,261,0,0
+1796271304458,249,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-4,text,true,,586,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,249,0,0
+1796271304473,245,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-10,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,245,0,0
+1796271304594,249,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-5,text,true,,586,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,249,0,0
+1796271304606,260,GET /api/internal/bahan-baku,200,,Pengguna 1-7,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,260,0,0
+1796271304737,244,GET /api/kelompok,200,,Pengguna 1-18,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,244,0,0
+1796271304749,251,GET /api/menu/statistik (bulanan),200,,Pengguna 1-13,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,251,0,0
+1796271304787,252,GET /api/kelompok/{id},200,,Pengguna 1-15,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,252,0,0
+1796271304791,262,GET /api/resep/{id},200,,Pengguna 1-20,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,262,0,0
+1796271304808,248,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-3,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,248,0,0
+1796271304996,256,GET /api/internal/bahan-baku,200,,Pengguna 1-8,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,256,0,0
+1796271305122,255,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-11,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,255,0,0
+1796271305324,244,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-6,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,244,0,0
+1796271305324,244,GET /api/kelompok/{id},200,,Pengguna 1-16,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,244,0,0
+1796271305324,248,GET /api/kelompok,200,,Pengguna 1-19,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,248,0,0
+1796271305370,252,GET /api/internal/bahan-baku,200,,Pengguna 1-9,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,251,0,0
+1796271305502,248,GET / (Beranda),200,,Pengguna 1-2,text,true,,619,373,20,20,http://52.87.56.189:8081/,248,0,0
+1796271305565,253,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-12,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,253,0,0
+1796271305577,255,GET / (Beranda),200,,Pengguna 1-1,text,true,,619,373,20,20,http://52.87.56.189:8081/,255,0,0
+1796271305626,252,GET /api/kelompok/{id},200,,Pengguna 1-17,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,252,0,0
+1796271305636,268,GET /api/menu/statistik (bulanan),200,,Pengguna 1-14,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,268,0,0
+1796271305709,250,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-4,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,250,0,0
+1796271305719,247,GET /api/internal/bahan-baku,200,,Pengguna 1-10,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,246,0,0
+1796271305844,247,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-5,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,247,0,0
+1796271305867,258,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-7,text,true,,586,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,258,0,0
+1796271305983,244,GET /api/kelompok/{id},200,,Pengguna 1-18,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,244,0,0
+1796271306001,248,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-13,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,248,0,0
+1796271306040,254,GET /api/menu/statistik (bulanan),200,,Pengguna 1-15,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,253,0,0
+1796271306057,249,GET / (Beranda),200,,Pengguna 1-3,text,true,,619,373,20,20,http://52.87.56.189:8081/,249,0,0
+1796271306054,260,GET /api/kelompok,200,,Pengguna 1-20,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,260,0,0
+1796271306254,256,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-8,text,true,,586,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,256,0,0
+1796271306378,253,GET /api/internal/bahan-baku,200,,Pengguna 1-11,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,251,0,0
+1796271306569,245,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-6,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,245,0,0
+1796271306569,251,GET /api/menu/statistik (bulanan),200,,Pengguna 1-16,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,251,0,0
+1796271306573,249,GET /api/kelompok/{id},200,,Pengguna 1-19,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,249,0,0
+1796271306623,250,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-9,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,250,0,0
+1796271306752,245,GET /api/bahan-baku,200,,Pengguna 1-2,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,245,0,0
+1796271306819,248,GET /api/internal/bahan-baku,200,,Pengguna 1-12,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,248,0,0
+1796271306833,254,GET /api/bahan-baku,200,,Pengguna 1-1,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,254,0,0
+1796271306879,255,GET /api/menu/statistik (bulanan),200,,Pengguna 1-17,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,255,0,0
+1796271306967,243,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-10,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,243,0,0
+1796271306961,249,GET / (Beranda),200,,Pengguna 1-4,text,true,,618,373,20,20,http://52.87.56.189:8081/,249,0,0
+1796271307092,251,GET / (Beranda),200,,Pengguna 1-5,text,true,,619,373,20,20,http://52.87.56.189:8081/,251,0,0
+1796271307127,259,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-7,text,true,,884,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,259,0,0
+1796271307228,261,GET /api/menu/statistik (bulanan),200,,Pengguna 1-18,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,261,0,0
+1796271307251,247,GET /api/internal/bahan-baku,200,,Pengguna 1-13,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,246,0,0
+1796271306905,618,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-14,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,618,0,0
+1796271307295,248,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-15,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,248,0,0
+1796271307307,249,GET /api/bahan-baku,200,,Pengguna 1-3,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,249,0,0
+1796271307316,261,GET /api/kelompok/{id},200,,Pengguna 1-20,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,261,0,0
+1796271307511,255,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-8,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,255,0,0
+1796271307631,252,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-11,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,252,0,0
+1796271307815,243,GET / (Beranda),200,,Pengguna 1-6,text,true,,618,373,20,20,http://52.87.56.189:8081/,243,0,0
+1796271307821,245,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-16,text,true,,898,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,245,0,0
+1796271307823,256,GET /api/menu/statistik (bulanan),200,,Pengguna 1-19,text,true,,1636,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,256,0,0
+1796271307875,250,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-9,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,250,0,0
+1796271307998,245,GET /api/bahan-baku/{id},200,,Pengguna 1-2,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,245,0,0
+1796271308068,247,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-12,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,247,0,0
+1796271308088,255,GET /api/bahan-baku/{id},200,,Pengguna 1-1,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,255,0,0
+1796271308135,254,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-17,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,254,0,0
+1796271308210,258,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-10,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,258,0,0
+1796271308212,256,GET /api/bahan-baku,200,,Pengguna 1-4,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,256,0,0
+1796271308344,249,GET /api/bahan-baku,200,,Pengguna 1-5,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,249,0,0
+1796271308386,260,GET / (Beranda),200,,Pengguna 1-7,text,true,,619,373,20,20,http://52.87.56.189:8081/,260,0,0
+1796271308490,254,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-18,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,254,0,0
+1796271308501,247,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-13,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,247,0,0
+1796271308545,247,GET /api/internal/bahan-baku,200,,Pengguna 1-15,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,246,0,0
+1796271308525,278,GET /api/internal/bahan-baku,200,,Pengguna 1-14,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,278,0,0
+1796271308557,247,GET /api/bahan-baku/{id},200,,Pengguna 1-3,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,247,0,0
+1796271308578,262,GET /api/menu/statistik (bulanan),200,,Pengguna 1-20,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,262,0,0
+1796271308768,264,GET / (Beranda),200,,Pengguna 1-8,text,true,,619,373,20,20,http://52.87.56.189:8081/,264,0,0
+1796271308884,252,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-11,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,252,0,0
+1796271309059,246,GET /api/bahan-baku,200,,Pengguna 1-6,text,true,,10659,387,20,20,http://52.87.56.189:8081/api/bahan-baku,246,0,0
+1796271309067,244,GET /api/internal/bahan-baku,200,,Pengguna 1-16,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,244,0,0
+1796271309079,256,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-19,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,256,0,0
+1796271309127,253,GET / (Beranda),200,,Pengguna 1-9,text,true,,619,373,20,20,http://52.87.56.189:8081/,253,0,0
+1796271309316,247,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-12,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,247,0,0
+1796271309390,253,GET /api/internal/bahan-baku,200,,Pengguna 1-17,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,252,0,0
+1796271309470,244,GET / (Beranda),200,,Pengguna 1-10,text,true,,619,373,20,20,http://52.87.56.189:8081/,244,0,0
+1796271309470,250,GET /api/bahan-baku/{id},200,,Pengguna 1-4,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,250,0,0
+1796271309244,511,GET /api/resep,200,,Pengguna 1-2,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,264,0,0
+1796271309594,248,GET /api/bahan-baku/{id},200,,Pengguna 1-5,text,true,,825,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,248,0,0
+1796271309344,530,GET /api/resep,200,,Pengguna 1-1,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,266,0,0
+1796271309647,261,GET /api/bahan-baku,200,,Pengguna 1-7,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,261,0,0
+1796271309744,246,GET /api/internal/bahan-baku,200,,Pengguna 1-18,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,246,0,0
+1796271309749,246,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-13,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,246,0,0
+1796271309793,251,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-15,text,true,,586,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,251,0,0
+1796271309805,263,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-14,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,263,0,0
+1796271309841,266,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-20,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,266,0,0
+1796271310033,257,GET /api/bahan-baku,200,,Pengguna 1-8,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,256,0,0
+1796271309805,506,GET /api/resep,200,,Pengguna 1-3,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,260,0,0
+1796271310137,251,GET / (Beranda),200,,Pengguna 1-11,text,true,,619,373,20,20,http://52.87.56.189:8081/,251,0,0
+1796271310307,245,GET /api/bahan-baku/{id},200,,Pengguna 1-6,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,245,0,0
+1796271310313,243,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-16,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,243,0,0
+1796271310336,251,GET /api/internal/bahan-baku,200,,Pengguna 1-19,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,249,0,0
+1796271310381,252,GET /api/bahan-baku,200,,Pengguna 1-9,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,251,0,0
+1796271310564,253,GET / (Beranda),200,,Pengguna 1-12,text,true,,619,373,20,20,http://52.87.56.189:8081/,253,0,0
+1796271310644,255,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-17,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,255,0,0
+1796271310716,245,GET /api/bahan-baku,200,,Pengguna 1-10,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,244,0,0
+1796271310756,246,GET /api/resep/{id},200,,Pengguna 1-2,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,246,0,0
+1796271310876,257,GET /api/resep/{id},200,,Pengguna 1-1,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,257,0,0
+1796271310909,259,GET /api/bahan-baku/{id},200,,Pengguna 1-7,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,259,0,0
+1796271310721,507,GET /api/resep,200,,Pengguna 1-4,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,260,0,0
+1796271310991,243,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-18,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,243,0,0
+1796271310996,246,GET / (Beranda),200,,Pengguna 1-13,text,true,,619,373,20,20,http://52.87.56.189:8081/,246,0,0
+1796271311045,248,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-15,text,true,,884,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,248,0,0
+1796271311070,263,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-14,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,263,0,0
+1796271310842,500,GET /api/resep,200,,Pengguna 1-5,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,255,0,0
+1796271311109,260,GET /api/internal/bahan-baku,200,,Pengguna 1-20,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,260,0,0
+1796271311291,255,GET /api/bahan-baku/{id},200,,Pengguna 1-8,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,255,0,0
+1796271311312,252,GET /api/resep/{id},200,,Pengguna 1-3,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,252,0,0
+1796271311390,259,GET /api/bahan-baku,200,,Pengguna 1-11,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,257,0,0
+1796271311557,250,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-16,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,250,0,0
+1796271311588,250,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-19,text,true,,586,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,249,0,0
+1796271311634,249,GET /api/bahan-baku/{id},200,,Pengguna 1-9,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,249,0,0
+1796271311554,495,GET /api/resep,200,,Pengguna 1-6,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,252,0,0
+1796271311818,255,GET /api/bahan-baku,200,,Pengguna 1-12,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,255,0,0
+1796271311899,253,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-17,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,253,0,0
+1796271311962,244,GET /api/bahan-baku/{id},200,,Pengguna 1-10,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,244,0,0
+1796271312004,248,GET /api/kelompok,200,,Pengguna 1-2,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,248,0,0
+1796271312133,254,GET /api/kelompok,200,,Pengguna 1-1,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,254,0,0
+1796271312235,244,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-18,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,244,0,0
+1796271312244,246,GET /api/bahan-baku,200,,Pengguna 1-13,text,true,,10659,387,20,20,http://52.87.56.189:8081/api/bahan-baku,246,0,0
+1796271312294,246,GET / (Beranda),200,,Pengguna 1-15,text,true,,619,373,20,20,http://52.87.56.189:8081/,246,0,0
+1796271312343,247,GET /api/resep/{id},200,,Pengguna 1-5,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,247,0,0
+1796271312333,266,GET / (Beranda),200,,Pengguna 1-14,text,true,,619,373,20,20,http://52.87.56.189:8081/,266,0,0
+1796271312371,258,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-20,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,258,0,0
+1796271312229,580,GET /api/resep/{id},200,,Pengguna 1-4,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,580,0,0
+1796271312564,247,GET /api/kelompok,200,,Pengguna 1-3,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,247,0,0
+1796271312649,252,GET /api/bahan-baku/{id},200,,Pengguna 1-11,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,252,0,0
+1796271312169,869,GET /api/resep,200,,Pengguna 1-7,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,612,0,0
+1796271312810,244,GET / (Beranda),200,,Pengguna 1-16,text,true,,619,373,20,20,http://52.87.56.189:8081/,244,0,0
+1796271312549,522,GET /api/resep,200,,Pengguna 1-8,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,270,0,0
+1796271312839,248,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-19,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,248,0,0
+1796271313049,244,GET /api/resep/{id},200,,Pengguna 1-6,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,244,0,0
+1796271313075,247,GET /api/bahan-baku/{id},200,,Pengguna 1-12,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,247,0,0
+1796271312885,505,GET /api/resep,200,,Pengguna 1-9,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,258,0,0
+1796271313154,255,GET / (Beranda),200,,Pengguna 1-17,text,true,,618,373,20,20,http://52.87.56.189:8081/,255,0,0
+1796271313253,245,GET /api/kelompok/{id},200,,Pengguna 1-2,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,245,0,0
+1796271313388,254,GET /api/kelompok/{id},200,,Pengguna 1-1,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,254,0,0
+1796271313208,496,GET /api/resep,200,,Pengguna 1-10,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,255,0,0
+1796271313480,244,GET / (Beranda),200,,Pengguna 1-18,text,true,,619,373,20,20,http://52.87.56.189:8081/,244,0,0
+1796271313591,249,GET /api/kelompok,200,,Pengguna 1-5,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,249,0,0
+1796271313600,264,GET /api/bahan-baku,200,,Pengguna 1-14,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,264,0,0
+1796271313631,260,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-20,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,260,0,0
+1796271313490,557,GET /api/bahan-baku/{id},200,,Pengguna 1-13,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,557,0,0
+1796271313811,249,GET /api/kelompok/{id},200,,Pengguna 1-3,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,249,0,0
+1796271313810,250,GET /api/kelompok,200,,Pengguna 1-4,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,250,0,0
+1796271313541,569,GET /api/bahan-baku,200,,Pengguna 1-15,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,569,0,0
+1796271314039,260,GET /api/resep/{id},200,,Pengguna 1-7,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,260,0,0
+1796271314055,245,GET /api/bahan-baku,200,,Pengguna 1-16,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,245,0,0
+1796271314073,256,GET /api/resep/{id},200,,Pengguna 1-8,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,256,0,0
+1796271314089,250,GET / (Beranda),200,,Pengguna 1-19,text,true,,619,373,20,20,http://52.87.56.189:8081/,250,0,0
+1796271313901,512,GET /api/resep,200,,Pengguna 1-11,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,264,0,0
+1796271314294,245,GET /api/kelompok,200,,Pengguna 1-6,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,245,0,0
+1796271314393,251,GET /api/resep/{id},200,,Pengguna 1-9,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,250,0,0
+1796271314412,251,GET /api/bahan-baku,200,,Pengguna 1-17,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,250,0,0
+1796271314500,250,GET /api/menu/statistik (bulanan),200,,Pengguna 1-2,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,250,0,0
+1796271314323,504,GET /api/resep,200,,Pengguna 1-12,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,259,0,0
+1796271314644,258,GET /api/menu/statistik (bulanan),200,,Pengguna 1-1,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,258,0,0
+1796271314706,244,GET /api/resep/{id},200,,Pengguna 1-10,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,244,0,0
+1796271314727,245,GET /api/bahan-baku,200,,Pengguna 1-18,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,245,0,0
+1796271314843,245,GET /api/kelompok/{id},200,,Pengguna 1-5,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,245,0,0
+1796271314866,262,GET /api/bahan-baku/{id},200,,Pengguna 1-14,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,262,0,0
+1796271314892,260,GET / (Beranda),200,,Pengguna 1-20,text,true,,619,373,20,20,http://52.87.56.189:8081/,260,0,0
+1796271315062,249,GET /api/kelompok/{id},200,,Pengguna 1-4,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,249,0,0
+1796271315063,257,GET /api/menu/statistik (bulanan),200,,Pengguna 1-3,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,257,0,0
+1796271315112,246,GET /api/bahan-baku/{id},200,,Pengguna 1-15,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,246,0,0
+1796271315302,269,GET /api/bahan-baku/{id},200,,Pengguna 1-16,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,269,0,0
+1796271315049,523,GET /api/resep,200,,Pengguna 1-13,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,269,0,0
+1796271315300,273,GET /api/kelompok,200,,Pengguna 1-7,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,273,0,0
+1796271315331,256,GET /api/kelompok,200,,Pengguna 1-8,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,256,0,0
+1796271315340,250,GET /api/bahan-baku,200,,Pengguna 1-19,text,true,,10659,387,20,20,http://52.87.56.189:8081/api/bahan-baku,250,0,0
+1796271315415,259,GET /api/resep/{id},200,,Pengguna 1-11,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,259,0,0
+1796271315541,245,GET /api/kelompok/{id},200,,Pengguna 1-6,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,245,0,0
+1796271315646,250,GET /api/kelompok,200,,Pengguna 1-9,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,250,0,0
+1796271315663,252,GET /api/bahan-baku/{id},200,,Pengguna 1-17,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,252,0,0
+1796271315750,253,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-2,text,true,,898,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,253,0,0
+1796271315829,252,GET /api/resep/{id},200,,Pengguna 1-12,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,252,0,0
+1796271315904,266,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-1,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,266,0,0
+1796271315951,242,GET /api/kelompok,200,,Pengguna 1-10,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,242,0,0
+1796271315972,243,GET /api/bahan-baku/{id},200,,Pengguna 1-18,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,243,0,0
+1796271316090,252,GET /api/menu/statistik (bulanan),200,,Pengguna 1-5,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,252,0,0
+1796271316153,261,GET /api/bahan-baku,200,,Pengguna 1-20,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,259,0,0
+1796271316312,253,GET /api/menu/statistik (bulanan),200,,Pengguna 1-4,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,253,0,0
+1796271316321,253,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-3,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,253,0,0
+1796271316129,538,GET /api/resep,200,,Pengguna 1-14,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,276,0,0
+1796271316573,253,GET /api/resep/{id},200,,Pengguna 1-13,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,253,0,0
+1796271316573,265,GET /api/kelompok/{id},200,,Pengguna 1-7,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,265,0,0
+1796271316592,247,GET /api/bahan-baku/{id},200,,Pengguna 1-19,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,247,0,0
+1796271316588,254,GET /api/kelompok/{id},200,,Pengguna 1-8,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,254,0,0
+1796271316359,504,GET /api/resep,200,,Pengguna 1-15,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,254,0,0
+1796271316675,253,GET /api/kelompok,200,,Pengguna 1-11,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,253,0,0
+1796271316788,247,GET /api/menu/statistik (bulanan),200,,Pengguna 1-6,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,247,0,0
+1796271316573,502,GET /api/resep,200,,Pengguna 1-16,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,260,0,0
+1796271316896,254,GET /api/kelompok/{id},200,,Pengguna 1-9,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,254,0,0
+1796271317005,249,GET /api/internal/bahan-baku,200,,Pengguna 1-2,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,249,0,0
+1796271317082,247,GET /api/kelompok,200,,Pengguna 1-12,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,247,0,0
+1796271317170,257,GET /api/internal/bahan-baku,200,,Pengguna 1-1,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,257,0,0
+1796271316916,512,GET /api/resep,200,,Pengguna 1-17,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,263,0,0
+1796271317195,242,GET /api/kelompok/{id},200,,Pengguna 1-10,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,242,0,0
+1796271317344,253,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-5,text,true,,898,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,253,0,0
+1796271317414,259,GET /api/bahan-baku/{id},200,,Pengguna 1-20,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,259,0,0
+1796271317216,495,GET /api/resep,200,,Pengguna 1-18,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,254,0,0
+1796271317566,257,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-4,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,257,0,0
+1796271317576,250,GET /api/internal/bahan-baku,200,,Pengguna 1-3,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,249,0,0
+1796271317667,264,GET /api/resep/{id},200,,Pengguna 1-14,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,264,0,0
+1796271317828,246,GET /api/kelompok,200,,Pengguna 1-13,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,246,0,0
+1796271317839,262,GET /api/menu/statistik (bulanan),200,,Pengguna 1-7,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,262,0,0
+1796271317844,269,GET /api/menu/statistik (bulanan),200,,Pengguna 1-8,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,269,0,0
+1796271317864,249,GET /api/resep/{id},200,,Pengguna 1-15,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,249,0,0
+1796271317928,251,GET /api/kelompok/{id},200,,Pengguna 1-11,text,true,,702,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,251,0,0
+1796271318037,250,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-6,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,250,0,0
+1796271318075,244,GET /api/resep/{id},200,,Pengguna 1-16,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,244,0,0
+1796271317840,516,GET /api/resep,200,,Pengguna 1-19,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,269,0,0
+1796271318150,257,GET /api/menu/statistik (bulanan),200,,Pengguna 1-9,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,257,0,0
+1796271318255,245,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-2,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,245,0,0
+1796271318330,247,GET /api/kelompok/{id},200,,Pengguna 1-12,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,247,0,0
+1796271318428,252,GET /api/resep/{id},200,,Pengguna 1-17,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,252,0,0
+1796271318428,254,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-1,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,254,0,0
+1796271318439,246,GET /api/menu/statistik (bulanan),200,,Pengguna 1-10,text,true,,1636,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,246,0,0
+1796271318598,247,GET /api/internal/bahan-baku,200,,Pengguna 1-5,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,246,0,0
+1796271318712,243,GET /api/resep/{id},200,,Pengguna 1-18,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,243,0,0
+1796271318826,251,GET /api/internal/bahan-baku,200,,Pengguna 1-4,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,251,0,0
+1796271318827,253,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-3,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,253,0,0
+1796271318933,264,GET /api/kelompok,200,,Pengguna 1-14,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,264,0,0
+1796271318674,525,GET /api/resep,200,,Pengguna 1-20,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,267,0,0
+1796271319074,245,GET /api/kelompok/{id},200,,Pengguna 1-13,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,245,0,0
+1796271319114,245,GET /api/kelompok,200,,Pengguna 1-15,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,245,0,0
+1796271319102,263,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-7,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,263,0,0
+1796271319114,261,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-8,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,260,0,0
+1796271319180,255,GET /api/menu/statistik (bulanan),200,,Pengguna 1-11,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,255,0,0
+1796271319287,244,GET /api/internal/bahan-baku,200,,Pengguna 1-6,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,244,0,0
+1796271319320,244,GET /api/kelompok,200,,Pengguna 1-16,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,244,0,0
+1796271319357,250,GET /api/resep/{id},200,,Pengguna 1-19,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,250,0,0
+1796271319408,264,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-9,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,264,0,0
+1796271319501,251,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-2,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,251,0,0
+1796271319577,254,GET /api/menu/statistik (bulanan),200,,Pengguna 1-12,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,254,0,0
+1796271319680,252,GET /api/kelompok,200,,Pengguna 1-17,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,252,0,0
+1796271319688,246,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-10,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,246,0,0
+1796271319683,253,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-1,text,true,,884,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,253,0,0
+1796271319847,246,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-5,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,246,0,0
+1796271319956,244,GET /api/kelompok,200,,Pengguna 1-18,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,244,0,0
+1796271320078,250,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-4,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,250,0,0
+1796271320081,248,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-3,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,248,0,0
+1796271320200,261,GET /api/resep/{id},200,,Pengguna 1-20,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,261,0,0
+1796271320198,266,GET /api/kelompok/{id},200,,Pengguna 1-14,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,266,0,0
+1796271320321,249,GET /api/menu/statistik (bulanan),200,,Pengguna 1-13,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,249,0,0
+1796271320360,247,GET /api/kelompok/{id},200,,Pengguna 1-15,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,247,0,0
+1796271320366,263,GET /api/internal/bahan-baku,200,,Pengguna 1-7,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,258,0,0
+1796271320376,258,GET /api/internal/bahan-baku,200,,Pengguna 1-8,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,254,0,0
+1796271320437,255,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-11,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,255,0,0
+1796271320531,244,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-6,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,244,0,0
+1796271320564,244,GET /api/kelompok/{id},200,,Pengguna 1-16,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,244,0,0
+1796271320608,247,GET /api/kelompok,200,,Pengguna 1-19,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,247,0,0
+1796271320674,253,GET /api/internal/bahan-baku,200,,Pengguna 1-9,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,252,0,0
+1796271320753,248,GET / (Beranda),200,,Pengguna 1-2,text,true,,619,373,20,20,http://52.87.56.189:8081/,248,0,0
+1796271320832,252,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-12,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,252,0,0
+1796271320935,244,GET /api/internal/bahan-baku,200,,Pengguna 1-10,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,244,0,0
+1796271320933,264,GET /api/kelompok/{id},200,,Pengguna 1-17,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,264,0,0
+1796271320937,260,GET / (Beranda),200,,Pengguna 1-1,text,true,,619,373,20,20,http://52.87.56.189:8081/,260,0,0
+1796271321095,247,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-5,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,247,0,0
+1796271321201,244,GET /api/kelompok/{id},200,,Pengguna 1-18,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,244,0,0
+1796271321330,253,GET / (Beranda),200,,Pengguna 1-3,text,true,,618,373,20,20,http://52.87.56.189:8081/,253,0,0
+1796271321329,254,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-4,text,true,,884,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,254,0,0
+1796271321462,265,GET /api/kelompok,200,,Pengguna 1-20,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,265,0,0
+1796271321464,267,GET /api/menu/statistik (bulanan),200,,Pengguna 1-14,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,267,0,0
+1796271321571,251,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-13,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,251,0,0
+1796271321607,250,GET /api/menu/statistik (bulanan),200,,Pengguna 1-15,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,250,0,0
+1796271321630,258,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-7,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,258,0,0
+1796271321635,253,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-8,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,253,0,0
+1796271321693,251,GET /api/internal/bahan-baku,200,,Pengguna 1-11,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,251,0,0
+1796271321776,244,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-6,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,244,0,0
+1796271321809,248,GET /api/menu/statistik (bulanan),200,,Pengguna 1-16,text,true,,1636,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,248,0,0
+1796271321856,248,GET /api/kelompok/{id},200,,Pengguna 1-19,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,248,0,0
+1796271321928,250,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-9,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,250,0,0
+1796271322001,249,GET /api/bahan-baku,200,,Pengguna 1-2,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,248,0,0
+1796271322084,248,GET /api/internal/bahan-baku,200,,Pengguna 1-12,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,248,0,0
+1796271322180,243,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-10,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,243,0,0
+1796271322198,256,GET /api/menu/statistik (bulanan),200,,Pengguna 1-17,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,256,0,0
+1796271322198,258,GET /api/bahan-baku,200,,Pengguna 1-1,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,258,0,0
+1796271322343,251,GET / (Beranda),200,,Pengguna 1-5,text,true,,619,373,20,20,http://52.87.56.189:8081/,251,0,0
+1796271322447,250,GET /api/menu/statistik (bulanan),200,,Pengguna 1-18,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,250,0,0
+1796271322584,247,GET /api/bahan-baku,200,,Pengguna 1-3,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,247,0,0
+1796271322584,248,GET / (Beranda),200,,Pengguna 1-4,text,true,,619,373,20,20,http://52.87.56.189:8081/,248,0,0
+1796271322728,259,GET /api/kelompok/{id},200,,Pengguna 1-20,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,259,0,0
+1796271322733,267,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-14,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,267,0,0
+1796271322823,247,GET /api/internal/bahan-baku,200,,Pengguna 1-13,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,247,0,0
+1796271322857,250,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-15,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,250,0,0
+1796271322889,257,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-8,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,257,0,0
+1796271322889,261,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-7,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,260,0,0
+1796271322946,251,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-11,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,251,0,0
+1796271323020,244,GET / (Beranda),200,,Pengguna 1-6,text,true,,619,373,20,20,http://52.87.56.189:8081/,244,0,0
+1796271323057,246,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-16,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,246,0,0
+1796271323106,253,GET /api/menu/statistik (bulanan),200,,Pengguna 1-19,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,253,0,0
+1796271323179,253,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-9,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,253,0,0
+1796271323251,246,GET /api/bahan-baku/{id},200,,Pengguna 1-2,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,246,0,0
+1796271323332,255,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-12,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,255,0,0
+1796271323423,244,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-10,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,244,0,0
+1796271323454,255,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-17,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,255,0,0
+1796271323457,255,GET /api/bahan-baku/{id},200,,Pengguna 1-1,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,255,0,0
+1796271323594,248,GET /api/bahan-baku,200,,Pengguna 1-5,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,248,0,0
+1796271323698,249,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-18,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,249,0,0
+1796271323832,249,GET /api/bahan-baku/{id},200,,Pengguna 1-3,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,249,0,0
+1796271323834,254,GET /api/bahan-baku,200,,Pengguna 1-4,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,254,0,0
+1796271323988,264,GET /api/menu/statistik (bulanan),200,,Pengguna 1-20,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,264,0,0
+1796271324001,269,GET /api/internal/bahan-baku,200,,Pengguna 1-14,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,269,0,0
+1796271324071,256,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-13,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,256,0,0
+1796271324107,246,GET /api/internal/bahan-baku,200,,Pengguna 1-15,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,246,0,0
+1796271324147,255,GET / (Beranda),200,,Pengguna 1-8,text,true,,619,373,20,20,http://52.87.56.189:8081/,255,0,0
+1796271324150,258,GET / (Beranda),200,,Pengguna 1-7,text,true,,619,373,20,20,http://52.87.56.189:8081/,258,0,0
+1796271324199,252,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-11,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,252,0,0
+1796271324265,243,GET /api/bahan-baku,200,,Pengguna 1-6,text,true,,10658,387,20,20,http://52.87.56.189:8081/api/bahan-baku,243,0,0
+1796271324304,244,GET /api/internal/bahan-baku,200,,Pengguna 1-16,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,244,0,0
+1796271324360,252,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-19,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,252,0,0
+1796271324432,251,GET / (Beranda),200,,Pengguna 1-9,text,true,,619,373,20,20,http://52.87.56.189:8081/,251,0,0
+1796271324586,247,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-12,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,247,0,0
+1796271324667,245,GET / (Beranda),200,,Pengguna 1-10,text,true,,619,373,20,20,http://52.87.56.189:8081/,245,0,0
+1796271324709,251,GET /api/internal/bahan-baku,200,,Pengguna 1-17,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,251,0,0
+1796271324496,497,GET /api/resep,200,,Pengguna 1-2,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,254,0,0
+1796271324842,246,GET /api/bahan-baku/{id},200,,Pengguna 1-5,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,246,0,0
+1796271324948,243,GET /api/internal/bahan-baku,200,,Pengguna 1-18,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,243,0,0
+1796271324712,516,GET /api/resep,200,,Pengguna 1-1,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,263,0,0
+1796271325088,251,GET /api/bahan-baku/{id},200,,Pengguna 1-4,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,251,0,0
+1796271325251,262,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-20,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,262,0,0
+1796271325271,262,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-14,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,261,0,0
+1796271325326,249,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-13,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,249,0,0
+1796271325081,508,GET /api/resep,200,,Pengguna 1-3,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,258,0,0
+1796271325353,247,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-15,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,247,0,0
+1796271325402,257,GET /api/bahan-baku,200,,Pengguna 1-8,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,257,0,0
+1796271325408,269,GET /api/bahan-baku,200,,Pengguna 1-7,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,269,0,0
+1796271325451,250,GET / (Beranda),200,,Pengguna 1-11,text,true,,619,373,20,20,http://52.87.56.189:8081/,250,0,0
+1796271325509,243,GET /api/bahan-baku/{id},200,,Pengguna 1-6,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,243,0,0
+1796271325548,268,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-16,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,268,0,0
+1796271325612,253,GET /api/internal/bahan-baku,200,,Pengguna 1-19,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,251,0,0
+1796271325684,321,GET /api/bahan-baku,200,,Pengguna 1-9,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,321,0,0
+1796271325833,278,GET / (Beranda),200,,Pengguna 1-12,text,true,,619,373,20,20,http://52.87.56.189:8081/,278,0,0
+1796271325912,302,GET /api/bahan-baku,200,,Pengguna 1-10,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,302,0,0
+1796271325961,264,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-17,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,264,0,0
+1796271325994,250,GET /api/resep/{id},200,,Pengguna 1-2,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,250,0,0
+1796271326192,243,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-18,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,243,0,0
+1796271326228,294,GET /api/resep/{id},200,,Pengguna 1-1,text,true,,1574,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,294,0,0
+1796271326089,582,GET /api/resep,200,,Pengguna 1-5,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,329,0,0
+1796271326515,260,GET /api/internal/bahan-baku,200,,Pengguna 1-20,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,259,0,0
+1796271326534,262,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-14,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,262,0,0
+1796271326577,246,GET / (Beranda),200,,Pengguna 1-13,text,true,,619,373,20,20,http://52.87.56.189:8081/,246,0,0
+1796271326590,248,GET /api/resep/{id},200,,Pengguna 1-3,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,248,0,0
+1796271326601,246,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-15,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,246,0,0
+1796271326340,512,GET /api/resep,200,,Pengguna 1-4,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,263,0,0
+1796271326660,255,GET /api/bahan-baku/{id},200,,Pengguna 1-8,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,255,0,0
+1796271326679,258,GET /api/bahan-baku/{id},200,,Pengguna 1-7,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,258,0,0
+1796271326702,252,GET /api/bahan-baku,200,,Pengguna 1-11,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,251,0,0
+1796271326817,247,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-16,text,true,,884,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,247,0,0
+1796271326865,249,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-19,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,249,0,0
+1796271326752,499,GET /api/resep,200,,Pengguna 1-6,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,257,0,0
+1796271327006,250,GET /api/bahan-baku/{id},200,,Pengguna 1-9,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,250,0,0
+1796271327112,247,GET /api/bahan-baku,200,,Pengguna 1-12,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,246,0,0
+1796271327214,246,GET /api/bahan-baku/{id},200,,Pengguna 1-10,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,246,0,0
+1796271327226,249,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-17,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,249,0,0
+1796271327245,244,GET /api/kelompok,200,,Pengguna 1-2,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,244,0,0
+1796271327436,244,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-18,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,244,0,0
+1796271327523,257,GET /api/kelompok,200,,Pengguna 1-1,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,257,0,0
+1796271327671,247,GET /api/resep/{id},200,,Pengguna 1-5,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,247,0,0
+1796271327776,260,GET /api/internal/menu-siklus/{id},200,,Pengguna 1-20,text,true,,587,462,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901,260,0,0
+1796271327798,264,GET / (Beranda),200,,Pengguna 1-14,text,true,,619,373,20,20,http://52.87.56.189:8081/,264,0,0
+1796271327825,245,GET /api/bahan-baku,200,,Pengguna 1-13,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,245,0,0
+1796271327840,248,GET /api/kelompok,200,,Pengguna 1-3,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,248,0,0
+1796271327848,246,GET / (Beranda),200,,Pengguna 1-15,text,true,,619,373,20,20,http://52.87.56.189:8081/,246,0,0
+1796271327854,252,GET /api/resep/{id},200,,Pengguna 1-4,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,252,0,0
+1796271327955,250,GET /api/bahan-baku/{id},200,,Pengguna 1-11,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,250,0,0
+1796271328064,243,GET / (Beranda),200,,Pengguna 1-16,text,true,,619,373,20,20,http://52.87.56.189:8081/,243,0,0
+1796271328114,249,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-19,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,249,0,0
+1796271327916,518,GET /api/resep,200,,Pengguna 1-8,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,266,0,0
+1796271327937,533,GET /api/resep,200,,Pengguna 1-7,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,276,0,0
+1796271328253,244,GET /api/resep/{id},200,,Pengguna 1-6,text,true,,1574,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,244,0,0
+1796271328360,247,GET /api/bahan-baku/{id},200,,Pengguna 1-12,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,247,0,0
+1796271328476,252,GET / (Beranda),200,,Pengguna 1-17,text,true,,619,373,20,20,http://52.87.56.189:8081/,252,0,0
+1796271328489,244,GET /api/kelompok/{id},200,,Pengguna 1-2,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,244,0,0
+1796271328257,507,GET /api/resep,200,,Pengguna 1-9,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,259,0,0
+1796271328681,244,GET / (Beranda),200,,Pengguna 1-18,text,true,,619,373,20,20,http://52.87.56.189:8081/,244,0,0
+1796271328460,492,GET /api/resep,200,,Pengguna 1-10,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,251,0,0
+1796271328781,255,GET /api/kelompok/{id},200,,Pengguna 1-1,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,255,0,0
+1796271328919,246,GET /api/kelompok,200,,Pengguna 1-5,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,246,0,0
+1796271329037,259,GET /api/internal/menu-siklus/{id}/kebutuhan-bahan,200,,Pengguna 1-20,text,true,,885,478,20,20,http://52.87.56.189:8081/api/internal/menu-siklus/MNS0901/kebutuhan-bahan,259,0,0
+1796271329071,246,GET /api/bahan-baku/{id},200,,Pengguna 1-13,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,246,0,0
+1796271329089,251,GET /api/kelompok/{id},200,,Pengguna 1-3,text,true,,702,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,251,0,0
+1796271329062,278,GET /api/bahan-baku,200,,Pengguna 1-14,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,278,0,0
+1796271329094,249,GET /api/bahan-baku,200,,Pengguna 1-15,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,249,0,0
+1796271329107,248,GET /api/kelompok,200,,Pengguna 1-4,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,248,0,0
+1796271329308,245,GET /api/bahan-baku,200,,Pengguna 1-16,text,true,,10659,387,20,20,http://52.87.56.189:8081/api/bahan-baku,245,0,0
+1796271329364,249,GET / (Beranda),200,,Pengguna 1-19,text,true,,619,373,20,20,http://52.87.56.189:8081/,249,0,0
+1796271329435,257,GET /api/resep/{id},200,,Pengguna 1-8,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,257,0,0
+1796271329205,509,GET /api/resep,200,,Pengguna 1-11,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,260,0,0
+1796271329472,259,GET /api/resep/{id},200,,Pengguna 1-7,text,true,,1574,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,259,0,0
+1796271329499,246,GET /api/kelompok,200,,Pengguna 1-6,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,246,0,0
+1796271329730,254,GET /api/bahan-baku,200,,Pengguna 1-17,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,253,0,0
+1796271329737,250,GET /api/menu/statistik (bulanan),200,,Pengguna 1-2,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,250,0,0
+1796271329765,251,GET /api/resep/{id},200,,Pengguna 1-9,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,251,0,0
+1796271329609,504,GET /api/resep,200,,Pengguna 1-12,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,259,0,0
+1796271329927,245,GET /api/bahan-baku,200,,Pengguna 1-18,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,245,0,0
+1796271329954,246,GET /api/resep/{id},200,,Pengguna 1-10,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,246,0,0
+1796271330038,258,GET /api/menu/statistik (bulanan),200,,Pengguna 1-1,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,257,0,0
+1796271330167,246,GET /api/kelompok/{id},200,,Pengguna 1-5,text,true,,702,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,246,0,0
+1796271330299,271,GET / (Beranda),200,,Pengguna 1-20,text,true,,619,373,20,20,http://52.87.56.189:8081/,271,0,0
+1796271330345,246,GET /api/bahan-baku/{id},200,,Pengguna 1-15,text,true,,825,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,246,0,0
+1796271330342,254,GET /api/menu/statistik (bulanan),200,,Pengguna 1-3,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,254,0,0
+1796271330342,266,GET /api/bahan-baku/{id},200,,Pengguna 1-14,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,266,0,0
+1796271330357,256,GET /api/kelompok/{id},200,,Pengguna 1-4,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,256,0,0
+1796271330555,250,GET /api/bahan-baku/{id},200,,Pengguna 1-16,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,250,0,0
+1796271330320,514,GET /api/resep,200,,Pengguna 1-13,text,true,,22847,382,20,20,http://52.87.56.189:8081/api/resep,266,0,0
+1796271330615,251,GET /api/bahan-baku,200,,Pengguna 1-19,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,251,0,0
+1796271330692,259,GET /api/kelompok,200,,Pengguna 1-8,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,259,0,0
+1796271330716,256,GET /api/resep/{id},200,,Pengguna 1-11,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,256,0,0
+1796271330745,243,GET /api/kelompok/{id},200,,Pengguna 1-6,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,243,0,0
+1796271330733,257,GET /api/kelompok,200,,Pengguna 1-7,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,257,0,0
+1796271330984,251,GET /api/bahan-baku/{id},200,,Pengguna 1-17,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,251,0,0
+1796271330987,250,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-2,text,true,,897,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,250,0,0
+1796271331017,249,GET /api/kelompok,200,,Pengguna 1-9,text,true,,1552,385,20,20,http://52.87.56.189:8081/api/kelompok,249,0,0
+1796271331114,251,GET /api/resep/{id},200,,Pengguna 1-12,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,251,0,0
+1796271331173,242,GET /api/bahan-baku/{id},200,,Pengguna 1-18,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,242,0,0
+1796271331201,243,GET /api/kelompok,200,,Pengguna 1-10,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,243,0,0
+1796271331297,256,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-1,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,256,0,0
+1796271331415,251,GET /api/menu/statistik (bulanan),200,,Pengguna 1-5,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,251,0,0
+1796271331571,262,GET /api/bahan-baku,200,,Pengguna 1-20,text,true,,10660,387,20,20,http://52.87.56.189:8081/api/bahan-baku,262,0,0
+1796271331597,260,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-3,text,true,,899,418,20,20,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,260,0,0
+1796271331614,257,GET /api/menu/statistik (bulanan),200,,Pengguna 1-4,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,257,0,0
+1796271331834,248,GET /api/resep/{id},200,,Pengguna 1-13,text,true,,1575,390,20,20,http://52.87.56.189:8081/api/resep/RSP0901,248,0,0
+1796271331592,510,GET /api/resep,200,,Pengguna 1-15,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,265,0,0
+1796271331868,248,GET /api/bahan-baku/{id},200,,Pengguna 1-19,text,true,,826,395,20,20,http://52.87.56.189:8081/api/bahan-baku/BHN0901,248,0,0
+1796271331610,549,GET /api/resep,200,,Pengguna 1-14,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,288,0,0
+1796271331952,254,GET /api/kelompok/{id},200,,Pengguna 1-8,text,true,,703,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,254,0,0
+1796271331973,251,GET /api/kelompok,200,,Pengguna 1-11,text,true,,1553,385,20,20,http://52.87.56.189:8081/api/kelompok,251,0,0
+1796271331989,247,GET /api/menu/statistik (bulanan),200,,Pengguna 1-6,text,true,,1637,416,20,20,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,246,0,0
+1796271331991,259,GET /api/kelompok/{id},200,,Pengguna 1-7,text,true,,702,391,20,20,http://52.87.56.189:8081/api/kelompok/KLS02,259,0,0
+1796271331806,493,GET /api/resep,200,,Pengguna 1-16,text,true,,22848,382,20,20,http://52.87.56.189:8081/api/resep,252,0,0
+1796271332237,248,GET /api/internal/bahan-baku,200,,Pengguna 1-2,text,true,,9604,453,20,20,http://52.87.56.189:8081/api/internal/bahan-baku,247,0,0
+1796271332267,250,GET /api/kelompok/{id},200,,Pengguna 1-9,text,true,,703,391,19,19,http://52.87.56.189:8081/api/kelompok/KLS02,250,0,0
+1796271332365,247,GET /api/kelompok,200,,Pengguna 1-12,text,true,,1552,385,18,18,http://52.87.56.189:8081/api/kelompok,247,0,0
+1796271332445,242,GET /api/kelompok/{id},200,,Pengguna 1-10,text,true,,703,391,17,17,http://52.87.56.189:8081/api/kelompok/KLS02,242,0,0
+1796271332236,510,GET /api/resep,200,,Pengguna 1-17,text,true,,22848,382,16,16,http://52.87.56.189:8081/api/resep,261,0,0
+1796271332554,264,GET /api/internal/bahan-baku,200,,Pengguna 1-1,text,true,,9604,453,15,15,http://52.87.56.189:8081/api/internal/bahan-baku,255,0,0
+1796271332666,250,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-5,text,true,,899,418,14,14,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,250,0,0
+1796271332417,511,GET /api/resep,200,,Pengguna 1-18,text,true,,22848,382,13,13,http://52.87.56.189:8081/api/resep,270,0,0
+1796271332835,259,GET /api/bahan-baku/{id},200,,Pengguna 1-20,text,true,,826,395,12,12,http://52.87.56.189:8081/api/bahan-baku/BHN0901,259,0,0
+1796271332859,248,GET /api/internal/bahan-baku,200,,Pengguna 1-3,text,true,,9604,453,11,11,http://52.87.56.189:8081/api/internal/bahan-baku,248,0,0
+1796271332872,253,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-4,text,true,,899,418,10,10,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,253,0,0
+1796271333083,245,GET /api/kelompok,200,,Pengguna 1-13,text,true,,1553,385,9,9,http://52.87.56.189:8081/api/kelompok,245,0,0
+1796271333102,247,GET /api/resep/{id},200,,Pengguna 1-15,text,true,,1575,390,8,8,http://52.87.56.189:8081/api/resep/RSP0901,247,0,0
+1796271333160,267,GET /api/resep/{id},200,,Pengguna 1-14,text,true,,1574,390,7,7,http://52.87.56.189:8081/api/resep/RSP0901,267,0,0
+1796271333206,258,GET /api/menu/statistik (bulanan),200,,Pengguna 1-8,text,true,,1637,416,6,6,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,258,0,0
+1796271333224,251,GET /api/kelompok/{id},200,,Pengguna 1-11,text,true,,703,391,5,5,http://52.87.56.189:8081/api/kelompok/KLS02,251,0,0
+1796271333236,246,GET /api/menu/statistik (kuartalan),200,,Pengguna 1-6,text,true,,899,418,4,4,http://52.87.56.189:8081/api/menu/statistik?period=kuartalan&year=2026,246,0,0
+1796271333250,266,GET /api/menu/statistik (bulanan),200,,Pengguna 1-7,text,true,,1637,416,3,3,http://52.87.56.189:8081/api/menu/statistik?period=bulanan&year=2026,266,0,0
+1796271333300,245,GET /api/resep/{id},200,,Pengguna 1-16,text,true,,1575,390,2,2,http://52.87.56.189:8081/api/resep/RSP0901,245,0,0
+1796271333117,505,GET /api/resep,200,,Pengguna 1-19,text,true,,22848,382,1,1,http://52.87.56.189:8081/api/resep,258,0,0
