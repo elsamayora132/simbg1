@@ -1,3 +1,4 @@
+
 stages:
   - test
   - build
@@ -69,58 +70,55 @@ build-be:
     - if: '$CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "dev"'
 
 # ==========================================
-# 3. DEPLOY (Blue/Green)
-#   - Dua container bergantian: <nama>-blue dan <nama>-green
-#   - Nginx (<nama>-lb) memegang port $BE_PORT dan meneruskan ke warna aktif
-#   - Versi baru dicek sehat dulu, baru trafik dipindah (nginx -s reload)
-#   - Warna lama dibiarkan hidup -> rollback instan (job `rollback`)
+# 3. DEPLOY
 # ==========================================
-.ssh-base:
+deploy:
+  stage: deploy
+
+  needs:
+    - job: build-be
+      artifacts: false
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
   image: alpine:3.23.4
   resource_group: production
+
   before_script:
     - apk add --no-cache openssh-client
     - tr -d '\r' < "$SSH_PRIVATE_KEY" > /tmp/deploy_key
     - chmod 400 /tmp/deploy_key
     - ssh-keygen -y -f /tmp/deploy_key > /dev/null
 
-deploy:
-  extends: .ssh-base
-  stage: deploy
-  needs:
-    - job: build-be
-      artifacts: false
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
   script:
     - |
       escape() { printf '%s' "$1" | sed "s/'/'\\\\''/g"; }
-      ssh -T -o StrictHostKeyChecking=no -p "$SSH_PORT" -i /tmp/deploy_key "$SSH_USER@$SSH_HOST" << EOF
+
+      ssh -T -o StrictHostKeyChecking=no \
+        -p "$SSH_PORT" \
+        -i /tmp/deploy_key \
+        "$SSH_USER@$SSH_HOST" << EOF
+
       set -e
-      BASE='$BE_CONTAINER_NAME'
-      LB="\$BASE-lb"
-      NET='$DOCKER_NETWORK'
-      DIR="\$HOME/simbg-lb"
-      HEALTH_PATH='/api/actuator/health'
-      CURL_IMG='curlimages/curl:8.11.1'
 
-      docker network inspect "\$NET" > /dev/null
-      printf '%s' '$(escape "$DOCKERHUB_PASSWORD")' | docker login docker.io -u '$DOCKERHUB_USERNAME' --password-stdin
-      mkdir -p "\$DIR"
+      docker network inspect '$DOCKER_NETWORK' > /dev/null
 
-      # --- tentukan warna baru (kebalikan dari yang aktif) ---
-      ACTIVE=\$(cat "\$DIR/active" 2>/dev/null || echo none)
-      if [ "\$ACTIVE" = blue ]; then NEW=green; else NEW=blue; fi
-      NEWC="\$BASE-\$NEW"
-      echo ">> Warna aktif: \$ACTIVE | deploy ke: \$NEW"
+      printf '%s' '$(escape "$DOCKERHUB_PASSWORD")' | \
+        docker login docker.io \
+        -u '$DOCKERHUB_USERNAME' \
+        --password-stdin
 
-      # --- jalankan versi baru di warna yang tidak aktif (tanpa publish port) ---
-      docker pull '$BE_IMAGE'
-      docker container rm -f "\$NEWC" || true
-      docker run --detach \
-        --name "\$NEWC" \
+      docker container rm -f '$BE_CONTAINER_NAME' || true
+
+      docker image rm \$(docker image ls --format '{{.Repository}}:{{.Tag}}' \
+        --filter reference='$DOCKERHUB_USERNAME/$BE_CONTAINER_NAME:*') || true
+
+      docker run --detach --pull always \
+        --name '$BE_CONTAINER_NAME' \
         --restart unless-stopped \
-        --network "\$NET" \
+        --network '$DOCKER_NETWORK' \
+        --publish '$BE_PORT:8081' \
         --env DB_URL='$(escape "$DB_URL")' \
         --env DB_USERNAME='$(escape "$DB_USERNAME")' \
         --env DB_PASSWORD='$(escape "$DB_PASSWORD")' \
@@ -134,100 +132,8 @@ deploy:
         --env DEMO_SEED='$(escape "$DEMO_SEED")' \
         '$BE_IMAGE'
 
-      # --- health check sebelum trafik dipindah ---
-      OK=0
-      for i in \$(seq 1 40); do
-        CODE=\$(docker run --rm --network "\$NET" "\$CURL_IMG" -s -o /dev/null -w '%{http_code}' "http://\$NEWC:8081\$HEALTH_PATH" || true)
-        echo "health check \$i/40: HTTP \$CODE"
-        case "\$CODE" in 200|401|403) OK=1; break;; esac
-        sleep 3
-      done
-      if [ "\$OK" != 1 ]; then
-        echo "!! Versi baru TIDAK sehat. Trafik tidak dipindah, versi lama tetap melayani."
-        docker logs --tail 60 "\$NEWC" || true
-        docker container rm -f "\$NEWC" || true
-        exit 1
-      fi
+      sleep 25
 
-      # --- konfigurasi Nginx ---
-      printf 'upstream mbg1_be {\n    server %s:8081;\n}\n' "\$NEWC" > "\$DIR/00-upstream.conf"
-      cat > "\$DIR/10-server.conf" <<'NGINXCONF'
-      server {
-          listen 8081;
-          location / {
-              proxy_pass http://mbg1_be;
-              proxy_http_version 1.1;
-              proxy_set_header Host \$host;
-              proxy_set_header X-Real-IP \$remote_addr;
-              proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
-              proxy_set_header X-Forwarded-Proto \$scheme;
-              proxy_connect_timeout 5s;
-              proxy_read_timeout 60s;
-          }
-      }
-      NGINXCONF
+      docker logs --tail 30 '$BE_CONTAINER_NAME'
 
-      if docker container inspect "\$LB" > /dev/null 2>&1; then
-        echo ">> Switch: Nginx diarahkan ke \$NEWC"
-        docker start "\$LB" > /dev/null 2>&1 || true
-        docker exec "\$LB" nginx -t
-        docker exec "\$LB" nginx -s reload
-      else
-        echo ">> Migrasi pertama: hapus container lama, pasang Nginx di port $BE_PORT"
-        docker container rm -f '$BE_CONTAINER_NAME' || true
-        docker run --detach \
-          --name "\$LB" \
-          --restart unless-stopped \
-          --network "\$NET" \
-          --publish '$BE_PORT:8081' \
-          --volume "\$DIR:/etc/nginx/conf.d:ro" \
-          nginx:1.27-alpine
-        sleep 3
-      fi
-      echo "\$NEW" > "\$DIR/active"
-
-      # --- verifikasi lewat port publik (melalui Nginx) ---
-      docker run --rm --network "\$NET" "\$CURL_IMG" -s -o /dev/null -w 'Lewat Nginx: HTTP %{http_code}\n' "http://\$LB:8081\$HEALTH_PATH" || true
-      docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Ports}}'
-      echo ">> Selesai. Aktif sekarang: \$NEW (warna lama tetap hidup untuk rollback)"
-      EOF
-
-rollback:
-  extends: .ssh-base
-  stage: deploy
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: manual
-  script:
-    - |
-      ssh -T -o StrictHostKeyChecking=no -p "$SSH_PORT" -i /tmp/deploy_key "$SSH_USER@$SSH_HOST" << EOF
-      set -e
-      BASE='$BE_CONTAINER_NAME'
-      LB="\$BASE-lb"
-      NET='$DOCKER_NETWORK'
-      DIR="\$HOME/simbg-lb"
-      HEALTH_PATH='/api/actuator/health'
-      CURL_IMG='curlimages/curl:8.11.1'
-
-      ACTIVE=\$(cat "\$DIR/active")
-      if [ "\$ACTIVE" = blue ]; then PREV=green; else PREV=blue; fi
-      PREVC="\$BASE-\$PREV"
-      docker container inspect "\$PREVC" > /dev/null
-      echo ">> Rollback: \$ACTIVE -> \$PREV"
-      docker start "\$PREVC" || true
-
-      OK=0
-      for i in \$(seq 1 40); do
-        CODE=\$(docker run --rm --network "\$NET" "\$CURL_IMG" -s -o /dev/null -w '%{http_code}' "http://\$PREVC:8081\$HEALTH_PATH" || true)
-        echo "health check \$i/40: HTTP \$CODE"
-        case "\$CODE" in 200|401|403) OK=1; break;; esac
-        sleep 3
-      done
-      [ "\$OK" = 1 ] || { echo "!! Versi sebelumnya tidak sehat, rollback dibatalkan"; exit 1; }
-
-      printf 'upstream mbg1_be {\n    server %s:8081;\n}\n' "\$PREVC" > "\$DIR/00-upstream.conf"
-      docker exec "\$LB" nginx -t
-      docker exec "\$LB" nginx -s reload
-      echo "\$PREV" > "\$DIR/active"
-      echo ">> Rollback selesai. Aktif: \$PREV"
       EOF
